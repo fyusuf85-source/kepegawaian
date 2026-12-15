@@ -2,6 +2,29 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi semantik.
 
+## [1.0.0] — 15-12-2026 — Go-live: Domain Produksi & Hardening
+
+### Ditambahkan
+- Autentikasi dua faktor (TOTP) opsional per pengguna memakai `pragmarx/google2fa-laravel`: kolom `google2fa_secret` (cast `encrypted`) dan `google2fa_enabled`, tantangan OTP pada halaman login, pembatasan 5 percobaan/60 detik, serta pembatalan alur 2FA.
+- Middleware `SecurityHeaders`: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP, dan HSTS saat HTTPS.
+- Antrean presensi offline di `resources/js/app.js` (IndexedDB `PisAttendanceDB`): presensi disimpan di perangkat saat jaringan mati dan disinkronkan otomatis ketika kembali online.
+- Backup basis data harian pukul 02.00 Asia/Jakarta melalui Laravel Scheduler (`scripts/backup-db.ps1`) dan Windows Task Scheduler `PIS-HRIS-ScheduleRun`.
+- Seeder tren presensi untuk mengisi grafik dashboard.
+- Halaman `.env.example` sebagai templat konfigurasi.
+
+### Diperbaiki
+- Sinkronisasi antrean offline kini menangani sesi kedaluwarsa (HTTP 419/401): pengguna diminta login ulang dan data tetap tersimpan, tidak lagi gagal diam-diam.
+- Rahasia 2FA tidak lagi tersimpan sebagai teks biasa; data lama dibersihkan.
+- Menu sidebar: ikon kiri berukuran seragam `18px`, judul di tengah, chevron bawah di kanan; seluruh bagian dapat dilipat.
+- `.env` produksi: `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `SESSION_ENCRYPT=true`, `LOG_LEVEL=info`, `APP_URL=https://hris.pis.sch.id`; konfigurasi di-cache.
+- Email memakai `MAIL_MAILER=log` sampai kredensial SMTP tersedia.
+
+### Catatan
+- Presensi offline dicatat memakai waktu server saat sinkronisasi (bukan waktu unggah awal) untuk mencegah manipulasi waktu absensi.
+- 2FA bersifat opt-in; administrator dan akun DEMO tetap dapat masuk tanpa OTP sampai diaktifkan.
+
+---
+
 ## [0.8.0] — 22-11-2026 — Tahap 8: Finalisasi, Keamanan, & Deployment
 
 ### Ditambahkan

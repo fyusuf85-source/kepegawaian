@@ -9,3 +9,16 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Sticky table header */
+.table-sticky-header {
+    @apply sticky top-0 z-10 bg-slate-50;
+}
+.table-sticky-header th {
+    @apply bg-slate-50;
+}
+
+/* Nav section collapsible */
+.nav-section-body { display: none; }
+.nav-section-body:not(.hidden) { display: block; }
+

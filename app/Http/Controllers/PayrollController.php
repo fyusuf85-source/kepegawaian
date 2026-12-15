@@ -29,7 +29,7 @@ class PayrollController extends Controller
     }
     public function generateSnapshot(Request $r, PayrollPeriod $period): RedirectResponse { $this->access($r, 'payroll.calculate'); $this->payroll->snapshot($period, $r->user()); return back()->with('success', 'Snapshot absensi dibuat.'); }
     public function calculate(Request $r, PayrollPeriod $period): RedirectResponse { $this->access($r, 'payroll.calculate'); $run = $this->payroll->calculateSkeleton($period, $r->user()); return back()->with('success', 'Payroll dihitung. Run versi '.$run->version.' dibuat.'); }
-    public function submitApproval(Request $r, PayrollPeriod $period): RedirectResponse { $this->access($r, 'payroll.calculate'); $this->approvals->submit($period, $r->user()); return back()->with('success', 'Periode payroll dikirim ke alur persetujuan.'); }
+    public function submitApproval(Request $r, PayrollPeriod $period): RedirectResponse { $this->access($r, 'payroll.review'); $this->approvals->submit($period, $r->user()); return back()->with('success', 'Periode payroll dikirim ke alur persetujuan.'); }
     public function lock(Request $r, PayrollPeriod $period): RedirectResponse { $this->access($r, 'payroll.lock'); $this->payroll->lock($period, $r->user()); return back()->with('success', 'Periode payroll dikunci.'); }
     public function export(Request $r, PayrollPeriod $period)
     {

@@ -8,7 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([
+        $seeders = [
             PayrollComponentSeeder::class,
             RolePermissionSeeder::class,
             MasterDataSeeder::class,
@@ -17,8 +17,16 @@ class DatabaseSeeder extends Seeder
             LeaveTypeSeeder::class,
             KpiTemplateSeeder::class,
             DemoDataSeeder::class,
-            ApprovalFlowSeeder::class,
-            HrDocumentTemplateSeeder::class,
-        ]);
+        ];
+
+        // Data tren presensi hanya untuk demo/grafik dashboard, bukan untuk test suite.
+        if (! app()->runningUnitTests()) {
+            $seeders[] = AttendanceTrendSeeder::class;
+        }
+
+        $seeders[] = ApprovalFlowSeeder::class;
+        $seeders[] = HrDocumentTemplateSeeder::class;
+
+        $this->call($seeders);
     }
 }

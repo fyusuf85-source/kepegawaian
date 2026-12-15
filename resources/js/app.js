@@ -83,7 +83,15 @@ window.PisAttendanceOffline = {
                 if (response.ok) {
                     await removeQueued(item.id);
                     sent++;
+                    continue;
                 }
+
+                if (response.status === 419 || response.status === 401) {
+                    alert('Sesi login Anda sudah berakhir. Muat ulang halaman dan login kembali; presensi tertunda tetap tersimpan di HP dan akan terkirim otomatis.');
+                    break;
+                }
+
+                console.warn('Presensi tertunda ditolak server:', response.status);
             } catch (error) {
                 console.error('Gagal sinkron:', error);
             }

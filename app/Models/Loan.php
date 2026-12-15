@@ -12,7 +12,7 @@ class Loan extends Model
 
     protected $fillable = [
         'employee_id', 'supervisor_id', 'amount', 'tenor_months',
-        'monthly_installment', 'reason', 'status', 'rejection_reason',
+        'monthly_installment', 'paid_installments', 'reason', 'status', 'rejection_reason',
         'approved_by_supervisor_id', 'approved_by_supervisor_at',
         'approved_by_hrd_id', 'approved_by_hrd_at',
     ];
@@ -22,6 +22,7 @@ class Loan extends Model
         return [
             'amount' => 'decimal:2',
             'monthly_installment' => 'decimal:2',
+            'paid_installments' => 'integer',
             'tenor_months' => 'integer',
             'approved_by_supervisor_at' => 'datetime',
             'approved_by_hrd_at' => 'datetime',

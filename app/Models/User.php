@@ -29,6 +29,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'google2fa_secret',
     ];
 
     protected function casts(): array
@@ -39,6 +40,8 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'must_change_password' => 'boolean',
             'last_login_at' => 'datetime',
+            'google2fa_secret' => 'encrypted',
+            'google2fa_enabled' => 'boolean',
         ];
     }
 

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Employee;
+use App\Models\Loan;
 use App\Models\PayrollComponent;
 use App\Models\PayrollComponentRate;
 use App\Models\PayrollEducationBase;
@@ -42,8 +43,6 @@ class PayrollCalculator
             $this->familyAllowances($details, $components, $profile, $parameters);
             $this->attendanceAllowance($details, $components, $employee, $summary, $parameters);
             $this->positionAndSpecialAllowances($details, $components, $employee, $profile);
-            $this->transportAllowance($details, $components, $profile, $period);
-            $this->snackAllowance($details, $components, $profile, $snackRate);
         }
 
         if ($status === 'harian') {
@@ -73,6 +72,9 @@ class PayrollCalculator
         foreach ($bpjsDetails as $detail) {
             $details->push($detail);
         }
+
+        // **Potongan cicilan pinjaman karyawan**
+        $this->applyLoanInstallments($employee, $details, $period, $components);
 
         $employerBpjs = collect($bpjsDetails)->filter(fn ($d) => $d['type'] === 'iuran_pemberi')->sum('amount');
         $pphGross = $baseIncome + $employerBpjs;
@@ -224,5 +226,50 @@ class PayrollCalculator
         $component = $components->get($code);
         if (! $component || $amount <= 0) return null;
         return ['component_id' => $component->id, 'type' => $type, 'quantity' => $quantity, 'unit_rate' => $rate, 'basis_amount' => null, 'amount' => ceil($amount), 'formula_note' => $note, 'source_type' => 'payroll_calculator', 'source_id' => null, 'sort_order' => $component->sort_order];
+    }
+
+    private function applyLoanInstallments(Employee $employee, Collection $details, PayrollPeriod $period, Collection $components): void
+    {
+        $loans = \App\Models\Loan::query()
+            ->where('employee_id', $employee->id)
+            ->where('status', 'disetujui')
+            ->whereColumn('paid_installments', '<', 'tenor_months')
+            ->get();
+
+        foreach ($loans as $loan) {
+            $remainingInstallments = $loan->tenor_months - $loan->paid_installments;
+            if ($remainingInstallments <= 0) {
+                continue;
+            }
+
+            // Cicilan terakhir ambil sisa agar pas dengan total pinjaman
+            $alreadyPaid = (float) $loan->monthly_installment * $loan->paid_installments;
+            $remainingAmount = max(0, (float) $loan->amount - $alreadyPaid);
+            $amount = $remainingInstallments === 1
+                ? $remainingAmount
+                : min((float) $loan->monthly_installment, $remainingAmount);
+
+            if ($amount <= 0) {
+                continue;
+            }
+
+            $component = $components->get('potongan_pinjaman');
+            if (! $component) {
+                continue;
+            }
+
+            $details->push([
+                'component_id' => $component->id,
+                'type' => 'potongan',
+                'quantity' => 1,
+                'unit_rate' => $amount,
+                'basis_amount' => null,
+                'amount' => ceil($amount),
+                'formula_note' => 'Cicilan pinjaman #' . $loan->id . ' (' . ($loan->paid_installments + 1) . '/' . $loan->tenor_months . ').',
+                'source_type' => 'loan_installment',
+                'source_id' => $loan->id,
+                'sort_order' => $component->sort_order,
+            ]);
+        }
     }
 }

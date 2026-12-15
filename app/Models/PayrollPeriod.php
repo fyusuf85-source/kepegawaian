@@ -28,6 +28,18 @@ class PayrollPeriod extends Model implements Approvable
     public function approvalLabel(): string { return 'Periode payroll '.$this->code; }
     public function approvalOrgUnitId(): ?int { return null; }
     public function markApprovalPending(): void { $this->update(['status' => 'verifikasi_hrd']); }
-    public function markApprovalApproved(User $actor): void { $this->update(['status' => 'disetujui']); }
+    public function markApprovalApproved(User $actor): void
+    {
+        $this->update(['status' => 'disetujui']);
+
+        $latestRun = $this->runs()
+            ->where('status', '!=', 'dibatalkan')
+            ->latest('version')
+            ->first();
+
+        if ($latestRun && $latestRun->status !== 'final') {
+            $latestRun->update(['status' => 'final']);
+        }
+    }
     public function markApprovalRejected(User $actor, string $reason): void { $this->update(['status' => 'dihitung', 'notes' => trim(($this->notes ? $this->notes."\n\n" : '').'Ditolak: '.$reason)]); }
 }

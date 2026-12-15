@@ -208,6 +208,16 @@ Format: `modul.aksi`. Katalog ini adalah **sumber kebenaran**; seeder Tahap 2 wa
 | `report.coaching` | Laporan pembinaan | ✓ | ✓ | ✓ (U) | ✓ | — | — |
 | `report.export` | Ekspor Excel/PDF | ✓ | ✓ | ✓ (U) | ✓ | ✓ | — |
 
+### 4.12 Keuangan pribadi
+| Kode | Deskripsi | ADM | PIM | KAB | HRD | KEU | PEG |
+|---|---|---|---|---|---|---|---|
+| `reimbursement.view.all` | Lihat reimbursement semua | — | ✓ | — | ✓ | ✓ | — |
+| `reimbursement.approve.supervisor` | Setujui reimbursement (atasan) | — | — | ✓ (U) | — | — | — |
+| `reimbursement.approve.hrd` | Verifikasi reimbursement (HRD) | — | — | — | ✓ | — | — |
+| `loan.view.all` | Lihat pinjaman/kasbon semua | — | ✓ | — | ✓ | ✓ | — |
+| `loan.approve.supervisor` | Setujui pinjaman (atasan) | — | — | ✓ (U) | — | — | — |
+| `loan.approve.hrd` | Verifikasi pinjaman (HRD) | — | — | — | ✓ | — | — |
+
 ---
 
 ## 5. Aturan scope data

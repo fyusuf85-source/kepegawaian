@@ -2,10 +2,10 @@
 
 | Atribut | Nilai |
 |---|---|
-| Versi dokumen | 1.3 |
-| Tanggal | 22-11-2026 |
-| Tahap aktif | Tahap 5 Penggajian & Slip Gaji (hampir selesai) |
-| Database | MySQL 8.4.9 — `pis_kepegawaian` (dev), `pis_kepegawaian_test` (uji) |
+| Versi dokumen | 1.4 |
+| Tanggal | 15-12-2026 |
+| Tahap aktif | Tahap 8 selesai — hardening produksi & go-live |
+| Database | MySQL 8.4.9 — `pis_kepegawaian` (dev), `pis_kepegawaian_test` (uji), port 3307 |
 | Kode aplikasi | Laravel 13.43.0 + PHP 8.3.36 + Blade/Tailwind 4 |
 
 ---
@@ -15,11 +15,24 @@
 | Tahap | Status | Catatan |
 |---|---|---|
 | 1 — Analisis & desain | ✅ Selesai | 12 dokumen blueprint + pemeriksaan konsistensi |
-| 2 — Fondasi sistem | ✅ Selesai | Auth, RBAC, organisasi, master pegawai, impor/ekspor, audit; 29 uji lulus |
-| 3 — Administrasi kepegawaian | ✅ Selesai | Rekrutmen, kontrak + pengingat, SK, mutasi, surat, persetujuan, notifikasi; 38 uji lulus |
-| 4 — Presensi & izin | ✅ Selesai | Presensi GPS radius + selfie, izin, koreksi/pengecualian |
-| 5 — Penggajian & slip gaji | 🔄 Berjalan | Migration parameter/TER/BPJS, kalkulator gaji harian/tetap, tunjangan, BPJS, PPh 21 TER, penyesuaian, laporan Excel, slip PDF, anomali |
-| 6–8 | ⏸ Belum dimulai | KPI, laporan eksekutif, deployment akhir |
+| 2 — Fondasi sistem | ✅ Selesai | Auth, RBAC, organisasi, master pegawai, impor/ekspor, audit |
+| 3 — Administrasi kepegawaian | ✅ Selesai | Rekrutmen, kontrak + pengingat, SK, mutasi, surat, persetujuan, notifikasi |
+| 4 — Presensi & izin | ✅ Selesai | Presensi GPS radius + selfie, izin, koreksi/pengecualian, antrean offline |
+| 5 — Penggajian & slip gaji | ✅ Selesai | Kalkulator gaji, BPJS, PPh 21 TER, penyesuaian, laporan Excel, slip PDF |
+| 6 — KPI & pembinaan | ✅ Selesai | Template indikator, alur penilaian, catatan pembinaan |
+| 7 — Dashboard & laporan | ✅ Selesai | Dashboard per peran, rekap absensi, laporan payroll, ekspor |
+| 8 — Finalisasi & deployment | ✅ Selesai | 2FA, security headers, backup harian, domain produksi |
+
+### 1A. Hardening produksi (15-12-2026)
+
+- Domain produksi `https://hris.pis.sch.id`; `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_ENCRYPT=true`, `SESSION_SECURE_COOKIE=true`, `LOG_LEVEL=info`.
+- 2FA TOTP opsional per pengguna (`pragmarx/google2fa-laravel`); rahasia disimpan terenkripsi dan percobaan OTP dibatasi 5/60 detik.
+- Middleware `SecurityHeaders` (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP, HSTS saat HTTPS).
+- Backup basis data harian 02.00 via Scheduler + Windows Task Scheduler `PIS-HRIS-ScheduleRun`.
+- Antrean presensi offline (IndexedDB) dengan sinkronisasi otomatis saat online dan penanganan sesi kedaluwarsa; waktu presensi mengikuti waktu server saat sinkronisasi.
+- Email memakai `MAIL_MAILER=log` sampai kredensial SMTP tersedia.
+- `php artisan storage:link` aktif untuk berkas publik.
+- Full suite 15-12-2026: 89 tes lulus, 0 gagal, 427 assertion. `AttendanceTrendSeeder` otomatis dilewati saat unit test agar data demo tidak mencemari assertion.
 
 ---
 
@@ -125,7 +138,7 @@ Langkah Yayasan belum di-seed karena menunggu K-26.
 `LOW/{tahun}/{urut:4}` (lowongan), `PLM/...` (pelamar), `KTR/...` (kontrak), `SK/...` (SK), `SRT/...` (surat). Seluruhnya **sementara** sampai K-18 dijawab.
 
 ### 4A.5 Pengujian
-38 pengujian otomatis (213 assertion) lulus pada MySQL `pis_kepegawaian_test`. Rincian di `TEST_REPORT.md` §13.
+89 pengujian otomatis (427 assertion) lulus pada MySQL `pis_kepegawaian_test` (15-12-2026). Rincian di `TEST_REPORT.md` §18. Jalankan `php artisan config:clear` sebelum `php artisan test` karena config cache produksi membekukan `APP_ENV=production`; setelah pengujian, cachekan kembali untuk produksi.
 
 ---
 
@@ -166,7 +179,7 @@ Langkah Yayasan belum di-seed karena menunggu K-26.
 ## 7. Cara menjalankan
 
 ```powershell
-# 1. Pastikan MySQL berjalan (port 3306)
+# 1. Pastikan MySQL berjalan (port 3307)
 
 # 2. Siapkan basis data (sekali saja)
 mysql -u root -e "CREATE DATABASE IF NOT EXISTS pis_kepegawaian CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -178,11 +191,11 @@ php artisan migrate:fresh --seed
 npm install
 npm run build
 
-# 5. Jalankan aplikasi
-php artisan serve
+# 5. Jalankan aplikasi (akses dari HP di jaringan yang sama)
+php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-Buka `http://127.0.0.1:8000`, masuk dengan akun DEMO pada §4.3.
+Buka `http://127.0.0.1:8000` (lokal) atau `http://<IP-laptop>:8000` (HP). Produksi: `https://hris.pis.sch.id`.
 
 Pengujian:
 
@@ -193,12 +206,13 @@ python scripts\check_docs.py
 
 ---
 
-## 8. Pekerjaan berikutnya (Tahap 4)
+## 8. Pekerjaan berikutnya (pasca go-live)
 
-1. Jawab klarifikasi yang masih menghambat: K-08, K-18, K-26, serta K-01..K-04, K-09, K-13, K-22, K-23, K-31, K-34 untuk tahap lanjutan.
-2. Bangun presensi mandiri GPS radius + foto selfie, pengajuan izin/cuti, dan koreksi presensi — sesuai `DEVELOPMENT_ROADMAP.md`.
-3. Uji manual alur berkas yang belum tercakup (ekspor Excel, unggah dokumen/foto, tampilan peramban, tata letak PDF).
-4. Perbarui `TEST_REPORT.md`, `CHANGELOG.md`, dan dokumen ini setiap tahap.
+1. Verifikasi akses dari HP di LAN (`http://10.1.10.134:8000`) dan melalui domain `https://hris.pis.sch.id` (DNS + sertifikat HTTPS + `SESSION_SECURE_COOKIE`).
+2. UAT per peran (admin, HRD, keuangan, pimpinan, kepala, pegawai) di peramban nyata, termasuk tampilan PDF dan unggah berkas.
+3. Jawab klarifikasi yang masih terbuka: K-08, K-18, K-26, serta K-01..K-04, K-09, K-13, K-22, K-23, K-31, K-34.
+4. Jika akses publik dari luar kantor diperlukan, gunakan Tailscale (tunnel Cloudflare gagal pada port QUIC/TCP 7844 di jaringan ini).
+5. Perbarui `TEST_REPORT.md`, `CHANGELOG.md`, dan dokumen ini setiap perubahan besar.
 
 ---
 
@@ -209,3 +223,4 @@ python scripts\check_docs.py
 | 18-11-2026 | 1.0 | Tahap 1 selesai; blueprint lengkap |
 | 18-11-2026 | 1.1 | Tahap 2 selesai; toolchain terpasang, fondasi aplikasi berjalan, 29 uji lulus |
 | 18-11-2026 | 1.2 | Tahap 3 selesai; rekrutmen, kontrak, SK, mutasi, surat, persetujuan, notifikasi; 38 uji lulus (213 assertion) |
+| 15-12-2026 | 1.4 | Tahap 8 selesai; 2FA, security headers, backup harian, domain produksi, antrean presensi offline |

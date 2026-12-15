@@ -3,7 +3,7 @@
 @section('content')
 @php($u = auth()->user())
 @php($hour = (int) now('Asia/Jakarta')->format('H'))
-@php($greeting = $hour < 11 ? 'Selamat pagi' : ($hour < 15 ? 'Selamat siang' : ($hour < 18 ? 'Selamat sore' : 'Selamat malam')))
+@php($greeting = 'Assalamu\'alaikum')
 
 <!-- Hero Greeting -->
 <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 px-6 py-8 text-white shadow-lg shadow-emerald-900/10 sm:px-8 sm:py-10">
@@ -164,14 +164,14 @@
                     <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-sky-500"></span>Izin</span>
                 </div>
             </div>
-            <div class="mt-4 h-64"><canvas id="attendanceChart"></canvas></div>
+            <div class="mt-4 h-64"><canvas id="attendanceChart" style="display: block; box-sizing: border-box; height: 256px; width: 553px;" width="553" height="256"></canvas></div>
         </div>
     @endif
     @if($categoryChart)
         <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
             <h3 class="text-sm font-bold text-slate-900">Komposisi Pegawai</h3>
             <p class="mt-0.5 text-xs text-slate-400">Berdasarkan kategori</p>
-            <div class="mt-4 h-64"><canvas id="categoryChart"></canvas></div>
+            <div class="mt-4 h-64"><canvas id="categoryChart" style="display: block; box-sizing: border-box; height: 256px; width: 241px;" width="241" height="256"></canvas></div>
         </div>
     @endif
 </div>

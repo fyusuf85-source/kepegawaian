@@ -100,7 +100,7 @@ class PayrollService
                 'type' => $adjustment->type,
                 'quantity' => 1,
                 'unit_rate' => $adjustment->amount,
-                'amount' => $adjustment->type === 'potongan' ? -abs($adjustment->amount) : abs($adjustment->amount),
+                'amount' => abs((float) $adjustment->amount),
                 'formula_note' => 'Penyesuaian disetujui: '.$adjustment->reason,
                 'source_type' => 'manual_adjustment',
                 'source_id' => $adjustment->id,
@@ -115,7 +115,7 @@ class PayrollService
         $gross = $deduction = $employer = 0.0;
         foreach ($rows as $row) {
             $income = (float) $row->details->where('type', 'penghasilan')->sum('amount');
-            $cuts = abs((float) $row->details->where('type', 'potongan')->sum('amount'));
+            $cuts = (float) $row->details->where('type', 'potongan')->sum(fn ($d) => abs((float) $d->amount));
             $employerForEmployee = (float) $row->details->where('type', 'iuran_pemberi')->sum('amount');
             $row->update(['gross' => $income, 'total_deduction' => $cuts, 'employer_contribution' => $employerForEmployee, 'net' => $income - $cuts]);
             $gross += $income; $deduction += $cuts; $employer += $employerForEmployee;
@@ -125,15 +125,34 @@ class PayrollService
 
     public function lock(PayrollPeriod $period, User $user): void
     {
-        if ($period->isLocked()) throw ValidationException::withMessages(['period' => 'Periode sudah dikunci.']);
-        $approved = \App\Models\ApprovalInstance::query()->where('subject_type', $period->getMorphClass())->where('subject_id', $period->id)->where('status', 'disetujui')->exists();
-        if (! $approved) throw ValidationException::withMessages(['period' => 'Periode wajib mendapat persetujuan HRD, Keuangan, dan Pimpinan sebelum dikunci.']);
-        $run = $period->runs()->where('status', 'final')->latest('version')->first();
-        if (! $run) throw ValidationException::withMessages(['period' => 'Periode hanya dapat dikunci setelah payroll disetujui dan run berstatus final.']);
-        if (! $period->summaries()->exists()) throw ValidationException::withMessages(['period' => 'Snapshot absensi wajib tersedia sebelum periode dikunci.']);
-        $period->summaries()->update(['is_locked' => true]);
-        Attendance::query()->whereBetween('work_date', [$period->start_date, $period->end_date])->update(['is_locked' => true, 'payroll_period_id' => $period->id]);
-        $period->update(['status' => 'dikunci', 'locked_at' => now(), 'locked_by' => $user->id]);
-        $this->audit->recordRaw('payroll.period.locked', PayrollPeriod::class, $period->id);
+        DB::transaction(function () use ($period, $user): void {
+            $period = PayrollPeriod::query()->lockForUpdate()->findOrFail($period->id);
+
+            if ($period->isLocked()) throw ValidationException::withMessages(['period' => 'Periode sudah dikunci.']);
+            $approved = \App\Models\ApprovalInstance::query()->where('subject_type', $period->getMorphClass())->where('subject_id', $period->id)->where('status', 'disetujui')->exists();
+            if (! $approved) throw ValidationException::withMessages(['period' => 'Periode wajib mendapat persetujuan HRD, Keuangan, dan Pimpinan sebelum dikunci.']);
+            $run = $period->runs()->where('status', 'final')->latest('version')->first();
+            if (! $run) throw ValidationException::withMessages(['period' => 'Periode hanya dapat dikunci setelah payroll disetujui dan run berstatus final.']);
+            if (! $period->summaries()->exists()) throw ValidationException::withMessages(['period' => 'Snapshot absensi wajib tersedia sebelum periode dikunci.']);
+
+            $loanIds = PayrollDetail::query()
+                ->whereIn('payroll_run_employee_id', $run->employees()->select('id'))
+                ->where('source_type', 'loan_installment')
+                ->whereNotNull('source_id')
+                ->pluck('source_id')
+                ->unique();
+
+            foreach ($loanIds as $loanId) {
+                $loan = \App\Models\Loan::query()->lockForUpdate()->find($loanId);
+                if ($loan && $loan->paid_installments < $loan->tenor_months) {
+                    $loan->increment('paid_installments');
+                }
+            }
+
+            $period->summaries()->update(['is_locked' => true]);
+            Attendance::query()->whereBetween('work_date', [$period->start_date, $period->end_date])->update(['is_locked' => true, 'payroll_period_id' => $period->id]);
+            $period->update(['status' => 'dikunci', 'locked_at' => now(), 'locked_by' => $user->id]);
+            $this->audit->recordRaw('payroll.period.locked', PayrollPeriod::class, $period->id);
+        });
     }
 }

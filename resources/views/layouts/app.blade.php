@@ -74,13 +74,33 @@
             </div>
             <div class="flex items-center gap-3">
                 <span class="hidden text-xs font-medium text-slate-400 sm:block">{{ now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
-                <a href="{{ route('notifications.index') }}" class="relative rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
-                    @php($unreadCount = \App\Models\Notification::query()->where('user_id', $u->id)->whereNull('read_at')->count())
-                    @if($unreadCount > 0)
-                        <span class="absolute right-1.5 top-1.5 flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-rose-500"></span></span>
-                    @endif
-                </a>
+                <div class="relative">
+                    <button onclick="document.getElementById('notif-dropdown').classList.toggle('hidden')" class="relative rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus:outline-none">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        @php($unreadCount = \App\Models\Notification::query()->where('user_id', $u->id)->whereNull('read_at')->count())
+                        @if($unreadCount > 0)
+                            <span class="absolute right-1.5 top-1.5 flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-rose-500"></span></span>
+                        @endif
+                    </button>
+                    <div id="notif-dropdown" class="absolute right-0 mt-2 hidden w-80 rounded-xl border border-slate-200 bg-white p-3 shadow-lg z-50">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Notifikasi Terbaru</span>
+                            <a href="{{ route('notifications.index') }}" class="text-xs font-semibold text-emerald-600 hover:underline">Semua</a>
+                        </div>
+                        <div class="max-h-64 overflow-y-auto space-y-2 text-xs">
+                            @php($recentNotifs = \App\Models\Notification::query()->where('user_id', $u->id)->latest()->take(5)->get())
+                            @forelse($recentNotifs as $notif)
+                                <div class="p-2 rounded-lg bg-slate-50 {{ $notif->read_at ? '' : 'border-l-2 border-emerald-500 font-medium' }}">
+                                    <p class="text-slate-800">{{ $notif->title ?? 'Notifikasi' }}</p>
+                                    <p class="text-slate-500 mt-0.5 truncate">{{ $notif->message }}</p>
+                                    <span class="text-[10px] text-slate-400 mt-1 block">{{ $notif->created_at->diffForHumans() }}</span>
+                                </div>
+                            @empty
+                                <p class="text-center py-4 text-slate-400">Tidak ada notifikasi</p>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
                 <a href="{{ route('profile.show') }}" class="hidden rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 sm:block">Profil</a>
             </div>
         </header>
@@ -130,6 +150,105 @@ function toggleSidebar() {
 }
 initSidebar();
 window.addEventListener('resize', initSidebar);
+
+// Navigasi kolapsibel
+function toggleNavSection(btn) {
+    const body = btn.nextElementSibling;
+    body.classList.toggle('hidden');
+}
+
+// Buka otomatis section yang memuat halaman aktif
+document.querySelectorAll('.nav-section').forEach(function (section) {
+    const body = section.querySelector('.nav-section-body');
+    const hasActive = body && body.querySelector('.bg-emerald-50');
+    if (hasActive) {
+        body.classList.remove('hidden');
+    }
+});
+
+// Cepat lompat menu (Ctrl+K)
+window.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        const inp = document.getElementById('quick-jump-input');
+        if (!inp) return;
+        const modal = document.getElementById('quick-jump-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        inp.focus();
+    }
+});
+function closeQuickJump() {
+    const modal = document.getElementById('quick-jump-modal');
+    if (modal) modal.classList.add('hidden');
+}
+document.querySelectorAll('.quick-jump-link').forEach(function (el) {
+    el.addEventListener('click', closeQuickJump);
+});
+</script>
+
+
+<!-- Quick Jump Modal (Ctrl+K) -->
+<div id="quick-jump-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target===this) closeQuickJump()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6 border border-slate-100">
+        <div class="flex items-center gap-2 mb-4">
+            <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <p class="font-semibold text-slate-900">Cepat Lompat</p>
+        </div>
+        <div class="relative mb-6">
+            <input id="quick-jump-input" type="text" placeholder="Ketik nama menu…" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+            <span class="absolute right-3 top-2.5 text-[10px] text-slate-400">Ctrl + K</span>
+        </div>
+        <div id="quick-jump-results" class="max-h-60 overflow-y-auto space-y-1 text-sm">
+            <!-- Diisi otomatis oleh JS dari semua <a> di sidebar -->
+        </div>
+        <template id="quick-jump-template">
+            <div class="quick-jump-link px-3 py-2 rounded-lg hover:bg-slate-50 cursor-pointer flex items-center justify-between group">
+                <span class="flex-1 truncate text-slate-700"></span>
+                <span class="text-[10px] text-slate-400 group-hover:text-emerald-600"></span>
+            </div>
+        </template>
+        <p class="text-[11px] text-slate-400 text-center">Tekan Esc untuk menutup</p>
+    </div>
+</div>
+
+<script>
+// Quick Jump logic
+(function () {
+    const input = document.getElementById('quick-jump-input');
+    const results = document.getElementById('quick-jump-results');
+    const template = document.getElementById('quick-jump-template');
+    let links = [];
+
+    document.querySelectorAll('#sidebar a').forEach(function (a) {
+        const label = a.querySelector('span');
+        if (!label) return;
+        links.push({ el: a, label: label.textContent.trim(), href: a.getAttribute('href') });
+    });
+
+    input.addEventListener('input', function () {
+        const q = input.value.toLowerCase();
+        results.innerHTML = '';
+        links.filter(function (l) { return l.label.toLowerCase().includes(q); }).slice(0, 8).forEach(function (l) {
+            const node = document.importNode(template.content, true);
+            const span = node.querySelector('span');
+            const meta = node.querySelector('span:last-child');
+            span.textContent = l.label;
+            meta.textContent = l.href.replace(window.location.origin, '');
+            node.querySelector('.quick-jump-link').addEventListener('click', function (e) {
+                e.preventDefault();
+                window.location.href = l.href;
+                closeQuickJump();
+            });
+            results.appendChild(node);
+        });
+        if (!q) results.innerHTML = '';
+    });
+
+    window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeQuickJump();
+    });
+})();
 </script>
 @stack('scripts')
 </body>

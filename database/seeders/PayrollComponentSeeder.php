@@ -34,6 +34,7 @@ class PayrollComponentSeeder extends Seeder
             ['code' => 'bpjs_kesehatan_pegawai', 'name' => 'Iuran BPJS Kesehatan Pegawai', 'type' => 'potongan', 'category' => 'bpjs', 'calculation_method' => 'percentage', 'sort_order' => 121],
             ['code' => 'bpjs_kesehatan_pemberi', 'name' => 'Iuran BPJS Kesehatan Pemberi Kerja', 'type' => 'iuran_pemberi', 'category' => 'bpjs', 'calculation_method' => 'percentage', 'sort_order' => 130],
             ['code' => 'pph21', 'name' => 'PPh 21', 'type' => 'potongan', 'category' => 'pajak', 'calculation_method' => 'formula', 'sort_order' => 140],
+            ['code' => 'potongan_pinjaman', 'name' => 'Potongan Cicilan Pinjaman', 'type' => 'potongan', 'category' => 'potongan', 'calculation_method' => 'fixed', 'sort_order' => 150],
         ];
 
         foreach ($components as $c) {

@@ -46,6 +46,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'show'])->name('login');
     Route::post('login', [LoginController::class, 'login'])->name('login.attempt');
+    Route::post('login/batal', [LoginController::class, 'cancelTwoFactor'])->name('login.cancel');
 });
 
 Route::middleware(['auth', 'active'])->group(function () {

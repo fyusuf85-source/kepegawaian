@@ -59,7 +59,7 @@
                     <div class="flex-1">
                         <p class="text-sm font-semibold">Persetujuan Berjenjang</p>
                         <p class="text-xs text-slate-500">HRD mengajukan, lalu Keuangan → Pimpinan.</p>
-                        @if(!$period->isLocked() && in_array($period->status, ['dihitung', 'diperiksa'], true))
+                        @if(!$period->isLocked() && in_array($period->status, ['dihitung', 'diperiksa'], true) && auth()->user()->hasPermission('payroll.review'))
                         <form method="POST" action="{{ route('payroll.submit', $period) }}" class="mt-2">@csrf
                             <button class="w-full rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800">Ajukan Persetujuan</button>
                         </form>
@@ -132,9 +132,12 @@
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            @php
+                $rows = $run ? $run->employees()->with(['employee:id,full_name,nip','attendanceSummary'])->paginate(25) : collect();
+            @endphp
             <div class="border-b border-slate-100 bg-slate-50/50 px-5 py-4 flex items-center justify-between">
                 <h3 class="text-sm font-bold text-slate-700">Rincian Per Pegawai</h3>
-                <div class="text-xs text-slate-500">Menampilkan 20 data terbaru</div>
+                <div class="text-xs text-slate-500">{{ $run ? 'Total '.$rows->total().' pegawai' : 'Belum ada run' }}</div>
             </div>
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -148,9 +151,6 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        @php
-                            $rows = $run ? $run->employees()->with(['employee:id,full_name,nip','attendanceSummary'])->limit(20)->get() : collect();
-                        @endphp
                         @forelse($rows as $row)
                         @php $summary = $row->attendanceSummary; @endphp
                         <tr>
@@ -181,9 +181,9 @@
                     </tbody>
                 </table>
             </div>
-            @if($run && $run->employees()->count() > 20)
-            <div class="bg-slate-50 px-5 py-3 text-center border-t border-slate-100">
-                <a href="#" class="text-xs font-bold text-emerald-700 hover:underline">Lihat Semua Data Pegawai</a>
+            @if($run && $rows->hasPages())
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-100">
+                {{ $rows->links() }}
             </div>
             @endif
         </div>

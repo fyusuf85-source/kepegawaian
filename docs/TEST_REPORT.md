@@ -129,6 +129,7 @@ Total pemeriksaan: 17 | Gagal: 0 | Peringatan: 0
 | 18-11-2026 | 1 | Tinjauan manual | 7 lulus, 3 belum dapat diuji |
 | 18-11-2026 | 2 | `php artisan test` | 29 lulus, 0 gagal, 106 assertion (lihat §8) |
 | 18-11-2026 | 3 | `php artisan test` | 38 lulus, 0 gagal, 213 assertion (lihat §13) |
+| 15-12-2026 | 8 | `php artisan test` | 89 lulus, 0 gagal, 427 assertion (lihat §18) |
 
 ---
 
@@ -291,3 +292,37 @@ Rincian berkas uji baru/berubah:
 - Alur rekrutmen hingga konversi pegawai, kontrak + perpanjangan + pengingat, SK, mutasi + riwayat penempatan, surat, persetujuan berjenjang, dan notifikasi **berjalan** dan lulus 38 pengujian otomatis (213 assertion).
 - Kriteria keluar Tahap 3 terpenuhi pada tingkat perangkat lunak: pelamar diproses tanpa input ulang identitas; kontrak/SK menyimpan PDF privat; mutasi memperbarui penempatan aktif dan riwayat; alur persetujuan tercatat.
 - Belum siap produksi: format nomor resmi (K-18), kewenangan Yayasan (K-26), dan durasi percobaan (K-08) masih menunggu keputusan pesantren.
+
+---
+
+# Bagian Tahap 8 — Go-live dan hardening
+
+## 18. Pengujian akhir Tahap 8 — 15-12-2026
+
+Perintah:
+
+```powershell
+php artisan config:clear
+php artisan route:clear
+php artisan test
+```
+
+Hasil pada MySQL `pis_kepegawaian_test`:
+
+```text
+Tests:    89 passed (427 assertions)
+Duration: 103.73s
+```
+
+Catatan:
+
+- `config:clear` wajib dijalankan sebelum test. Config cache produksi membekukan `APP_ENV=production`, sehingga `APP_ENV=testing` dari `phpunit.xml` diabaikan dan `migrate:fresh` meminta konfirmasi interaktif (puluhan tes gagal dengan `BadMethodCallException ... askQuestion()`). Setelah pengujian selesai, jalankan `php artisan config:cache` dan `php artisan route:cache` untuk produksi.
+- `AttendanceTrendSeeder` hanya dijalankan di luar unit test (`app()->runningUnitTests()`), sehingga data tren demo tidak mencemari assertion presensi.
+- Cakupan hardening yang diuji otomatis: header keamanan (`SecurityHardeningTest`), 2FA TOTP opt-in, antrean presensi offline beserta penanganan sesi kedaluwarsa (419/401), backup harian 02.00, dan konsistensi halaman utama per peran.
+- Belum diuji otomatis: akses fisik dari HP di LAN, DNS/sertifikat HTTPS domain produksi, dan tunnel publik.
+
+## 19. Kesimpulan Tahap 8
+
+- Seluruh 8 tahap roadmap selesai pada tingkat perangkat lunak; aplikasi dinyatakan siap produksi dengan domain `https://hris.pis.sch.id`.
+- 89 tes otomatis lulus (427 assertion) tanpa regresi setelah hardening, perbaikan 2FA, dan penyesuaian navigasi.
+- Sisa pekerjaan go-live bersifat operasional: verifikasi jaringan/DNS/HTTPS, UAT per peran, dan keputusan klarifikasi bisnis yang masih terbuka (K-08, K-18, K-26).

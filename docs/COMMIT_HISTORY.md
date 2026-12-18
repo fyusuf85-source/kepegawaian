@@ -541,3 +541,100 @@ feat: sempurnakan dashboard, profil, kalender dan tampilan HRIS
 - Ubah · `routes/web.php`
 
 </details>
+
+## [b90d950](https://github.com/fyusuf85-source/kepegawaian/commit/b90d950fb8fd8569f50f8fb84ab77b4f60c5b796) · 2026-12-18
+
+docs: rilis versi 1.1.0 dan lengkapi riwayat proyek
+
+<details>
+<summary>10 perubahan berkas</summary>
+
+- Ubah · `README.md`
+- Tambah · `VERSION`
+- Ubah · `config/app.php`
+- Ubah · `docs/CHANGELOG.md`
+- Tambah · `docs/COMMIT_HISTORY.md`
+- Ubah · `docs/DEVELOPMENT_PROGRESS.md`
+- Ubah · `docs/TEST_REPORT.md`
+- Ubah · `resources/views/layouts/app.blade.php`
+- Ubah · `resources/views/layouts/guest.blade.php`
+- Tambah · `scripts/update_commit_history.py`
+
+</details>
+
+## [0a3e1e5](https://github.com/fyusuf85-source/kepegawaian/commit/0a3e1e599092d37798377cae69906fe4f43022d3) · 2026-12-18
+
+chore: keluarkan folder BAHAN dari repositori
+
+<details>
+<summary>5 perubahan berkas</summary>
+
+- Ubah · `.gitignore`
+- Hapus · `BAHAN/GAJI_PEGAWAI_PIS_2026_10.xlsm`
+- Hapus · `BAHAN/Prompt_Aplikasi_Penggajian.md`
+- Hapus · `BAHAN/~$GAJI_PEGAWAI_PIS_2026_10.xlsm`
+- Ubah · `docs/CHANGELOG.md`
+
+</details>
+
+## [58bea40](https://github.com/fyusuf85-source/kepegawaian/commit/58bea4060c095ed602d251d878ded7d9c9abec7a) · 2026-12-18
+
+chore: keluarkan catatan lokal dan halaman bawaan dari Git
+
+<details>
+<summary>8 perubahan berkas</summary>
+
+- Ubah · `.gitignore`
+- Hapus · `RINGKASAN_DISKUSI.md`
+- Hapus · `SETUP_CATATAN.md`
+- Ubah · `docs/CHANGELOG.md`
+- Hapus · `prompt-di-folder-kepegawaian.json`
+- Hapus · `query`
+- Hapus · `queryex`
+- Hapus · `resources/views/welcome.blade.php`
+
+</details>
+
+## [5d4d17a](https://github.com/fyusuf85-source/kepegawaian/commit/5d4d17a888818d62e9b2a915b3f84460e5be125e) · 2026-12-18
+
+feat: tambahkan Ruang HR dan pengingat kepegawaian
+
+<details>
+<summary>34 perubahan berkas</summary>
+
+- Ubah · `README.md`
+- Tambah · `app/Console/Commands/SendHrWorkspaceReminders.php`
+- Tambah · `app/Http/Controllers/HrWorkspaceController.php`
+- Tambah · `app/Models/BiodataChangeRequest.php`
+- Tambah · `app/Models/EmployeeTraining.php`
+- Tambah · `app/Models/HrTask.php`
+- Tambah · `app/Models/HrWorkflow.php`
+- Tambah · `app/Models/StaffSurvey.php`
+- Tambah · `app/Models/StaffSurveyResponse.php`
+- Tambah · `app/Models/StaffingPlan.php`
+- Tambah · `database/migrations/2026_12_18_000001_create_hr_workspace_tables.php`
+- Ubah · `docs/CHANGELOG.md`
+- Tambah · `docs/HR_WORKSPACE.md`
+- Tambah · `public/css/hr-workspace.css`
+- Ubah · `resources/views/employees/show.blade.php`
+- Tambah · `resources/views/hr-workspace/analytics.blade.php`
+- Tambah · `resources/views/hr-workspace/biodata.blade.php`
+- Tambah · `resources/views/hr-workspace/employee-select.blade.php`
+- Tambah · `resources/views/hr-workspace/index.blade.php`
+- Tambah · `resources/views/hr-workspace/lifecycle.blade.php`
+- Tambah · `resources/views/hr-workspace/pending.blade.php`
+- Tambah · `resources/views/hr-workspace/staffing.blade.php`
+- Tambah · `resources/views/hr-workspace/surveys.blade.php`
+- Tambah · `resources/views/hr-workspace/task-row.blade.php`
+- Tambah · `resources/views/hr-workspace/tasks.blade.php`
+- Tambah · `resources/views/hr-workspace/training-form.blade.php`
+- Tambah · `resources/views/hr-workspace/training.blade.php`
+- Ubah · `resources/views/layouts/_nav.blade.php`
+- Ubah · `resources/views/layouts/app.blade.php`
+- Ubah · `resources/views/notifications/index.blade.php`
+- Ubah · `resources/views/partials/dashboard-focus.blade.php`
+- Ubah · `routes/console.php`
+- Ubah · `routes/web.php`
+- Tambah · `tests/Feature/HrWorkspaceTest.php`
+
+</details>

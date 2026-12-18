@@ -4,6 +4,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 
 ## [Belum dirilis]
 
+## [1.2.0] — 18-12-2026 — Ruang HR
+
 ### Ditambahkan
 - Ruang HR untuk tugas, checklist onboarding/offboarding, pengajuan biodata, pelatihan, analitik, rencana pegawai, dan survei.
 - Pengingat harian untuk tugas, persetujuan, dokumen, masa percobaan, serta sertifikat.

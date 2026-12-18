@@ -2,7 +2,7 @@
 
 Sistem informasi kepegawaian untuk **Pesantren Imam Syafi'i**, Sukamakmur, Aceh Besar.
 
-**Versi aplikasi 1.1.0** · [Catatan rilis](docs/CHANGELOG.md) · [Riwayat commit](docs/COMMIT_HISTORY.md) · [Semua commit GitHub](https://github.com/fyusuf85-source/kepegawaian/commits/main)
+**Versi aplikasi 1.2.0** · [Catatan rilis](docs/CHANGELOG.md) · [Riwayat commit](docs/COMMIT_HISTORY.md) · [Semua commit GitHub](https://github.com/fyusuf85-source/kepegawaian/commits/main)
 
 ## Fitur utama
 

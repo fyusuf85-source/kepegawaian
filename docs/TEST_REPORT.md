@@ -336,3 +336,10 @@ Catatan:
 | Versi dari konfigurasi aplikasi | 1.1.0, sesuai berkas VERSION |
 
 Suite pengujian aplikasi lengkap belum dijalankan untuk pembaruan dokumentasi ini. Hasil pengujian sebelumnya tercatat pada bagian terkait.
+
+## Pemeriksaan rilis 1.2.0 — 18-12-2026
+
+- Sintaks 30 berkas PHP dan Blade yang berubah diperiksa, 0 gagal.
+- 12 rute Ruang HR dan jadwal hr:remind terdaftar.
+- Migrasi tabel Ruang HR berhasil dijalankan dan tercatat Ran pada basis data produksi.
+- Pengujian menyeluruh belum dijalankan untuk rilis ini.

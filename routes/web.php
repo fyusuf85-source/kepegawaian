@@ -50,6 +50,8 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'active'])->group(function () {
+
+
     Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
     Route::get('ubah-kata-sandi', [PasswordController::class, 'edit'])->name('password.change');
@@ -318,5 +320,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('master/komponen-gaji', [PayrollComponentController::class, 'store'])->name('payroll.components.store');
         Route::get('master/komponen-gaji/{component}/ubah', [PayrollComponentController::class, 'edit'])->name('payroll.components.edit');
         Route::put('master/komponen-gaji/{component}', [PayrollComponentController::class, 'update'])->name('payroll.components.update');
+
     });
 });
+
+// Preview UI modern (tanpa mengubah UI lama) - publik untuk demo
+Route::get('preview-ui', function () {
+    return view('preview.ui-preview');
+})->name('preview.ui');

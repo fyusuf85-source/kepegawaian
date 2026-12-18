@@ -98,7 +98,14 @@ class DashboardController extends Controller
             $attendanceQuery = \App\Models\Attendance::query()
                 ->whereIn('work_date', $days)
                 ->whereIn('employee_id', Employee::query()->visibleTo($user)->select('id'));
-            $rows = $attendanceQuery->selectRaw('work_date, status, count(*) as total')->groupBy('work_date', 'status')->get();
+            $rows = $attendanceQuery->selectRaw('work_date, status, count(*) as total')
+                ->groupBy('work_date', 'status')
+                ->get()
+                ->map(fn ($row) => [
+                    'work_date' => $row->work_date->toDateString(),
+                    'status' => $row->status,
+                    'total' => (int) $row->total,
+                ]);
             $attendanceChart = [
                 'labels' => $days->map(fn ($d) => Carbon::parse($d)->translatedFormat('d M'))->values(),
                 'hadir' => $days->map(fn ($d) => (int) $rows->where('work_date', $d)->where('status', 'hadir')->sum('total'))->values(),

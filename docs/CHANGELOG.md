@@ -5,6 +5,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 ## [Belum dirilis]
 
 ### Pemeliharaan repositori
+- Catatan percakapan, catatan setup lokal, berkas query lokal, dan halaman welcome bawaan dikeluarkan dari Git. Salinan lokal dipertahankan.
 - Folder BAHAN dikeluarkan dari repositori dan diabaikan oleh Git. Berkas lokal dipertahankan.
 
 ## [1.1.0] — 18-12-2026 — Penyempurnaan tampilan dan alur kerja

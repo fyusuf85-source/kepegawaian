@@ -26,3 +26,11 @@ Thumbs.db
 /.opencode
 /storage/app/private/employees
 /BAHAN/
+
+# Catatan lokal dan halaman bawaan yang tidak digunakan
+/prompt-di-folder-kepegawaian.json
+/query
+/queryex
+/SETUP_CATATAN.md
+/RINGKASAN_DISKUSI.md
+/resources/views/welcome.blade.php

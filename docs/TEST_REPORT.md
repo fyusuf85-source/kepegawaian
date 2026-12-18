@@ -326,3 +326,13 @@ Catatan:
 - Seluruh 8 tahap roadmap selesai pada tingkat perangkat lunak; aplikasi dinyatakan siap produksi dengan domain `https://hris.pis.sch.id`.
 - 89 tes otomatis lulus (427 assertion) tanpa regresi setelah hardening, perbaikan 2FA, dan penyesuaian navigasi.
 - Sisa pekerjaan go-live bersifat operasional: verifikasi jaringan/DNS/HTTPS, UAT per peran, dan keputusan klarifikasi bisnis yang masih terbuka (K-08, K-18, K-26).
+
+## Pemeriksaan versi 1.1.0 — 18-12-2026
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Konsistensi dokumentasi | 17 lulus, 0 gagal, 0 peringatan |
+| Sintaks PHP konfigurasi aplikasi | Lulus |
+| Versi dari konfigurasi aplikasi | 1.1.0, sesuai berkas VERSION |
+
+Suite pengujian aplikasi lengkap belum dijalankan untuk pembaruan dokumentasi ini. Hasil pengujian sebelumnya tercatat pada bagian terkait.

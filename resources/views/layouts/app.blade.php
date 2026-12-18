@@ -246,7 +246,7 @@ try { if (localStorage.getItem('pis_sidebar_compact') === '1') document.body.cla
         </main>
 
         <footer class="app-footer border-t border-slate-200/80 bg-white px-4 py-4 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
-            &copy; {{ date('Y') }} Aplikasi Kepegawaian PIS &middot; Pesantren Imam Syafi'i
+            &copy; {{ date('Y') }} Aplikasi Kepegawaian PIS &middot; Pesantren Imam Syafi'i &middot; v{{ config('app.version') }}
         </footer>
     </div>
 </div>

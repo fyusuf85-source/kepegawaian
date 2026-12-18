@@ -2,6 +2,24 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi semantik.
 
+## [1.1.0] — 18-12-2026 — Penyempurnaan tampilan dan alur kerja
+
+### Ditambahkan
+- Mode gelap dan terang dengan pilihan tersimpan di browser.
+- Kalender kepegawaian untuk hari libur, jadwal pribadi, dan cuti sesuai cakupan.
+- Tab profil pegawai dan profil saya, ringkasan persetujuan, serta filter pengguna berdasarkan status dan peran.
+- Ekspor PDF rekap presensi dan penggajian.
+- Versi aplikasi terpusat di `VERSION` dan ditampilkan pada antarmuka.
+
+### Diperbaiki
+- Dashboard menampilkan jumlah hadir termasuk terlambat dan pulang awal, dengan ringkasan sesuai peran.
+- Pesan validasi bahasa Indonesia dan pesan per kolom pada formulir.
+- Tabel utama menyesuaikan layar HP, navigasi formulir lebih ringkas, serta warna tema gelap diperbarui.
+- Pratinjau lama diarsipkan dan tampilan dashboard dipusatkan.
+- Laporan eksekutif memperjelas periode penggajian.
+
+---
+
 ## [1.0.0] — 15-12-2026 — Go-live: Domain Produksi & Hardening
 
 ### Ditambahkan

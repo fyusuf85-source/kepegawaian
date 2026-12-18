@@ -224,3 +224,9 @@ python scripts\check_docs.py
 | 18-11-2026 | 1.1 | Tahap 2 selesai; toolchain terpasang, fondasi aplikasi berjalan, 29 uji lulus |
 | 18-11-2026 | 1.2 | Tahap 3 selesai; rekrutmen, kontrak, SK, mutasi, surat, persetujuan, notifikasi; 38 uji lulus (213 assertion) |
 | 15-12-2026 | 1.4 | Tahap 8 selesai; 2FA, security headers, backup harian, domain produksi, antrean presensi offline |
+
+## Pembaruan aplikasi 1.1.0 — 18-12-2026
+
+Dashboard dan angka kehadiran diperbarui. Profil bertab, kalender, tema gelap, filter pengguna, validasi berbahasa Indonesia, kartu mobile, serta ekspor PDF laporan ditambahkan atau disempurnakan.
+
+Versi aplikasi disimpan di `VERSION`. Riwayat perubahan tersedia di `CHANGELOG.md` dan daftar berkas per commit di `COMMIT_HISTORY.md`.

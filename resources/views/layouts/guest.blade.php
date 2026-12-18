@@ -101,7 +101,7 @@
         <section class="auth-form-panel" aria-label="Formulir akses aplikasi">
             <div class="auth-form-wrap">
                 @yield('content')
-                <p class="form-footer">Gunakan akun yang diberikan administrator. Aktivitas masuk dicatat oleh aplikasi.</p>
+                <p class="form-footer">Gunakan akun yang diberikan administrator. Aktivitas masuk dicatat oleh aplikasi. · v{{ config('app.version') }}</p>
             </div>
         </section>
     </main>

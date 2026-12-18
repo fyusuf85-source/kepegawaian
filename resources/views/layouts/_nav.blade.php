@@ -19,6 +19,11 @@
 
 <p class="nav-group-label">Menu aplikasi</p>
 
+<a href="{{ route('hr-workspace.index') }}" class="{{ request()->routeIs('hr-workspace.*') ? $active : $link }} mb-2">
+    <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/></svg>
+    <span>Ruang HR</span>
+</a>
+
 {{-- Kepegawaian --}}
 @if($u->hasAnyPermission(['employee.view.self', 'employee.view.unit', 'employee.view.all']))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">

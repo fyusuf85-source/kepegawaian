@@ -4,6 +4,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 
 ## [Belum dirilis]
 
+### Ditambahkan
+- Ruang HR untuk tugas, checklist onboarding/offboarding, pengajuan biodata, pelatihan, analitik, rencana pegawai, dan survei.
+- Pengingat harian untuk tugas, persetujuan, dokumen, masa percobaan, serta sertifikat.
+- Linimasa karier pada profil pegawai.
+
 ### Pemeliharaan repositori
 - Catatan percakapan, catatan setup lokal, berkas query lokal, dan halaman welcome bawaan dikeluarkan dari Git. Salinan lokal dipertahankan.
 - Folder BAHAN dikeluarkan dari repositori dan diabaikan oleh Git. Berkas lokal dipertahankan.

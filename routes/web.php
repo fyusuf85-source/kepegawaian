@@ -59,6 +59,21 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::middleware('password.changed')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::prefix('ruang-hr')->name('hr-workspace.')->group(function () {
+            $controller = \App\Http\Controllers\HrWorkspaceController::class;
+            Route::get('/', [$controller, 'index'])->name('index');
+            Route::post('tugas', [$controller, 'task'])->name('task');
+            Route::patch('tugas/{task}', [$controller, 'taskUpdate'])->name('task-update');
+            Route::patch('tugas/{task}/status', [$controller, 'taskStatus'])->name('task-status');
+            Route::post('siklus', [$controller, 'workflow'])->name('workflow');
+            Route::post('biodata', [$controller, 'change'])->name('change');
+            Route::patch('biodata/{change}', [$controller, 'reviewChange'])->name('review-change');
+            Route::post('pelatihan', [$controller, 'training'])->name('training');
+            Route::patch('pelatihan/{training}', [$controller, 'trainingUpdate'])->name('training-update');
+            Route::post('rencana', [$controller, 'plan'])->name('plan');
+            Route::post('survei', [$controller, 'survey'])->name('survey');
+            Route::post('survei/{survey}/jawaban', [$controller, 'respond'])->name('respond');
+        });
         Route::get('kalender', \App\Http\Controllers\HrCalendarController::class)->name('calendar.index');
         Route::get('profil', [ProfileController::class, 'show'])->name('profile.show');
 

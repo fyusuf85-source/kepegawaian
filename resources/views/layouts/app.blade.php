@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" class="h-full bg-slate-50">
 <head>
@@ -122,6 +121,7 @@
     <link rel="stylesheet" href="{{ asset('css/pis-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/hris-workspace.css') }}">
     <link rel="stylesheet" href="{{ asset('css/hris-usability.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/hr-workspace.css') }}">
     <script src="{{ asset('js/hris-usability.js') }}" defer></script>
 </head>
 <body class="h-full text-slate-600 antialiased ui-modern">

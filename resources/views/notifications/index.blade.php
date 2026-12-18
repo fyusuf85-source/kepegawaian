@@ -19,7 +19,11 @@
                         <p class="mt-1 text-xs text-slate-500">{{ $notification->type }} · {{ \App\Support\Format::dateTime($notification->created_at) }}</p>
                     </div>
                     <div class="flex items-center gap-3 text-sm">
-                        @if(isset($notification->data['approval_instance_id']))
+                        @if(($notification->data['hr_workspace_tab'] ?? null) === 'approvals')
+                            <a href="{{ route('approvals.index') }}" class="text-emerald-700 hover:underline">Buka persetujuan</a>
+                        @elseif(isset($notification->data['hr_workspace_tab']))
+                            <a href="{{ route('hr-workspace.index', ['tab' => 'tasks']) }}" class="text-emerald-700 hover:underline">Buka Ruang HR</a>
+                        @elseif(isset($notification->data['approval_instance_id']))
                             <a href="{{ route('approvals.show', $notification->data['approval_instance_id']) }}" class="text-emerald-700 hover:underline">Buka</a>
                         @elseif(isset($notification->data['kpi_assessment_id']))
                             <a href="{{ route('kpi.assessments.show', $notification->data['kpi_assessment_id']) }}" class="text-emerald-700 hover:underline">Buka</a>

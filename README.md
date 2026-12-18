@@ -16,6 +16,10 @@ Sistem informasi kepegawaian untuk **Pesantren Imam Syafi'i**, Sukamakmur, Aceh 
 | Laporan | Dashboard sesuai peran, grafik kehadiran, rekap presensi dan payroll, ekspor Excel/PDF |
 | Tampilan | Layout responsif, kartu tabel di HP, mode gelap, tab profil, validasi bahasa Indonesia |
 
+## Ruang HR
+
+Panduan fitur tugas, siklus pegawai, biodata, pelatihan, analitik, kebutuhan pegawai, dan survei tersedia di [Ruang HR](docs/HR_WORKSPACE.md).
+
 ## Menjalankan secara lokal
 
 Prasyarat proyek meliputi PHP 8.3 atau lebih baru, Composer, MySQL, serta Node.js dan npm.

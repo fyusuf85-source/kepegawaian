@@ -19,6 +19,7 @@
     <div class="workspace-actions">
         <a href="{{ route('approvals.index') }}">Pusat persetujuan <span>{{ $stats['pending_approvals'] ?? 0 }}</span></a>
         <a href="{{ route('calendar.index') }}">Kalender</a>
+        <a href="{{ route('hr-workspace.index') }}">Ruang HR</a>
         @if($viewer->hasPermission('leave.request'))
             <a href="{{ route('leave.create') }}">Ajukan cuti / izin</a>
         @endif

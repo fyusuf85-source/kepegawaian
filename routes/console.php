@@ -12,3 +12,8 @@ Schedule::command('contracts:remind')
     ->dailyAt('07:00')
     ->timezone('Asia/Jakarta')
     ->withoutOverlapping();
+
+Schedule::command('hr:remind')
+    ->dailyAt('07:15')
+    ->timezone('Asia/Jakarta')
+    ->withoutOverlapping();

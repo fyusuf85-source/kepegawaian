@@ -305,6 +305,23 @@
 
     <section data-profile-panel="history" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Riwayat Status & Penempatan</h2>
+    @php
+        $careerEvents = $employee->assignments->map(fn ($a) => [
+            'date' => $a->effective_from, 'label' => 'Penempatan',
+            'detail' => ($a->position?->name ?? '—').' · '.($a->orgUnit?->name ?? '—'),
+        ])->concat($employee->statusHistories->map(fn ($h) => [
+            'date' => $h->effective_date, 'label' => 'Status',
+            'detail' => ucfirst(str_replace('_', ' ', $h->status)),
+        ]))->sortByDesc('date');
+    @endphp
+    <div class="career-timeline">
+        <h3>Linimasa karier</h3>
+        @forelse($careerEvents as $event)
+            <div><time>{{ \App\Support\Format::date($event['date']) }}</time><strong>{{ $event['label'] }}</strong><span>{{ $event['detail'] }}</span></div>
+        @empty
+            <p>Belum ada riwayat karier.</p>
+        @endforelse
+    </div>
         <div class="mt-3 grid gap-6 lg:grid-cols-2">
             <div>
                 <h3 class="text-xs font-semibold uppercase text-slate-400">Status Kepegawaian</h3>

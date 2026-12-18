@@ -139,7 +139,26 @@ class EmployeeController extends Controller
             $this->audit->recordRaw('view_sensitive', $employee->getMorphClass(), $employee->id);
         }
 
+        $self = (int) $user->employee_id === (int) $employee->id;
+        $inUnit = Employee::query()->visibleTo($user)->whereKey($employee->id)->exists();
+        $canAttendance = $user->hasPermission('attendance.view.all')
+            || ($inUnit && $user->hasPermission('attendance.view.unit'))
+            || ($self && $user->hasPermission('attendance.view.self'));
+        $canLeave = $user->hasPermission('leave.view.all')
+            || ($inUnit && $user->hasPermission('leave.view.unit'))
+            || ($self && $user->hasPermission('leave.view.self'));
+        $attendanceHistory = $canAttendance
+            ? $employee->attendances()->select(['id', 'employee_id', 'work_date', 'status', 'late_minutes'])->limit(15)->get()
+            : collect();
+        $leaveHistory = $canLeave
+            ? $employee->leaveRequests()->with('leaveType:id,name')->select(['id', 'employee_id', 'leave_type_id', 'start_date', 'end_date', 'status'])->limit(15)->get()
+            : collect();
+
         return view('employees.show', [
+            'canAttendance' => $canAttendance,
+            'canLeave' => $canLeave,
+            'attendanceHistory' => $attendanceHistory,
+            'leaveHistory' => $leaveHistory,
             'employee' => $employee,
             'canSensitive' => $canSensitive,
             'canPayroll' => $canPayroll,

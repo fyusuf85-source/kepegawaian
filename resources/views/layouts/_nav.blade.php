@@ -12,6 +12,13 @@
     <span>Dasbor</span>
 </a>
 
+<a href="{{ route('calendar.index') }}" class="{{ request()->routeIs('calendar.*') ? $active : $link }} mb-2">
+    <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 2v4m8-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Kalender</span>
+</a>
+
+<p class="nav-group-label">Menu aplikasi</p>
+
 {{-- Kepegawaian --}}
 @if($u->hasAnyPermission(['employee.view.self', 'employee.view.unit', 'employee.view.all']))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">

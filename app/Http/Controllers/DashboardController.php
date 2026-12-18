@@ -106,10 +106,14 @@ class DashboardController extends Controller
                     'status' => $row->status,
                     'total' => (int) $row->total,
                 ]);
+            $today = Carbon::now('Asia/Jakarta')->toDateString();
+            $stats['present_today'] = (int) $rows->where('work_date', $today)
+                ->whereIn('status', ['hadir', 'terlambat', 'pulang_awal'])->sum('total');
             $attendanceChart = [
                 'labels' => $days->map(fn ($d) => Carbon::parse($d)->translatedFormat('d M'))->values(),
                 'hadir' => $days->map(fn ($d) => (int) $rows->where('work_date', $d)->where('status', 'hadir')->sum('total'))->values(),
                 'terlambat' => $days->map(fn ($d) => (int) $rows->where('work_date', $d)->where('status', 'terlambat')->sum('total'))->values(),
+                'pulang_awal' => $days->map(fn ($d) => (int) $rows->where('work_date', $d)->where('status', 'pulang_awal')->sum('total'))->values(),
                 'izin' => $days->map(fn ($d) => (int) $rows->where('work_date', $d)->whereIn('status', ['cuti', 'izin', 'sakit', 'dispensasi'])->sum('total'))->values(),
             ];
         }
@@ -122,6 +126,31 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('dashboard', compact('employee', 'stats', 'upcomingHolidays', 'recentEmployees', 'attendanceChart', 'categoryChart'));
+        $roles = $user->roles->pluck('code');
+        $dashboardFocus = collect(['hrd', 'pimpinan', 'kepala_bagian', 'keuangan', 'pegawai'])
+            ->first(fn ($role) => $roles->contains($role), 'pegawai');
+        $personalToday = null;
+        if ($employee && $user->hasPermission('attendance.self')) {
+            $personalToday = $employee->attendances()->whereDate('work_date', now('Asia/Jakarta')->toDateString())->first();
+        }
+        $unitAttendance = collect();
+        if ($user->hasAnyPermission(['attendance.view.all', 'attendance.view.unit'])
+            && $user->hasAnyPermission(['employee.view.all', 'employee.view.unit'])) {
+            $visibleIds = Employee::query()->visibleTo($user)->select('id');
+            $unitAttendance = \App\Models\Attendance::query()
+                ->join('employees', 'employees.id', '=', 'attendances.employee_id')
+                ->whereIn('attendances.employee_id', $visibleIds)
+                ->whereDate('attendances.work_date', now('Asia/Jakarta')->toDateString())
+                ->whereNull('employees.deleted_at')
+                ->selectRaw("employees.org_unit_id, COUNT(*) as total, SUM(CASE WHEN attendances.status IN ('hadir','terlambat','pulang_awal') THEN 1 ELSE 0 END) as present")
+                ->groupBy('employees.org_unit_id')->get();
+            $names = OrgUnit::query()->whereIn('id', $unitAttendance->pluck('org_unit_id'))->pluck('name', 'id');
+            $unitAttendance = $unitAttendance->map(fn ($row) => [
+                'name' => $names[$row->org_unit_id] ?? 'Tanpa unit',
+                'present' => (int) $row->present,
+                'total' => (int) $row->total,
+            ]);
+        }
+        return view('dashboard', compact('employee', 'stats', 'upcomingHolidays', 'recentEmployees', 'attendanceChart', 'categoryChart', 'dashboardFocus', 'personalToday', 'unitAttendance'));
     }
 }

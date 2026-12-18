@@ -8,7 +8,7 @@
     @php($editing = $employee->exists)
     <form method="POST" enctype="multipart/form-data"
           action="{{ $editing ? route('employees.update', $employee) : route('employees.store') }}"
-          class="space-y-6">
+          class="space-y-6" data-form-sections>
         @csrf
         @if($editing) @method('PUT') @endif
 

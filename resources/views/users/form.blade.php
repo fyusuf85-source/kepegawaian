@@ -18,10 +18,12 @@
             <div>
                 <label class="block text-sm font-medium text-slate-700">Username <span class="text-rose-600">*</span></label>
                 <input name="username" value="{{ old('username', $user->username) }}" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                @error('username')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Email</label>
                 <input type="email" name="email" value="{{ old('email', $user->email) }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                @error('email')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Tautkan ke Pegawai</label>
@@ -31,6 +33,7 @@
                         <option value="{{ $id }}" @selected((string) old('employee_id', $user->employee_id) === (string) $id)>{{ $name }}</option>
                     @endforeach
                 </select>
+                @error('employee_id')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Kata Sandi {{ $user->exists ? '(kosongkan bila tidak diubah)' : '' }}</label>

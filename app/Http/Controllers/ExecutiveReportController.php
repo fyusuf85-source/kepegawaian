@@ -82,6 +82,33 @@ class ExecutiveReportController extends Controller
         return view('reports.payroll', compact('rows', 'period', 'periods', 'run'));
     }
 
+    public function attendancePdf(Request $request): \Illuminate\Http\Response
+    {
+        $this->ensurePermission($request, 'report.attendance');
+        $data = $request->validate(['month' => ['required', 'integer', 'between:1,12'], 'year' => ['required', 'integer', 'between:2000,2100']]);
+        $export = new AttendanceReportExport((int) $data['month'], (int) $data['year']);
+        $rows = $export->collection()->map(fn ($row) => $export->map($row));
+        $headings = $export->headings();
+        $title = 'Rekap presensi '.$data['month'].'/'.$data['year'];
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.table-pdf', compact('rows', 'headings', 'title'))
+            ->setPaper('a4', 'landscape')->download('rekap-presensi.pdf');
+    }
+
+    public function payrollPdf(Request $request): \Illuminate\Http\Response
+    {
+        $this->ensurePermission($request, 'report.payroll');
+        $data = $request->validate(['period_code' => ['required', 'string']]);
+        $period = PayrollPeriod::query()->where('code', $data['period_code'])->firstOrFail();
+        $run = $period->runs()->where('status', '!=', 'dibatalkan')->latest('version')->first();
+        $export = new PayrollReportExport($run ?? $period);
+        $rows = $export->collection()->map(fn ($row) => $export->map($row));
+        $headings = $export->headings();
+        $title = 'Rekap penggajian '.$period->code;
+        $currencyColumns = [2, 3, 4, 5];
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.table-pdf', compact('rows', 'headings', 'title', 'currencyColumns'))
+            ->setPaper('a4', 'landscape')->download('rekap-penggajian.pdf');
+    }
+
     public function exportAttendance(Request $request): BinaryFileResponse
     {
         $this->ensurePermission($request, 'report.attendance');

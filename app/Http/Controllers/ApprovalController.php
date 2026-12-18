@@ -19,7 +19,7 @@ class ApprovalController extends Controller
         $user = $request->user();
 
         return view('approvals.index', [
-            'pending' => $this->approvals->pendingForUser($user),
+            'pending' => $this->approvals->pendingForUser($user)->sortBy('requested_at')->values(),
             'submitted' => ApprovalInstance::query()
                 ->where('requested_by', $user->id)
                 ->with(['flow', 'subject', 'actions.actor'])

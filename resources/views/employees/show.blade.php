@@ -41,7 +41,29 @@
         </div>
     </div>
 
-    <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+
+    <div class="profile-tabs" data-profile-tabs hidden aria-label="Bagian profil">
+        <button type="button" data-profile-tab="summary">Ringkasan</button>
+        <button type="button" data-profile-tab="personal">Biodata & keluarga</button>
+        <button type="button" data-profile-tab="history">Riwayat pekerjaan</button>
+        @if($canAttendance || $canLeave)
+            <button type="button" data-profile-tab="attendance">Presensi & cuti</button>
+        @endif
+        @if($canViewDocuments)<button type="button" data-profile-tab="documents">Dokumen</button>@endif
+        @if($canPayroll)<button type="button" data-profile-tab="payroll">Penggajian</button>@endif
+    </div>
+
+    <section data-profile-panel="summary" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="font-semibold">Ringkasan kepegawaian</h2>
+        <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
+            <div><dt class="text-slate-500">NIP</dt><dd class="font-medium">{{ $employee->nip }}</dd></div>
+            <div><dt class="text-slate-500">Unit</dt><dd class="font-medium">{{ $employee->orgUnit?->name ?? '—' }}</dd></div>
+            <div><dt class="text-slate-500">Jabatan</dt><dd class="font-medium">{{ $employee->position?->name ?? '—' }}</dd></div>
+            <div><dt class="text-slate-500">Tanggal masuk</dt><dd class="font-medium">{{ \App\Support\Format::date($employee->hire_date) }}</dd></div>
+        </dl>
+    </section>
+
+    <section data-profile-panel="personal" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Data Pribadi & Kepegawaian</h2>
         <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
             <div><dt class="text-slate-500">NIK</dt><dd class="font-medium">{{ $canSensitive ? ($employee->nik ?: '—') : '••••••••••••••••' }}</dd></div>
@@ -61,7 +83,7 @@
         </dl>
     </section>
 
-    <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section data-profile-panel="personal" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="flex items-center justify-between">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Data Keluarga</h2>
         </div>
@@ -119,7 +141,7 @@
         @endif
     </section>
 
-    <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section data-profile-panel="personal" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Riwayat Pendidikan</h2>
         <div class="mt-3 overflow-x-auto">
             <table class="min-w-full text-sm">
@@ -281,7 +303,7 @@
         </section>
     @endif
 
-    <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section data-profile-panel="history" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Riwayat Status & Penempatan</h2>
         <div class="mt-3 grid gap-6 lg:grid-cols-2">
             <div>
@@ -431,6 +453,41 @@
                     <button class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">Simpan Profil Gaji</button>
                 </div>
             </form>
+        </section>
+    @endif
+
+    @if($canAttendance || $canLeave)
+        <section data-profile-panel="attendance" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            @if($canAttendance)
+                <h2 class="font-semibold">15 presensi terakhir</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="min-w-full text-sm">
+                        <thead><tr><th class="text-left">Tanggal</th><th class="text-left">Status</th><th class="text-left">Terlambat</th></tr></thead>
+                        <tbody>
+                        @forelse($attendanceHistory as $record)
+                            <tr><td>{{ \App\Support\Format::date($record->work_date) }}</td><td>{{ ucfirst($record->status) }}</td><td>{{ $record->late_minutes ?? 0 }} menit</td></tr>
+                        @empty
+                            <tr><td colspan="3">Belum ada presensi.</td></tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+            @if($canLeave)
+                <h2 class="mt-6 font-semibold">15 pengajuan izin dan cuti terakhir</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="min-w-full text-sm">
+                        <thead><tr><th class="text-left">Jenis</th><th class="text-left">Periode</th><th class="text-left">Status</th></tr></thead>
+                        <tbody>
+                        @forelse($leaveHistory as $record)
+                            <tr><td>{{ $record->leaveType?->name ?? '—' }}</td><td>{{ \App\Support\Format::date($record->start_date) }} – {{ \App\Support\Format::date($record->end_date) }}</td><td>{{ \App\Models\LeaveRequest::statusLabels()[$record->status] ?? $record->status }}</td></tr>
+                        @empty
+                            <tr><td colspan="3">Belum ada pengajuan.</td></tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            @endif
         </section>
     @endif
 @endsection

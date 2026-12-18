@@ -2,9 +2,21 @@
 
 @section('content')
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <form method="GET" class="flex gap-2">
+        <form method="GET" class="flex flex-wrap items-center gap-2">
             <input name="q" value="{{ request('q') }}" placeholder="Nama, username, email" class="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm">
-            <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">Cari</button>
+            <select name="active" aria-label="Status akun" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <option value="">Semua status</option>
+    <option value="1" @selected(request('active') === '1')>Aktif</option>
+    <option value="0" @selected(request('active') === '0')>Nonaktif</option>
+</select>
+<select name="role_id" aria-label="Peran" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <option value="">Semua peran</option>
+    @foreach($roles as $id => $name)
+        <option value="{{ $id }}" @selected((string) request('role_id') === (string) $id)>{{ $name }}</option>
+    @endforeach
+</select>
+<button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">Cari</button>
+<a href="{{ route('users.index') }}" class="ui-reset-link">Reset</a>
         </form>
         @if($canManage)
             <a href="{{ route('users.create') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Tambah Pengguna</a>
@@ -12,7 +24,7 @@
     </div>
 
     <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <table data-mobile-cards class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Username</th><th class="px-4 py-3">Pegawai</th><th class="px-4 py-3">Peran</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Login Terakhir</th><th class="px-4 py-3 text-right">Aksi</th></tr>
             </thead>

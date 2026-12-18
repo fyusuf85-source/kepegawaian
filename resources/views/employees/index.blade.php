@@ -23,7 +23,10 @@
                     <option value="{{ $id }}" @selected((string) request('org_unit_id') === (string) $id)>{{ $name }}</option>
                 @endforeach
             </select>
-            <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Terapkan</button>
+            <div class="flex flex-wrap gap-2">
+                <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Terapkan</button>
+                <a href="{{ route('employees.index') }}" class="ui-reset-link">Reset</a>
+            </div>
         </form>
 
         <div class="flex items-center justify-between gap-3">
@@ -45,7 +48,7 @@
     </div>
 
     <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <table data-mobile-cards class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                     <th class="px-4 py-3">NIP</th>

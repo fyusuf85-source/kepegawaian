@@ -1,0 +1,53 @@
+
+.ui-reset-link,.workspace-jumps a,.workspace-jumps button,.approval-filter select,.report-context select,.report-context button{
+    border:1px solid var(--m-line,#dfe7e1);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;
+}
+.ui-reset-link,.workspace-jumps a{color:var(--m-green,#087552);text-decoration:none}
+.workspace-jumps,.approval-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.workspace-jumps a:hover,.ui-reset-link:hover{background:var(--m-soft,#e8f4ed)}
+.approval-filter{margin:8px 0 12px;font-size:13px;color:var(--m-muted)}
+.approval-filter span{margin-left:auto;font-size:12px}
+.report-context{border:1px solid var(--m-line);border-radius:12px;background:#fff;padding:15px}
+.report-context p{font-size:13px;color:var(--m-muted)}
+.report-context .workspace-jumps{margin-bottom:7px}
+.field-error,.required-mark{color:#b42336}
+.field-error{font-size:12px;margin-top:4px}
+[aria-invalid=true]{border-color:#c53e50!important}
+.ui-modern :is(input,select,textarea,button,a):focus-visible{outline:2px solid #16815b;outline-offset:2px}
+.profile-personal-grid{display:contents}
+.profile-personal-grid section{margin-top:24px}
+.ui-modern [data-profile-panel][hidden],.ui-modern tr[hidden]{display:none!important}
+html[data-theme=dark] .ui-modern .report-context{background:#192720}
+html[data-theme=dark] .ui-modern :is([class~="bg-amber-50"],[class~="bg-amber-100"]){background-color:#3b3020!important;color:#f3d69c!important}
+html[data-theme=dark] .ui-modern :is([class~="bg-emerald-50"],[class~="bg-emerald-100"]){background-color:#234331!important;color:#a7e5bb!important}
+html[data-theme=dark] .ui-modern :is([class~="bg-rose-50"],[class~="bg-rose-100"]){background-color:#42262d!important;color:#ffb7c3!important}
+html[data-theme=dark] .ui-modern :is([class~="text-amber-700"],[class~="text-amber-800"],[class~="text-amber-900"]){color:#f3d69c!important}
+html[data-theme=dark] .ui-modern :is([class~="text-emerald-700"],[class~="text-emerald-800"],[class~="text-emerald-600"]){color:#9ae1b9!important}
+html[data-theme=dark] .ui-modern :is([class~="text-rose-700"],[class~="text-rose-600"]){color:#ffb7c3!important}
+html[data-theme=dark] .ui-modern .field-error,html[data-theme=dark] .ui-modern .required-mark{color:#ffb7c3}
+@media(min-width:768px){.sidebar-compact .nav-group-label{display:none}}
+@media(max-width:700px){
+    .ui-modern table.cards-ready,.ui-modern table.cards-ready tbody,.ui-modern table.cards-ready tr,
+    .ui-modern table.cards-ready td{display:block;width:100%;min-width:0}
+    .ui-modern table.cards-ready thead{display:none}
+    .ui-modern table.cards-ready tbody{padding:8px}
+    .ui-modern table.cards-ready tr{border:1px solid var(--m-line);border-radius:10px;padding:7px 10px;margin:6px 0}
+    .ui-modern table.cards-ready td{padding:5px 0;text-align:left;overflow-wrap:anywhere}
+    .ui-modern table.cards-ready td[data-label]{display:grid;grid-template-columns:minmax(75px,30%) minmax(0,1fr);gap:8px;align-items:baseline}
+    .ui-modern table.cards-ready td[data-label]::before{content:attr(data-label);font-size:11px;font-weight:650;color:var(--m-muted)}
+    .ui-modern table.cards-ready tr[hidden]{display:none!important}
+    .approval-filter span{margin-left:0}
+    .workspace-jumps{gap:6px}
+}
+
+.profile-personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.profile-personal-grid:has(> [data-profile-panel][hidden]){display:none}
+.profile-personal-grid section{margin-top:0}
+[data-form-sections] > section{scroll-margin-top:90px}
+html[data-theme=dark] .ui-modern :is([class~="bg-indigo-100"],[class~="bg-blue-100"],[class~="bg-violet-100"]){background-color:#293650!important;color:#c5d5fa!important}
+@media(max-width:700px){.profile-personal-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:700px){
+  .ui-modern table.cards-ready td[data-label]{display:block;position:relative;padding-left:calc(30% + 8px);min-height:26px}
+  .ui-modern table.cards-ready td[data-label]::before{position:absolute;left:0;top:5px;width:30%;overflow-wrap:anywhere}
+}

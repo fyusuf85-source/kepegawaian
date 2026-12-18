@@ -65,8 +65,11 @@
         @media(max-width:420px){.auth-form-panel{padding:26px 20px}.auth-identity{padding:16px 20px}}
         @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
     </style>
+    <script src="{{ asset('js/pis-theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/pis-theme.css') }}">
 </head>
 <body>
+    @include('partials.theme-toggle', ['themeClass' => 'guest-theme-toggle'])
     <main class="auth-shell">
         <section class="auth-identity" aria-label="Identitas PIS HRIS">
             <svg class="identity-pattern" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

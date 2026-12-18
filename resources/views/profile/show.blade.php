@@ -49,7 +49,12 @@
     @endunless
 
     @if($employee)
-        <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="profile-tabs" data-profile-tabs hidden aria-label="Bagian profil saya">
+            <button type="button" data-profile-tab="summary">Data pribadi</button>
+            <button type="button" data-profile-tab="personal">Keluarga & pendidikan</button>
+            <button type="button" data-profile-tab="documents">Dokumen</button>
+        </div>
+        <section data-profile-panel="summary" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Data Pribadi</h2>
             <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2 xl:grid-cols-3">
                 <div><dt class="text-slate-500">NIK</dt><dd class="font-medium">{{ $employee->nik ?: '—' }}</dd></div>
@@ -64,8 +69,8 @@
             </dl>
         </section>
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-2">
-            <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="profile-personal-grid mt-6 grid gap-6 lg:grid-cols-2">
+            <section data-profile-panel="personal" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Keluarga</h2>
                 <ul class="mt-3 divide-y divide-slate-100 text-sm">
                     @forelse($families as $family)
@@ -79,7 +84,7 @@
                 </ul>
             </section>
 
-            <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <section data-profile-panel="personal" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Pendidikan</h2>
                 <ul class="mt-3 divide-y divide-slate-100 text-sm">
                     @forelse($educations as $education)
@@ -94,7 +99,7 @@
             </section>
         </div>
 
-        <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section data-profile-panel="documents" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Dokumen Saya</h2>
             <ul class="mt-3 divide-y divide-slate-100 text-sm">
                 @forelse($documents as $document)

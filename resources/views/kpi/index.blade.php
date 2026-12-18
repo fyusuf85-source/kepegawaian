@@ -2,12 +2,17 @@
 
 @section('content')
 @php($u = auth()->user())
+<nav class="workspace-jumps" aria-label="Bagian KPI">
+    @if($u->hasPermission('kpi.period.manage'))<a href="#kpi-periods">Periode</a>@endif
+    @if($u->hasPermission('kpi.template.manage'))<a href="#kpi-templates">Template & indikator</a>@endif
+    <a href="#kpi-assessments">Daftar penilaian</a>
+</nav>
 <div class="space-y-6">
     @if($u->hasPermission('kpi.period.manage') || $u->hasPermission('kpi.template.manage'))
     <div class="grid gap-6 lg:grid-cols-2">
         @if($u->hasPermission('kpi.period.manage'))
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600">Periode KPI</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600" id="kpi-periods">Periode KPI</h3>
             <form method="POST" action="{{ route('kpi.periods.store') }}" class="mt-4 grid gap-3 sm:grid-cols-2">
                 @csrf
                 <input name="code" value="{{ old('code') }}" placeholder="Kode (2026-11)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" required>
@@ -37,7 +42,7 @@
 
         @if($u->hasPermission('kpi.template.manage'))
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600">Template & Indikator</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600" id="kpi-templates">Template & Indikator</h3>
             <p class="mt-1 text-xs text-slate-500">Total bobot wajib 100%. Template DEMO sudah tersedia.</p>
             <form method="POST" action="{{ route('kpi.templates.store') }}" class="mt-4 space-y-3">
                 @csrf
@@ -69,7 +74,7 @@
 
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600">Daftar Penilaian</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600" id="kpi-assessments">Daftar Penilaian</h3>
             <div class="flex gap-2">
                 <a href="{{ route('coaching.index') }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50">Pembinaan</a>
                 @if($u->hasPermission('kpi.assess'))

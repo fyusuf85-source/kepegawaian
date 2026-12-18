@@ -16,6 +16,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        app()->setLocale('id');
         Paginator::useTailwind();
 
         Gate::before(function (User $user, string $ability): ?bool {

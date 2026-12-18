@@ -59,6 +59,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::middleware('password.changed')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('kalender', \App\Http\Controllers\HrCalendarController::class)->name('calendar.index');
         Route::get('profil', [ProfileController::class, 'show'])->name('profile.show');
 
         Route::get('pegawai/impor', [EmployeeController::class, 'importForm'])->name('employees.import.form');
@@ -309,6 +310,8 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('laporan/eksekutif', [ExecutiveReportController::class, 'index'])->name('reports.executive');
         Route::get('laporan/absensi', [ExecutiveReportController::class, 'attendance'])->name('reports.attendance');
         Route::get('laporan/payroll', [ExecutiveReportController::class, 'payroll'])->name('reports.payroll');
+        Route::get('laporan/absensi/pdf', [ExecutiveReportController::class, 'attendancePdf'])->name('reports.attendance.pdf');
+        Route::get('laporan/payroll/pdf', [ExecutiveReportController::class, 'payrollPdf'])->name('reports.payroll.pdf');
         Route::get('laporan/absensi/ekspor', [ExecutiveReportController::class, 'exportAttendance'])->name('reports.attendance.export');
         Route::get('laporan/payroll/ekspor', [ExecutiveReportController::class, 'exportPayroll'])->name('reports.payroll.export');
 
@@ -323,8 +326,3 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 });
-
-// Preview UI modern (tanpa mengubah UI lama) - publik untuk demo
-Route::get('preview-ui', function () {
-    return view('preview.ui-preview');
-})->name('preview.ui');

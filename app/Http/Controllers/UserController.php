@@ -30,12 +30,15 @@ class UserController extends Controller
                     ->orWhere('username', 'like', "%{$term}%")
                     ->orWhere('email', 'like', "%{$term}%"));
             })
+            ->when(in_array($request->input('active'), ['0', '1'], true), fn ($q) => $q->where('is_active', $request->input('active')))
+            ->when($request->filled('role_id'), fn ($q) => $q->whereHas('roles', fn ($role) => $role->whereKey((int) $request->input('role_id'))))
             ->orderBy('name')
             ->paginate(15)
             ->withQueryString();
 
         return view('users.index', [
             'users' => $users,
+            'roles' => Role::query()->orderBy('name')->pluck('name', 'id'),
             'canManage' => $request->user()->hasPermission('user.manage'),
         ]);
     }
@@ -66,6 +69,9 @@ class UserController extends Controller
             'role_ids.*' => ['exists:roles,id'],
             'org_unit_id' => ['nullable', 'exists:org_units,id'],
         ], [
+            'username.unique' => 'Username sudah digunakan. Pilih username lain.',
+            'email.unique' => 'Email sudah digunakan. Gunakan email lain.',
+            'employee_id.unique' => 'Pegawai ini sudah ditautkan ke akun pengguna lain.',
             'role_ids.required' => 'Pilih minimal satu peran.',
         ]);
 
@@ -114,6 +120,10 @@ class UserController extends Controller
             'role_ids' => ['required', 'array', 'min:1'],
             'role_ids.*' => ['exists:roles,id'],
             'org_unit_id' => ['nullable', 'exists:org_units,id'],
+        ], [
+            'username.unique' => 'Username sudah digunakan. Pilih username lain.',
+            'email.unique' => 'Email sudah digunakan. Gunakan email lain.',
+            'employee_id.unique' => 'Pegawai ini sudah ditautkan ke akun pengguna lain.',
         ]);
 
         $attributes = [

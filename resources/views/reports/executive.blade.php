@@ -2,6 +2,20 @@
 
 @section('content')
 <div class="space-y-6">
+    <div class="report-context">
+        <form method="GET" class="workspace-jumps">
+            <label for="report-period">Periode penggajian</label>
+            <select id="report-period" name="period_code">
+                @forelse($periods as $period)
+                    <option value="{{ $period->code }}" @selected($selectedPeriod?->id === $period->id)>{{ $period->code }}</option>
+                @empty
+                    <option value="">Belum ada periode</option>
+                @endforelse
+            </select>
+            <button type="submit">Tampilkan</button>
+        </form>
+        <p>Pegawai aktif, kontrak, dan cuti menunjukkan kondisi saat ini. Skor KPI mencakup penilaian disetujui sepanjang waktu. Netto mengikuti periode yang dipilih.</p>
+    </div>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-xs uppercase tracking-wider text-slate-500">Pegawai Aktif</p>
@@ -16,7 +30,7 @@
             <p class="mt-2 text-2xl font-bold text-indigo-600">{{ number_format($stats['pending_leaves']) }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-xs uppercase tracking-wider text-slate-500">Netto Payroll Periode Ini</p>
+            <p class="text-xs uppercase tracking-wider text-slate-500">Netto {{ $selectedPeriod?->code ?? 'tanpa periode' }}</p>
             <p class="mt-2 text-xl font-bold text-emerald-600">Rp {{ number_format($stats['latest_payroll_net'], 0, ',', '.') }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

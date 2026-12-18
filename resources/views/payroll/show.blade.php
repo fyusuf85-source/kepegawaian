@@ -1,6 +1,11 @@
 @extends('layouts.app', ['title' => 'Detail Periode: '.$period->code, 'heading' => 'Periode '.$period->code])
 
 @section('content')
+    <nav class="workspace-jumps" aria-label="Bagian penggajian">
+        <a href="#payroll-steps">Langkah pengerjaan</a>
+        <a href="#payroll-details">Rincian pegawai</a>
+        <a href="#payroll-reports">Laporan & slip</a>
+    </nav>
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div class="flex items-center gap-3">
         <span class="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold uppercase tracking-wide text-slate-700 border border-slate-200">
@@ -19,7 +24,7 @@
     <!-- Kolom Alur Kerja -->
     <div class="lg:col-span-1 space-y-6">
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Langkah Pengerjaan</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500" id="payroll-steps">Langkah Pengerjaan</h3>
             <div class="mt-4 space-y-4">
                 <!-- Step 1: Snapshot -->
                 <div class="flex gap-3">
@@ -85,7 +90,7 @@
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Laporan & Slip</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500" id="payroll-reports">Laporan & Slip</h3>
             <div class="mt-4 space-y-2">
                 @if($period->isLocked())
                     <form method="POST" action="{{ route('payroll.payslips.generate', $period) }}">@csrf
@@ -136,7 +141,7 @@
                 $rows = $run ? $run->employees()->with(['employee:id,full_name,nip','attendanceSummary'])->paginate(25) : collect();
             @endphp
             <div class="border-b border-slate-100 bg-slate-50/50 px-5 py-4 flex items-center justify-between">
-                <h3 class="text-sm font-bold text-slate-700">Rincian Per Pegawai</h3>
+                <h3 class="text-sm font-bold text-slate-700" id="payroll-details">Rincian Per Pegawai</h3>
                 <div class="text-xs text-slate-500">{{ $run ? 'Total '.$rows->total().' pegawai' : 'Belum ada run' }}</div>
             </div>
             <div class="overflow-x-auto">

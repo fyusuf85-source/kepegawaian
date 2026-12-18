@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Aplikasi Kepegawaian PIS' }}</title>
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/manifest.json?v=pis1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -123,6 +123,10 @@
     <link rel="stylesheet" href="{{ asset('css/hris-usability.css') }}">
     <link rel="stylesheet" href="{{ asset('css/hr-workspace.css') }}">
     <script src="{{ asset('js/hris-usability.js') }}" defer></script>
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=pis1" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('brand/favicon-32.png') }}?v=pis1">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=pis1">
+    <link rel="stylesheet" href="{{ asset('css/pis-brand.css') }}">
 </head>
 <body class="h-full text-slate-600 antialiased ui-modern">
 
@@ -138,8 +142,8 @@ try { if (localStorage.getItem('pis_sidebar_compact') === '1') document.body.cla
     <!-- Sidebar -->
     <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-300 md:static md:translate-x-0">
         <div class="sidebar-brand flex h-16 shrink-0 items-center gap-3 border-b border-slate-100 px-6">
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm shadow-emerald-200">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <div class="brand-logo-wrap">
+                <img src="{{ asset('brand/pis-logo.png') }}" alt="Logo PIS">
             </div>
             <div class="sidebar-brand-text">
                 <p class="text-sm font-bold tracking-tight text-slate-900">PIS HRIS</p>

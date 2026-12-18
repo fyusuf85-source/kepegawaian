@@ -4,6 +4,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 
 ## [Belum dirilis]
 
+### Diperbaiki
+- Label status Aktif pada tabel Data Pegawai.
+- Logo PIS pada sidebar dan login, serta ikon tab browser dan aplikasi.
+
 ## [1.2.0] — 18-12-2026 — Ruang HR
 
 ### Ditambahkan

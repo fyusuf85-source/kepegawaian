@@ -72,7 +72,7 @@
                     <td class="px-4 py-3">{{ $employee->position?->name ?? '—' }}</td>
                     <td class="px-4 py-3 capitalize">{{ $employee->employee_category }}</td>
                     <td class="px-4 py-3">
-                        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{{ $employee->employment_status }}</span>
+                        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{{ $employee->employment_status === 'aktif' ? 'Aktif' : $employee->employment_status }}</span>
                     </td>
                     <td class="px-4 py-3 text-right">
                         <a href="{{ route('employees.show', $employee) }}" class="text-emerald-700 hover:underline">Detail</a>

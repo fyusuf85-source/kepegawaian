@@ -67,6 +67,10 @@
     </style>
     <script src="{{ asset('js/pis-theme.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/pis-theme.css') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=pis1" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('brand/favicon-32.png') }}?v=pis1">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=pis1">
+    <link rel="stylesheet" href="{{ asset('css/pis-brand.css') }}">
 </head>
 <body>
     @include('partials.theme-toggle', ['themeClass' => 'guest-theme-toggle'])
@@ -81,8 +85,8 @@
                 <rect width="100%" height="100%" fill="url(#geometry)"/>
             </svg>
             <div class="auth-brand">
-                <div class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M3 27h26M6 27V13l10-8 10 8v14M10 27V16h12v11M14 27v-7h4v7M9 12h14M16 5V2"/></svg>
+                <div class="brand-mark" >
+                    <img src="{{ asset('brand/pis-logo.png') }}" alt="Logo PIS">
                 </div>
                 <div><div class="brand-name">PIS HRIS</div><div class="brand-institution">Pesantren Imam Syafi'i</div></div>
             </div>

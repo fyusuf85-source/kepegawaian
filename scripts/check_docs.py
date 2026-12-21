@@ -119,6 +119,8 @@ SETTING_KEYS = {
     "attendance.accuracy_threshold_m",
     "attendance.max_photo_kb",
     "payroll.rounding_mode",
+    "payroll.stage5_configured",
+    "notification.document_expiry_days",
     "security.session_single_device",
     "security.password_min_length",
 }

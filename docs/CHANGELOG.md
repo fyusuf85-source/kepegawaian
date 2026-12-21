@@ -7,6 +7,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 ### Diperbaiki
 - Label status Aktif pada tabel Data Pegawai.
 - Logo PIS pada sidebar dan login, serta ikon tab browser dan aplikasi.
+- Ekspor rekap penggajian pada Pusat Laporan gagal ketika periode belum memiliki run payroll.
+- Halaman pratinjau UI tidak lagi dapat dibuka tanpa login; akses dibatasi pada pengguna dengan izin pengaturan.
+- Halaman pratinjau UI memakai aset Vite lokal, tidak lagi bergantung pada CDN yang diblokir CSP produksi.
+- Suite pengujian payroll kembali hijau: konfigurasi Tahap 5 disahkan secara eksplisit pada lingkungan uji, tanpa mengubah gerbang di produksi.
 
 ## [1.2.0] — 18-12-2026 — Ruang HR
 

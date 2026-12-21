@@ -130,6 +130,7 @@ Total pemeriksaan: 17 | Gagal: 0 | Peringatan: 0
 | 18-11-2026 | 2 | `php artisan test` | 29 lulus, 0 gagal, 106 assertion (lihat §8) |
 | 18-11-2026 | 3 | `php artisan test` | 38 lulus, 0 gagal, 213 assertion (lihat §13) |
 | 15-12-2026 | 8 | `php artisan test` | 89 lulus, 0 gagal, 427 assertion (lihat §18) |
+| 21-12-2026 | 8 | `php artisan test` | 97 lulus, 0 gagal, 457 assertion (lihat bagian akhir) |
 
 ---
 
@@ -343,3 +344,37 @@ Suite pengujian aplikasi lengkap belum dijalankan untuk pembaruan dokumentasi in
 - 12 rute Ruang HR dan jadwal hr:remind terdaftar.
 - Migrasi tabel Ruang HR berhasil dijalankan dan tercatat Ran pada basis data produksi.
 - Pengujian menyeluruh belum dijalankan untuk rilis ini.
+
+## Pengujian 21-12-2026 — perbaikan ekspor laporan dan penguncian halaman pratinjau
+
+Perintah:
+
+```powershell
+php artisan config:clear
+php artisan test --without-tty
+npm run build
+php artisan config:cache
+```
+
+Hasil pada MySQL `pis_kepegawaian_test`:
+
+```text
+Tests:    97 passed (457 assertions)
+Duration: 113.71s
+```
+
+Aset frontend:
+
+```text
+public/build/assets/app-BjEKogwT.css      62.36 kB
+public/build/assets/app-Bf-GSCog.js       61.21 kB
+public/build/assets/preview-D0pWmQrT.js  222.52 kB
+```
+
+Catatan:
+
+- Sebelum perbaikan, 8 tes gagal: 7 tes payroll terblokir gerbang Tahap 5 dan 1 tes ekspor gagal karena `TypeError` pada `ExecutiveReportController::exportPayroll()`.
+- Gerbang Tahap 5 disahkan hanya pada lingkungan uji melalui `TestCase::confirmPayrollConfiguration()`. Nilai `payroll.stage5_configured` di basis data produksi tetap `0` dan `PayrollConfigurationService::check()` tetap melaporkan `ready=false`.
+- Ekspor rekap penggajian kini meneruskan periode sebagai sumber ketika periode belum memiliki run payroll.
+- Halaman `preview-ui` dipindah ke dalam grup autentikasi dengan middleware `permission:setting.view`; aset CDN Tailwind dan Chart.js diganti bundel Vite lokal agar sesuai CSP produksi.
+- Konfigurasi produksi dipulihkan dengan `config:cache` setelah pengujian (env `production`, port 3308, basis data `pis_kepegawaian`).

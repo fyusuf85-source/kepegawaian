@@ -90,4 +90,26 @@ class SecurityHardeningTest extends TestCase
 
         $this->assertNull($notification->fresh()->read_at);
     }
+
+    public function test_halaman_pratinjau_ui_tidak_bisa_diakses_tanpa_login(): void
+    {
+        $this->get(route('preview.ui'))->assertRedirect(route('login'));
+    }
+
+    public function test_pegawai_tidak_boleh_membuka_halaman_pratinjau_ui(): void
+    {
+        $this->actingAs($this->user('pegawai.demo'))
+            ->get(route('preview.ui'))
+            ->assertForbidden();
+    }
+
+    public function test_admin_dapat_membuka_halaman_pratinjau_ui_tanpa_aset_cdn(): void
+    {
+        $response = $this->actingAs($this->user('admin'))->get(route('preview.ui'))->assertOk();
+
+        // CSP produksi memblokir CDN Tailwind; halaman harus memakai aset Vite lokal.
+        $response->assertDontSee('cdn.tailwindcss.com', false);
+        $response->assertDontSee('cdn.jsdelivr.net', false);
+        $response->assertSee('build/assets/', false);
+    }
 }

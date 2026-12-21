@@ -286,6 +286,12 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('pengaturan', [SettingController::class, 'index'])->name('settings.index');
         Route::put('pengaturan', [SettingController::class, 'update'])->name('settings.update');
 
+        // Pratinjau UI modern. Bukan halaman publik: hanya pengguna internal
+        // yang berhak melihat pengaturan sistem yang boleh membukanya.
+        Route::view('preview-ui', 'preview.ui-preview')
+            ->middleware('permission:setting.view')
+            ->name('preview.ui');
+
         Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
         Route::get('payroll/tambah', [PayrollController::class, 'create'])->name('payroll.create');
         Route::post('payroll', [PayrollController::class, 'store'])->name('payroll.store');
@@ -342,3 +348,4 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 });
+

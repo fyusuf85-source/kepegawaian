@@ -19,6 +19,7 @@ class PayrollAdjustmentTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        $this->confirmPayrollConfiguration();
     }
 
     public function test_approved_adjustment_becomes_auditable_payroll_detail_in_new_run(): void

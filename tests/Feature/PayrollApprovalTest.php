@@ -16,6 +16,7 @@ class PayrollApprovalTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        $this->confirmPayrollConfiguration();
     }
 
     private function user(string $username): User { return User::where('username', $username)->firstOrFail(); }

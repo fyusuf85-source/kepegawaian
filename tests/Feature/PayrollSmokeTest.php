@@ -15,6 +15,7 @@ class PayrollSmokeTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        $this->confirmPayrollConfiguration();
     }
 
     private function hrd(): User

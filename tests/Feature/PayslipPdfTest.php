@@ -21,6 +21,7 @@ class PayslipPdfTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        $this->confirmPayrollConfiguration();
         Storage::fake('local');
     }
 

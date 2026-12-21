@@ -124,6 +124,8 @@ class ExecutiveReportController extends Controller
         $period = PayrollPeriod::where('code', $request->input('period_code'))->firstOrFail();
         $run = $period->runs()->where('status', '!=', 'dibatalkan')->latest('version')->first();
 
-        return Excel::download(new PayrollReportExport($run), "rekap-payroll-{$period->code}.xlsx");
+        // Periode yang belum punya run tetap boleh diekspor (berisi judul saja);
+        // eksportir menerima periode sebagai sumber dan menyelesaikan run sendiri.
+        return Excel::download(new PayrollReportExport($run ?? $period), "rekap-payroll-{$period->code}.xlsx");
     }
 }

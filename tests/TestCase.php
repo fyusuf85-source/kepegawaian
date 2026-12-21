@@ -5,6 +5,7 @@ namespace Tests;
 use App\Models\Employee;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Hash;
@@ -12,6 +13,29 @@ use Illuminate\Support\Str;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Sahkan konfigurasi payroll Tahap 5 untuk lingkungan uji.
+     *
+     * Nilai seed (tarif, rumus, BPJS, PPh 21) adalah asumsi yang belum
+     * diverifikasi pengelola payroll, sehingga perhitungan final sengaja
+     * diblokir di produksi sampai tombol pengesahan di halaman Pengaturan
+     * dinyalakan. Tes yang menguji alur setelah gerbang ini perlu
+     * menyalakannya secara eksplisit agar tidak mengubah perilaku produksi.
+     */
+    protected function confirmPayrollConfiguration(): void
+    {
+        Setting::query()->updateOrCreate(
+            ['key' => 'payroll.stage5_configured'],
+            [
+                'group' => 'payroll',
+                'value' => '1',
+                'value_type' => 'boolean',
+                'effective_from' => '2026-01-01',
+                'description' => 'Sahkan konfigurasi tarif, formula, BPJS, dan PPh 21 Tahap 5 setelah diverifikasi terhadap kebijakan resmi.',
+            ]
+        );
+    }
+
     /**
      * @param  array<int, string>  $permissions
      */

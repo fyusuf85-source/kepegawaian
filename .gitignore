@@ -34,3 +34,6 @@ Thumbs.db
 /SETUP_CATATAN.md
 /RINGKASAN_DISKUSI.md
 /resources/views/welcome.blade.php
+
+# File lock sementara LibreOffice
+.~lock.*

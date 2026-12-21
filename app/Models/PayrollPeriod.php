@@ -12,7 +12,7 @@ class PayrollPeriod extends Model implements Approvable
 {
     use HasFactory;
 
-    protected $fillable = ['code', 'start_date', 'end_date', 'payment_date', 'status', 'locked_at', 'locked_by', 'notes'];
+    protected $fillable = ['code', 'period_type', 'start_date', 'end_date', 'payment_date', 'status', 'locked_at', 'locked_by', 'notes'];
 
     protected function casts(): array
     {
@@ -30,6 +30,7 @@ class PayrollPeriod extends Model implements Approvable
     public function markApprovalPending(): void { $this->update(['status' => 'verifikasi_hrd']); }
     public function markApprovalApproved(User $actor): void
     {
+        app(\App\Services\PayrollConfigurationService::class)->ensureReady($this);
         $this->update(['status' => 'disetujui']);
 
         $latestRun = $this->runs()

@@ -48,4 +48,9 @@ class Loan extends Model
     {
         return $this->belongsTo(User::class, 'approved_by_hrd_id');
     }
+
+    public function installments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LoanInstallment::class);
+    }
 }

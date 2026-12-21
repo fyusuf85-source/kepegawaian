@@ -7,6 +7,7 @@ use App\Models\PayrollPeriod;
 use App\Models\Payslip;
 use App\Services\PayrollPdfService;
 use App\Services\PayslipGenerationService;
+use App\Services\PayrollConfigurationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +19,7 @@ class PayslipController extends Controller
 {
     use GuardsHrAccess;
 
-    public function __construct(private readonly PayrollPdfService $pdf, private readonly PayslipGenerationService $generation) {}
+    public function __construct(private readonly PayrollPdfService $pdf, private readonly PayslipGenerationService $generation, private readonly PayrollConfigurationService $configuration) {}
 
     public function index(Request $request): View
     {
@@ -39,6 +40,7 @@ class PayslipController extends Controller
     public function batchPdf(Request $request, PayrollPeriod $period): StreamedResponse
     {
         $this->ensurePermission($request, 'payroll.report');
+        $this->configuration->ensureReady($period);
         $run = $period->runs()->where('status', 'final')->latest('version')->first();
         if (! $run) throw ValidationException::withMessages(['period' => 'Run payroll final belum tersedia.']);
         $path = $this->pdf->generateBatch($period, $run);

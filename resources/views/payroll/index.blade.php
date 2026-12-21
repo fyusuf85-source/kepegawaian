@@ -1,7 +1,12 @@
 @extends('layouts.app', ['title' => 'Periode Payroll', 'heading' => 'Periode Payroll', 'subheading' => 'Kelola periode penggajian, snapshot absensi, dan penguncian'])
 @section('content')
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-    <strong>Kerangka Tahap 5.</strong> Tarif, rumus, BPJS, dan PPh 21 belum dikonfigurasi sesuai kebijakan resmi. Perhitungan final dan slip gaji diblokir sampai konfigurasi lengkap.
+<div class="rounded-xl border {{ $configuration['ready'] ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900' }} p-4 text-sm">
+    @if($configuration['ready'])
+        <strong>Konfigurasi Tahap 5 lengkap.</strong> Tarif, rumus, BPJS, dan PPh 21 siap digunakan setelah verifikasi internal.
+    @else
+        <strong>Kerangka Tahap 5.</strong> Perhitungan final dan slip gaji diblokir sampai konfigurasi tarif, rumus, BPJS, dan PPh 21 lengkap serta disahkan.
+        <ul class="mt-2 list-disc pl-5 text-xs">@foreach($configuration['missing'] as $item)<li>{{ $item }}</li>@endforeach</ul>
+    @endif
 </div>
 @if(auth()->user()->hasPermission('payroll.period.manage'))<div class="mt-3"><a href="{{ route('payroll.create') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white">Tambah Periode</a></div>@endif
 <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">

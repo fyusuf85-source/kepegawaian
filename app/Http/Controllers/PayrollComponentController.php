@@ -40,7 +40,13 @@ class PayrollComponentController extends Controller
             abort(422, 'Nominal wajib diisi untuk metode fixed.');
         }
         if (! empty($data['formula'])) {
-            $allowed = ['gaji_pokok', 'hari_hadir', 'menit_terlambat', 'jumlah_anak', 'basis_bpjs', 'hari_kerja', 'jarak_km'];
+            $allowed = [
+                'gaji_pokok', 'gaji_dasar', 'hari_hadir', 'hari_kerja', 'menit_terlambat', 'menit_tidak_hadir',
+                'jumlah_anak', 'basis_bpjs', 'basis_jht', 'jarak_km', 'tarif_jarak', 'attendance_full',
+                'minutes_per_month', 'snack_per_day', 'penghasilan_bruto', 'tarif_ter', 'pajak_tahunan',
+                'pajak_dibayar', 'upah_per_jam', 'faktor_lembur', 'jam_lembur', 'masa_kerja_bulan',
+                'thr_months_full',
+            ];
             preg_match_all('/[a-z_][a-z0-9_]*/i', $data['formula'], $matches);
             $unknown = array_diff(array_unique($matches[0]), $allowed);
             if ($unknown || preg_match('/[^a-z0-9_+*\/.()\s-]/i', $data['formula'])) {

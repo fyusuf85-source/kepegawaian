@@ -10,13 +10,14 @@ use App\Models\PayrollDetail;
 use App\Models\PayrollPeriod;
 use App\Models\PayrollRun;
 use App\Models\PayrollRunEmployee;
+use App\Models\LoanInstallment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class PayrollService
 {
-    public function __construct(private readonly AuditLogger $audit, private readonly PayrollCalculator $calculator) {}
+    public function __construct(private readonly AuditLogger $audit, private readonly PayrollCalculator $calculator, private readonly PayrollConfigurationService $configuration) {}
 
     public function snapshot(PayrollPeriod $period, User $user): int
     {
@@ -48,6 +49,7 @@ class PayrollService
     public function calculateSkeleton(PayrollPeriod $period, User $user): PayrollRun
     {
         if ($period->isLocked()) throw ValidationException::withMessages(['period' => 'Periode payroll sudah dikunci.']);
+        $this->configuration->ensureReady($period);
         if (! AttendancePeriodSummary::query()->where('payroll_period_id', $period->id)->exists()) throw ValidationException::withMessages(['period' => 'Buat snapshot absensi sebelum menghitung payroll.']);
 
         return DB::transaction(function () use ($period, $user) {
@@ -68,6 +70,9 @@ class PayrollService
                 ]);
                 foreach ($this->calculator->calculate($period, $runEmployee) as $detail) {
                     PayrollDetail::query()->create(['payroll_run_employee_id' => $runEmployee->id] + $detail);
+                    if (($detail['source_type'] ?? null) === 'loan_installment' && ! empty($detail['source_id'])) {
+                        LoanInstallment::query()->where('loan_id', $detail['source_id'])->where('payroll_period_id', $period->id)->where('status', 'unpaid')->update(['payroll_run_id' => $run->id]);
+                    }
                 }
                 if ($runEmployee->notes) {
                     $runEmployee->update(['status' => 'anomali']);
@@ -127,6 +132,7 @@ class PayrollService
     {
         DB::transaction(function () use ($period, $user): void {
             $period = PayrollPeriod::query()->lockForUpdate()->findOrFail($period->id);
+            $this->configuration->ensureReady($period);
 
             if ($period->isLocked()) throw ValidationException::withMessages(['period' => 'Periode sudah dikunci.']);
             $approved = \App\Models\ApprovalInstance::query()->where('subject_type', $period->getMorphClass())->where('subject_id', $period->id)->where('status', 'disetujui')->exists();
@@ -144,10 +150,16 @@ class PayrollService
 
             foreach ($loanIds as $loanId) {
                 $loan = \App\Models\Loan::query()->lockForUpdate()->find($loanId);
-                if ($loan && $loan->paid_installments < $loan->tenor_months) {
-                    $loan->increment('paid_installments');
+                $installment = \App\Models\LoanInstallment::query()->where('loan_id', $loanId)->where('payroll_run_id', $run->id)->where('status', 'unpaid')->lockForUpdate()->first();
+                if ($installment) {
+                    $installment->update(['status' => 'paid', 'paid_at' => now()]);
+                    if ($loan && $loan->paid_installments < $loan->tenor_months) $loan->increment('paid_installments');
                 }
             }
+
+            $reimbursementIds = PayrollDetail::query()->whereIn('payroll_run_employee_id', $run->employees()->select('id'))->where('source_type', 'reimbursement')->whereNotNull('source_id')->pluck('source_id')->unique();
+            if ($reimbursementIds->isNotEmpty()) \App\Models\Reimbursement::query()->whereIn('id', $reimbursementIds)->whereNull('applied_payroll_run_id')->update(['applied_payroll_run_id' => $run->id, 'paid_at' => now()]);
+            \App\Models\AttendanceOvertime::query()->whereIn('employee_id', $run->employees()->select('employee_id'))->where('status', 'disetujui')->whereNull('payroll_run_id')->whereBetween('work_date', [$period->start_date, $period->end_date])->update(['payroll_run_id' => $run->id]);
 
             $period->summaries()->update(['is_locked' => true]);
             Attendance::query()->whereBetween('work_date', [$period->start_date, $period->end_date])->update(['is_locked' => true, 'payroll_period_id' => $period->id]);

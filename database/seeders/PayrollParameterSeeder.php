@@ -31,6 +31,8 @@ class PayrollParameterSeeder extends Seeder
             ['parameter_key' => 'umr_aceh_besar', 'value' => 3932552, 'unit' => 'idr', 'description' => 'UMR Aceh Besar sebagai dasar minimal'],
             ['parameter_key' => 'annual_increase_rate', 'value' => 0.05, 'unit' => 'percent', 'description' => 'Kenaikan berkala 5%'],
             ['parameter_key' => 'education_increase_rate', 'value' => 0.15, 'unit' => 'percent', 'description' => 'Kenaikan pendidikan 15%'],
+            ['parameter_key' => 'overtime_divisor', 'value' => 173, 'unit' => 'jam', 'description' => 'Pembagi upah lembur'],
+            ['parameter_key' => 'thr_months_full', 'value' => 12, 'unit' => 'bulan', 'description' => 'Masa kerja untuk THR penuh'],
         ];
 
         foreach ($params as $p) {

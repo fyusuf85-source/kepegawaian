@@ -19,6 +19,14 @@
         <a href="{{ route('payroll.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
     </div>
 </div>
+<div class="mb-6 rounded-xl border {{ $configuration['ready'] ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900' }} p-4 text-sm">
+    @if($configuration['ready'])
+        <strong>Konfigurasi Tahap 5 lengkap.</strong> Payroll dapat dihitung dan difinalisasi.
+    @else
+        <strong>Perhitungan final diblokir.</strong> Lengkapi dan sahkan konfigurasi tarif, rumus, BPJS, dan PPh 21 terlebih dahulu.
+        <ul class="mt-2 list-disc pl-5 text-xs">@foreach($configuration['missing'] as $item)<li>{{ $item }}</li>@endforeach</ul>
+    @endif
+</div>
 
 <div class="grid gap-6 lg:grid-cols-3">
     <!-- Kolom Alur Kerja -->
@@ -49,11 +57,13 @@
                     <div class="flex-1">
                         <p class="text-sm font-semibold">Kalkulasi Payroll</p>
                         <p class="text-xs text-slate-500">Hitung gaji berdasarkan komponen & tarif.</p>
-                        @if(!$period->isLocked() && $period->summaries()->exists())
+                        @if(!$period->isLocked() && $period->summaries()->exists() && $configuration['ready'])
                         <form method="POST" action="{{ route('payroll.calculate', $period) }}" class="mt-2">
                             @csrf
                             <button class="w-full rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">Hitung Sekarang</button>
                         </form>
+                        @elseif(!$period->isLocked() && $period->summaries()->exists())
+                            <p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">Diblokir sampai konfigurasi Tahap 5 disahkan.</p>
                         @endif
                     </div>
                 </div>
@@ -92,7 +102,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500" id="payroll-reports">Laporan & Slip</h3>
             <div class="mt-4 space-y-2">
-                @if($period->isLocked())
+                @if($period->isLocked() && $configuration['ready'])
                     <form method="POST" action="{{ route('payroll.payslips.generate', $period) }}">@csrf
                         <button class="block w-full rounded-lg bg-emerald-700 px-4 py-2 text-center text-xs font-semibold text-white hover:bg-emerald-800">Buat Slip PDF Individual</button>
                     </form>

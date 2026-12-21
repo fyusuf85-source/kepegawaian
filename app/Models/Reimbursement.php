@@ -46,4 +46,9 @@ class Reimbursement extends Model
     {
         return $this->belongsTo(User::class, 'approved_by_hrd_id');
     }
+
+    public function appliedPayrollRun(): BelongsTo
+    {
+        return $this->belongsTo(PayrollRun::class, 'applied_payroll_run_id');
+    }
 }

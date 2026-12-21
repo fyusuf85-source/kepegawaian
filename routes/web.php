@@ -297,6 +297,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('payroll/{period}/slip/generate', [PayslipController::class, 'generate'])->name('payroll.payslips.generate');
         Route::get('payroll/{period}/slip', [PayslipController::class, 'batchPdf'])->name('payroll.payslips.batch');
         Route::get('payroll/{period}/ekspor', [PayrollController::class, 'export'])->name('payroll.export');
+        Route::get('payroll/{period}/pajak/coretax', [PayrollController::class, 'coretaxExport'])->name('payroll.coretax.export');
 
         Route::get('payroll-penyesuaian', [PayrollAdjustmentController::class, 'index'])->name('payroll.adjustments.index');
         Route::get('payroll-penyesuaian/tambah', [PayrollAdjustmentController::class, 'create'])->name('payroll.adjustments.create');

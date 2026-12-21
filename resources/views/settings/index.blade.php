@@ -9,6 +9,12 @@
         'notification' => 'Notifikasi',
     ])
 
+    @if($settings->flatten()->firstWhere('key', 'payroll.stage5_configured'))
+        <div class="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <strong>Kontrol Tahap 5.</strong> Ubah menjadi Ya hanya setelah tarif, rumus, BPJS, dan PPh 21 diverifikasi terhadap kebijakan resmi dan disetujui penanggung jawab payroll.
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('settings.update') }}" class="space-y-5">
         @csrf @method('PUT')
 

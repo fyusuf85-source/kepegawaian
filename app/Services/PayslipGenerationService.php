@@ -10,10 +10,11 @@ use Illuminate\Validation\ValidationException;
 
 class PayslipGenerationService
 {
-    public function __construct(private readonly PayrollPdfService $pdf, private readonly AuditLogger $audit) {}
+    public function __construct(private readonly PayrollPdfService $pdf, private readonly AuditLogger $audit, private readonly PayrollConfigurationService $configuration) {}
 
     public function generate(PayrollPeriod $period): int
     {
+        $this->configuration->ensureReady($period);
         if (! $period->isLocked()) {
             throw ValidationException::withMessages(['period' => 'Slip resmi hanya dapat diterbitkan setelah periode payroll disetujui dan dikunci.']);
         }

@@ -4,6 +4,10 @@ namespace App\Services;
 
 use App\Models\Employee;
 use App\Models\Loan;
+use App\Models\LoanInstallment;
+use App\Models\Reimbursement;
+use App\Models\AttendanceOvertime;
+use App\Models\TaxWithholdingSlip;
 use App\Models\PayrollComponent;
 use App\Models\PayrollComponentRate;
 use App\Models\PayrollEducationBase;
@@ -16,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 
 class PayrollCalculator
 {
-    public function __construct(private readonly BpjsCalculator $bpjsCalculator, private readonly Pph21Calculator $pph21Calculator) {}
+    public function __construct(private readonly BpjsCalculator $bpjsCalculator, private readonly Pph21Calculator $pph21Calculator, private readonly OvertimeCalculator $overtimeCalculator, private readonly ThrCalculator $thrCalculator, private readonly AnnualTaxCalculator $annualTaxCalculator) {}
 
     private const DAYS_PER_MONTH = 30;
     private const MINUTES_PER_MONTH = 14400;
@@ -29,6 +33,10 @@ class PayrollCalculator
         if (! $profile) throw ValidationException::withMessages(['payroll' => "Profil payroll {$employee->full_name} belum tersedia."]);
 
         $components = PayrollComponent::query()->where('is_active', true)->get()->keyBy('code');
+        if (($period->period_type ?? 'regular') === 'thr') {
+            $thr = $this->thrCalculator->calculate($employee, $profile, $period, $components);
+            return collect([$thr])->filter()->values()->all();
+        }
         $parameters = PayrollParameter::query()->where('effective_from', '<=', $period->end_date)->where(function ($q) use ($period) { $q->whereNull('effective_to')->orWhere('effective_to', '>=', $period->start_date); })->get()->keyBy('parameter_key');
         $status = $this->employmentStatus($employee);
         $summary = $row->attendanceSummary;
@@ -76,10 +84,20 @@ class PayrollCalculator
         // **Potongan cicilan pinjaman karyawan**
         $this->applyLoanInstallments($employee, $details, $period, $components);
 
+        $this->applyApprovedReimbursements($employee, $details, $period, $components);
+        if ($overtime = $this->overtimeCalculator->calculate($employee, $period, $components, $baseSalary)) $details->push($overtime);
+
         $employerBpjs = collect($bpjsDetails)->filter(fn ($d) => $d['type'] === 'iuran_pemberi')->sum('amount');
         $pphGross = $baseIncome + $employerBpjs;
         if ($pph21 = $this->pph21Calculator->calculate($employee, $profile, $pphGross, $components)) {
             $details->push($pph21);
+        }
+
+        if ($period->end_date->month === 12 || ($employee->termination_date && $employee->termination_date->between($period->start_date, $period->end_date))) {
+            $tax = $this->annualTaxCalculator->calculate($employee, $period->end_date->year, $baseIncome, (float) ($pph21['amount'] ?? 0));
+            $adjustment = (float) $tax->tax_adjustment;
+            $component = $components->get('pph21_penyesuaian');
+            if ($component && abs($adjustment) >= 1) $details->push(['component_id' => $component->id, 'type' => $adjustment > 0 ? 'potongan' : 'penghasilan', 'quantity' => 1, 'unit_rate' => abs($adjustment), 'basis_amount' => $tax->taxable_income, 'amount' => abs($adjustment), 'formula_note' => 'Penyesuaian PPh 21 tahunan Pasal 17.', 'source_type' => 'annual_tax_calculator', 'source_id' => $tax->id, 'sort_order' => $component->sort_order]);
         }
 
         $this->detectAnomalies($row, $details, $employee, $period);
@@ -228,6 +246,16 @@ class PayrollCalculator
         return ['component_id' => $component->id, 'type' => $type, 'quantity' => $quantity, 'unit_rate' => $rate, 'basis_amount' => null, 'amount' => ceil($amount), 'formula_note' => $note, 'source_type' => 'payroll_calculator', 'source_id' => null, 'sort_order' => $component->sort_order];
     }
 
+    private function applyApprovedReimbursements(Employee $employee, Collection $details, PayrollPeriod $period, Collection $components): void
+    {
+        $component = $components->get('reimbursement');
+        if (! $component) return;
+        $rows = Reimbursement::query()->where('employee_id', $employee->id)->where('status', 'disetujui')->whereNull('applied_payroll_run_id')->whereBetween('expense_date', [$period->start_date, $period->end_date])->get();
+        foreach ($rows as $row) {
+            $details->push(['component_id' => $component->id, 'type' => 'penghasilan', 'quantity' => 1, 'unit_rate' => (float) $row->amount, 'basis_amount' => null, 'amount' => (float) $row->amount, 'formula_note' => 'Reimbursement #'.$row->id.' disetujui.', 'source_type' => 'reimbursement', 'source_id' => $row->id, 'sort_order' => $component->sort_order]);
+        }
+    }
+
     private function applyLoanInstallments(Employee $employee, Collection $details, PayrollPeriod $period, Collection $components): void
     {
         $loans = \App\Models\Loan::query()
@@ -257,6 +285,15 @@ class PayrollCalculator
             if (! $component) {
                 continue;
             }
+            $installmentNumber = $loan->paid_installments + 1;
+            $installment = LoanInstallment::query()->firstOrCreate(
+                ['loan_id' => $loan->id, 'installment_number' => $installmentNumber],
+                ['amount' => $amount, 'status' => 'unpaid']
+            );
+            if ($installment->status === 'paid') continue;
+            // Run payroll belum tersedia pada tahap kalkulator. Relasi run diisi
+            // oleh service setelah detail payroll dibuat.
+            $installment->update(['amount' => $amount, 'payroll_period_id' => $period->id]);
 
             $details->push([
                 'component_id' => $component->id,
@@ -265,7 +302,7 @@ class PayrollCalculator
                 'unit_rate' => $amount,
                 'basis_amount' => null,
                 'amount' => ceil($amount),
-                'formula_note' => 'Cicilan pinjaman #' . $loan->id . ' (' . ($loan->paid_installments + 1) . '/' . $loan->tenor_months . ').',
+                'formula_note' => 'Cicilan pinjaman #' . $loan->id . ' (' . $installmentNumber . '/' . $loan->tenor_months . ').',
                 'source_type' => 'loan_installment',
                 'source_id' => $loan->id,
                 'sort_order' => $component->sort_order,

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\TaxBracket;
+use App\Models\TaxPtkp;
 use Illuminate\Database\Seeder;
 
 class TaxTerSeeder extends Seeder
@@ -18,5 +19,8 @@ class TaxTerSeeder extends Seeder
         $rateB = [0,0.0025,0.005,0.0075,0.01,0.015,0.02,0.025,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34];
         $rateC = [0,0.0025,0.005,0.0075,0.01,0.0125,0.015,0.0175,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34];
         foreach ($tables as $category => $mins) foreach ($mins as $i => $min) TaxBracket::query()->updateOrCreate(['tax_year' => 2026, 'category' => $category, 'min_amount' => $min], ['rate' => $category === 'B' ? $rateB[$i] : ($category === 'C' ? $rateC[$i] : $rates[$i]), 'effective_from' => '2026-01-01']);
+        foreach (['TK/0' => 54000000, 'TK/1' => 58500000, 'TK/2' => 63000000, 'TK/3' => 67500000, 'K/0' => 58500000, 'K/1' => 63000000, 'K/2' => 67500000, 'K/3' => 72000000] as $status => $amount) {
+            TaxPtkp::query()->updateOrCreate(['tax_year' => 2026, 'status_code' => $status], ['amount' => $amount, 'effective_from' => '2026-01-01']);
+        }
     }
 }

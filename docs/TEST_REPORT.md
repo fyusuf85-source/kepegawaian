@@ -131,6 +131,7 @@ Total pemeriksaan: 17 | Gagal: 0 | Peringatan: 0
 | 18-11-2026 | 3 | `php artisan test` | 38 lulus, 0 gagal, 213 assertion (lihat §13) |
 | 15-12-2026 | 8 | `php artisan test` | 89 lulus, 0 gagal, 427 assertion (lihat §18) |
 | 21-12-2026 | 8 | `php artisan test` | 97 lulus, 0 gagal, 457 assertion (lihat bagian akhir) |
+| 22-12-2026 | 8 | `php artisan test` | 142 lulus, 0 gagal, 591 assertion (lihat bagian akhir) |
 
 ---
 
@@ -378,3 +379,38 @@ Catatan:
 - Ekspor rekap penggajian kini meneruskan periode sebagai sumber ketika periode belum memiliki run payroll.
 - Halaman `preview-ui` dipindah ke dalam grup autentikasi dengan middleware `permission:setting.view`; aset CDN Tailwind dan Chart.js diganti bundel Vite lokal agar sesuai CSP produksi.
 - Konfigurasi produksi dipulihkan dengan `config:cache` setelah pengujian (env `production`, port 3308, basis data `pis_kepegawaian`).
+
+## Pengujian 22-12-2026 — penutupan utang konfigurasi dan cakupan modul payroll
+
+Perintah:
+
+```powershell
+php artisan config:clear
+php artisan test --without-tty
+```
+
+Hasil pada MySQL `pis_kepegawaian_test`:
+
+```text
+Tests:    142 passed (591 assertions)
+Duration: 176.98s
+```
+
+Cakupan baru (45 tes) untuk modul yang sebelumnya tidak memiliki pengujian otomatis:
+
+| Berkas | Tes | Perilaku yang dikunci |
+|---|---|---|
+| `OvertimeCalculatorTest` | 7 | Hanya lembur `disetujui` yang belum dibayar dan berada dalam rentang periode; jam pertama 1,5x, sisanya 2x; pembagi `overtime_divisor`; komponen nonaktif diabaikan |
+| `ThrCalculatorTest` | 6 | Prorata bulan kerja penuh (dibatasi 12 bulan); dasar = gaji terakhir + tunjangan jabatan + tunjangan istimewa; komponen nonaktif diabaikan |
+| `AnnualTaxCalculatorTest` | 11 | Bruto hanya dari run `final`; biaya jabatan 5% maksimal Rp6.000.000; PTKP dari tabel dengan fallback; PKP dibulatkan ke bawah ribuan; tarif progresif 5%–35%; penyesuaian = pajak tahunan − yang sudah dipotong; satu slip per pegawai per tahun |
+| `CoretaxExportTest` | 6 | 11 kolom sesuai format pelaporan; hanya slip tahun pajak terpilih; unduhan CSV hanya untuk pemegang izin payroll |
+| `LoanInstallmentTest` | 8 | Satu cicilan per periode; nomor cicilan mengikuti `paid_installments`; cicilan terakhir memakai sisa pokok; pinjaman lunas/belum disetujui tidak dipotong; penguncian payroll menandai cicilan `paid` dan menaikkan `paid_installments` |
+| `AttendanceSyncTest` | 8 | Token Bearer wajib dan kosong berarti tolak semua; idempotensi per (`device_id`, `event_id`); scan pertama masuk, kedua pulang, ketiga tidak menimpa; PIN tidak dikenal dilaporkan di `failed` tanpa menggagalkan batch |
+
+Bug yang ditemukan dan diperbaiki:
+
+- `ThrCalculator` memakai `diffInMonths()` Carbon 3 yang mengembalikan pecahan bulan. Masa kerja 15 Juli–31 Desember sebelumnya dihitung 6,516/12 sehingga THR lebih besar dari seharusnya; kini `floor()` + 1 sehingga menjadi 6/12 sesuai bulan kerja penuh.
+
+Perubahan konfigurasi:
+
+- `.env` produksi: `SESSION_SECURE_COOKIE=true` dan `ATTENDANCE_DEVICE_TOKEN` diisi (48 karakter hex). `.env.example` dan `docs/DEPLOYMENT_GUIDE.md` diselaraskan, termasuk peringatan bahwa cookie aman mewajibkan HTTPS.

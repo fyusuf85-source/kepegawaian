@@ -2,8 +2,8 @@
 
 | Atribut | Nilai |
 |---|---|
-| Versi dokumen | 1.4 |
-| Tanggal | 15-12-2026 |
+| Versi dokumen | 1.5 |
+| Tanggal | 22-12-2026 |
 | Tahap aktif | Tahap 8 selesai — hardening produksi & go-live |
 | Database | MySQL 8.4.9 — `pis_kepegawaian` (dev), `pis_kepegawaian_test` (uji), port 3307 |
 | Kode aplikasi | Laravel 13.43.0 + PHP 8.3.36 + Blade/Tailwind 4 |
@@ -33,6 +33,13 @@
 - Email memakai `MAIL_MAILER=log` sampai kredensial SMTP tersedia.
 - `php artisan storage:link` aktif untuk berkas publik.
 - Full suite 15-12-2026: 89 tes lulus, 0 gagal, 427 assertion. `AttendanceTrendSeeder` otomatis dilewati saat unit test agar data demo tidak mencemari assertion.
+
+### 1B. Penutupan utang konfigurasi dan pengujian (22-12-2026)
+
+- `.env` produksi: `SESSION_SECURE_COOKIE` diubah dari `false` menjadi `true` dan `ATTENDANCE_DEVICE_TOKEN` (48 karakter hex) diisi. `.env.example` serta `docs/DEPLOYMENT_GUIDE.md` memuat kedua kunci itu beserta peringatan bahwa cookie aman mewajibkan akses HTTPS.
+- 45 tes baru untuk modul yang sebelumnya tanpa pengujian: `OvertimeCalculatorTest`, `ThrCalculatorTest`, `AnnualTaxCalculatorTest`, `CoretaxExportTest`, `LoanInstallmentTest`, `AttendanceSyncTest`.
+- Perbaikan bug yang ditemukan tes: `ThrCalculator` memakai pecahan bulan dari `diffInMonths()` Carbon 3 sehingga prorata THR membengkak (mis. masa kerja 15 Juli–31 Desember dihitung 6,516/12, kini 6/12 sesuai bulan kerja penuh).
+- Full suite 22-12-2026: 142 tes lulus, 0 gagal, 591 assertion.
 
 ---
 
@@ -138,7 +145,7 @@ Langkah Yayasan belum di-seed karena menunggu K-26.
 `LOW/{tahun}/{urut:4}` (lowongan), `PLM/...` (pelamar), `KTR/...` (kontrak), `SK/...` (SK), `SRT/...` (surat). Seluruhnya **sementara** sampai K-18 dijawab.
 
 ### 4A.5 Pengujian
-89 pengujian otomatis (427 assertion) lulus pada MySQL `pis_kepegawaian_test` (15-12-2026). Rincian di `TEST_REPORT.md` §18. Jalankan `php artisan config:clear` sebelum `php artisan test` karena config cache produksi membekukan `APP_ENV=production`; setelah pengujian, cachekan kembali untuk produksi.
+142 pengujian otomatis (591 assertion) lulus pada MySQL `pis_kepegawaian_test` (22-12-2026). Rincian di `TEST_REPORT.md` bagian akhir. Jalankan `php artisan config:clear` sebelum `php artisan test` karena config cache produksi membekukan `APP_ENV=production`; setelah pengujian, cachekan kembali untuk produksi.
 
 ---
 

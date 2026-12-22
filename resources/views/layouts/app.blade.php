@@ -19,54 +19,68 @@
     </style>
 
         <style>
-.ui-modern{--m-bg:var(--pis-bg,#f5f7f5);--m-ink:var(--pis-ink,#192c25);--m-muted:var(--pis-muted,#64756b);--m-line:var(--pis-line,#dfe7e1);--m-green:var(--pis-green,#07583f);--m-soft:var(--pis-green-soft,#e8f4ed);background:var(--m-bg);color:var(--m-ink)}
+.ui-modern{--m-bg:var(--pis-bg,#f7f6f1);--m-ink:var(--pis-ink,#14231d);--m-muted:var(--pis-muted,#5f6f65);--m-line:var(--pis-line,#e8e4d9);--m-green:var(--pis-green,#07583f);--m-soft:var(--pis-green-soft,#e8f4ed);--m-gold:var(--pis-gold,#c6a15b);--m-gold-strong:var(--pis-gold-strong,#8a6a2f);--m-sidebar-bg:linear-gradient(180deg,#063b2c 0%,#07583f 55%,#0a6a49 100%);--m-sidebar-border:var(--pis-green-strong,#063b2c);background:var(--m-bg);color:var(--m-ink)}
 .ui-modern .app-shell{min-height:100vh;align-items:flex-start}
-.ui-modern .app-sidebar{width:254px;background:#fff;border-color:var(--m-line)}
-.ui-modern .app-sidebar>div:first-child{height:74px;padding-left:20px;padding-right:16px;border-color:var(--m-line)}
-.ui-modern .app-sidebar>div:first-child>div:first-child{background:var(--m-green);border-radius:12px;width:40px;height:40px;box-shadow:none}
+.ui-modern .app-sidebar{width:254px;background:var(--m-sidebar-bg);border-color:var(--m-sidebar-border);box-shadow:inset -1px 0 0 rgba(198,161,91,.10)}
+.ui-modern .app-sidebar>div:first-child{height:74px;padding-left:20px;padding-right:16px;border-color:rgba(255,255,255,.14)}
+.ui-modern .app-sidebar>div:first-child>div:first-child{background:#fff;border-radius:12px;width:40px;height:40px;box-shadow:none}
 .ui-modern .app-sidebar>nav{padding:18px 12px}
 .ui-modern .app-sidebar .nav-section{border:0;padding:0;margin:3px 0}
-.ui-modern .app-sidebar nav a,.ui-modern .app-sidebar .nav-section>button{min-height:39px;border-radius:9px;gap:10px;color:#42564a}
-.ui-modern .app-sidebar nav a:hover,.ui-modern .app-sidebar .nav-section>button:hover{background:#f1f6f2;color:var(--m-green)}
-.ui-modern .app-sidebar nav a.bg-emerald-50{background:var(--m-soft);color:var(--m-green);font-weight:700}
-.ui-modern .app-sidebar .nav-section-body{margin-left:9px;padding-left:8px;border-left:1px solid var(--m-line)}
-.ui-modern .app-sidebar>div:last-child{border-color:var(--m-line)}
+.ui-modern .app-sidebar nav a,.ui-modern .app-sidebar .nav-section>button{min-height:39px;border-radius:9px;gap:10px;color:#dcefe5}
+.ui-modern .app-sidebar nav a:hover,.ui-modern .app-sidebar .nav-section>button:hover{background:rgba(255,255,255,.10);color:#fff}
+.ui-modern .app-sidebar nav a.bg-emerald-50{background:rgba(232,244,237,.16);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--m-gold,#c6a15b)}
+.ui-modern .app-sidebar .nav-section-body{margin-left:9px;padding-left:8px;border-left:1px solid rgba(255,255,255,.16)}
+.ui-modern .app-sidebar>div:last-child{border-color:rgba(255,255,255,.14)}
+.ui-modern .app-sidebar .nav-group-label{color:rgba(255,255,255,.55)}
+.ui-modern .app-sidebar .sidebar-brand-text p:first-child{color:#fff}
+.ui-modern .app-sidebar .sidebar-brand-text p:last-child{color:rgba(255,255,255,.65)}
+.ui-modern .app-sidebar .mobile-sidebar-close{color:rgba(255,255,255,.7)}
+.ui-modern .app-sidebar .mobile-sidebar-close:hover{background:rgba(255,255,255,.14);color:#fff}
+.ui-modern .app-sidebar .sidebar-compact-button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#e3f3ea}
+.ui-modern .app-sidebar .sidebar-compact-button:hover{background:rgba(255,255,255,.18);color:#fff}
+.ui-modern .app-sidebar>div:last-child>div{background:rgba(255,255,255,.08)}
+.ui-modern .app-sidebar>div:last-child .min-w-0 p:first-child{color:#fff}
+.ui-modern .app-sidebar>div:last-child .min-w-0 p:last-child{color:rgba(255,255,255,.65)}
+.ui-modern .app-sidebar>div:last-child form button{color:rgba(255,255,255,.7)}
+.ui-modern .app-sidebar>div:last-child form button:hover{background:rgba(255,255,255,.14);color:#ffd7d7}
+.ui-modern .app-sidebar nav .text-slate-400{color:rgba(255,255,255,.62)}
+.ui-modern .app-sidebar nav .group:hover .group-hover\:text-emerald-600{color:#fff}
 .ui-modern .app-workspace{min-width:0;min-height:100vh}
-.ui-modern .app-topbar{height:74px;background:rgba(255,255,255,.97);border-color:var(--m-line);gap:12px;backdrop-filter:none}
+.ui-modern .app-topbar{height:74px;background:rgba(250,249,245,.96);border-color:var(--m-line);gap:12px;backdrop-filter:none;box-shadow:0 1px 0 rgba(20,35,29,.04)}
 .modern-crumb{display:flex;align-items:center;gap:9px;min-width:0;flex:1;color:var(--m-muted);font-size:13px}
 .modern-crumb strong{color:var(--m-ink);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.modern-search{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--m-line);border-radius:9px;background:#f8faf8;padding:8px 10px;color:var(--m-muted);font-size:12px;white-space:nowrap}
+.modern-search{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--m-line);border-radius:9px;background:#f4f1e8;padding:8px 10px;color:var(--m-muted);font-size:12px;white-space:nowrap}
 .modern-search kbd{font-size:10px;border:1px solid var(--m-line);border-radius:5px;padding:1px 4px;background:#fff}
 .ui-modern .app-content{width:100%;max-width:1510px;margin:0 auto;padding-top:28px;padding-bottom:36px}
 .modern-page-heading{margin-bottom:24px}
 .modern-page-heading h1,.modern-title{font-size:clamp(25px,2.4vw,34px);font-weight:730;line-height:1.2;letter-spacing:-.045em;color:var(--m-ink)}
 .modern-page-heading p,.modern-subtitle{margin-top:6px;font-size:14px;color:var(--m-muted)}
-.ui-modern .app-content table{color:#34483b}
-.ui-modern .app-content table thead{background:#f1f5f2;color:#4e6356}
+.ui-modern .app-content table{color:#2c4035}
+.ui-modern .app-content table thead{background:#f4f1e8;color:#55665b}
 .ui-modern .app-content table th{text-transform:none;letter-spacing:normal;font-weight:650}
-.ui-modern .app-content input:not([type=checkbox]):not([type=radio]),.ui-modern .app-content select,.ui-modern .app-content textarea{border-color:#cfdcd2;border-radius:9px}
-.ui-modern .app-content :is(input,select,textarea):focus-visible,.ui-modern button:focus-visible,.ui-modern a:focus-visible{outline:2px solid #16815b;outline-offset:2px}
+.ui-modern .app-content input:not([type=checkbox]):not([type=radio]),.ui-modern .app-content select,.ui-modern .app-content textarea{border-color:var(--pis-input-line,#d9d4c7);border-radius:9px}
+.ui-modern .app-content :is(input,select,textarea):focus-visible,.ui-modern button:focus-visible,.ui-modern a:focus-visible{outline:2px solid var(--pis-focus,#16815b);outline-offset:2px}
 .ui-modern .app-footer{background:transparent;color:var(--m-muted);border-color:var(--m-line)}
 .modern-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
 .modern-date{display:inline-flex;align-items:center;border:1px solid var(--m-line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--m-muted);font-size:12px;white-space:nowrap}
 .modern-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
 .modern-actions a{border:1px solid var(--m-line);border-radius:9px;padding:8px 13px;background:#fff;color:var(--m-green);font-size:13px;font-weight:650;text-decoration:none}
-.modern-actions a:first-child{background:var(--m-green);color:#fff;border-color:var(--m-green)}
-.modern-actions a:hover{box-shadow:0 2px 6px rgba(8,80,48,.12)}
+.modern-actions a:first-child{background:linear-gradient(180deg,var(--m-green,#07583f),var(--pis-green-strong,#063b2c));color:#fff;border-color:var(--pis-green-strong,#063b2c);box-shadow:0 10px 20px -16px rgba(6,59,44,.6)}
+.modern-actions a:hover{box-shadow:0 6px 16px rgba(6,59,44,.18)}
 .modern-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.modern-card{border:1px solid var(--m-line);border-radius:14px;background:#fff;box-shadow:0 2px 5px rgba(26,48,34,.035);min-width:0}
-.modern-metric{padding:17px 18px}
+.modern-card{border:1px solid var(--m-line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(20,35,29,.04),0 14px 34px -24px rgba(6,59,44,.28);min-width:0}
+.modern-metric{padding:18px 20px}
 .modern-metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.modern-metric-label{font-size:13px;font-weight:650;color:#465b4d}
-.modern-metric-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--m-soft);color:var(--m-green)}
-.modern-metric-icon.amber{background:#fff2d9;color:#98610b}
-.modern-metric-icon.blue{background:#e8f1fb;color:#3568a3}
-.modern-metric-icon.violet{background:#f0edfc;color:#6550a5}
+.modern-metric-label{font-size:13px;font-weight:650;color:#55665b}
+.modern-metric-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--m-soft);color:var(--m-green);border:1px solid rgba(7,88,63,.08)}
+.modern-metric-icon.amber{background:var(--pis-gold-soft,#f7efdd);color:var(--m-gold-strong,#8a6a2f);border-color:rgba(198,161,91,.28)}
+.modern-metric-icon.blue{background:var(--m-soft);color:var(--m-green);border-color:rgba(7,88,63,.08)}
+.modern-metric-icon.violet{background:var(--m-soft);color:var(--m-green);border-color:rgba(7,88,63,.08)}
 .modern-metric-icon svg{width:19px;height:19px}
-.modern-metric-value{font-size:30px;font-weight:750;letter-spacing:-.05em;line-height:1.15;color:var(--m-ink);overflow-wrap:anywhere}
+.modern-metric-value{font-size:30px;font-weight:750;letter-spacing:-.045em;line-height:1.15;color:var(--m-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .modern-metric-note{font-size:12px;color:var(--m-muted);margin-top:6px}
 .modern-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr);gap:18px;margin-bottom:18px}
-.modern-panel{padding:20px}
+.modern-panel{padding:22px}
 .modern-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}
 .modern-panel h2{font-size:18px;font-weight:700;letter-spacing:-.035em;color:var(--m-ink)}
 .modern-panel p{font-size:12px;color:var(--m-muted);margin-top:3px}
@@ -87,11 +101,11 @@
 .ui-modern .sidebar-brand{gap:9px}
 .ui-modern .sidebar-brand-text{min-width:0;flex:1}
 .sidebar-compact-button{display:none;place-items:center;width:29px;height:29px;flex-shrink:0;border:1px solid var(--m-line);border-radius:8px;background:#fff;color:#52675a;cursor:pointer}
-.sidebar-compact-button:hover{background:#eef5f0;color:var(--m-green)}
+.sidebar-compact-button:hover{background:#f1eee4;color:var(--m-green)}
 .sidebar-compact-button svg{width:17px;height:17px}
 .nav-group-label{padding:0 12px;margin:19px 0 7px;color:#708177;font-size:10px;line-height:1.4;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
 .nav-group-label:first-child{margin-top:0}
-.ui-modern .app-sidebar .approval-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:20px;background:#fff0d5;color:#86530a;padding:0 6px;font-size:11px;font-weight:750}
+.ui-modern .app-sidebar .approval-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:20px;background:rgba(198,161,91,.2);color:#f5e6c4;border:1px solid rgba(198,161,91,.35);padding:0 6px;font-size:11px;font-weight:750}
 .ui-modern .app-sidebar .nav-section>button .approval-count{margin-left:auto}
 .ui-modern .app-sidebar .nav-section>button[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
 .ui-modern .app-sidebar .nav-section>button>svg:last-child{transition:transform .18s}
@@ -140,7 +154,7 @@ try { if (localStorage.getItem('pis_sidebar_compact') === '1') document.body.cla
     <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-sm md:hidden" onclick="toggleSidebar()"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-300 md:static md:translate-x-0">
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r transition-transform duration-300 md:static md:translate-x-0">
         <div class="sidebar-brand flex h-16 shrink-0 items-center gap-3 border-b border-slate-100 px-6">
             <div class="brand-logo-wrap">
                 <img src="{{ asset('brand/pis-logo.png') }}" alt="Logo PIS">
@@ -165,7 +179,7 @@ try { if (localStorage.getItem('pis_sidebar_compact') === '1') document.body.cla
         </nav>
 
         <div class="border-t border-slate-100 p-4">
-            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+            <div class="flex items-center gap-3 rounded-xl p-3">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
                     {{ strtoupper(substr($u->name, 0, 1)) }}
                 </div>

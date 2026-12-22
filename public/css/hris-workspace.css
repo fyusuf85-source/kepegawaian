@@ -3,7 +3,7 @@
 .profile-tabs[hidden],[data-profile-panel][hidden]{display:none!important}
 .profile-tabs{margin-top:24px;padding:5px;border:1px solid var(--m-line);border-radius:12px;background:#fff}
 .profile-tabs button,.calendar-toolbar a,.workspace-actions a,.approval-overview a{border:1px solid transparent;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:650;color:#476152}
-.profile-tabs button[aria-pressed=true]{background:#e8f4ed;color:#07583f}
+.profile-tabs button[aria-pressed=true]{background:var(--m-soft,#e8f4ed);color:var(--m-green,#07583f)}
 .profile-tabs button:focus-visible,.calendar-toolbar a:focus-visible,.workspace-actions a:focus-visible{outline:2px solid #16815b;outline-offset:2px}
 [data-profile-panel=attendance] th,[data-profile-panel=attendance] td{padding:9px 8px;border-bottom:1px solid var(--m-line)}
 .workspace-focus,.workspace-units,.approval-overview,.calendar-toolbar{border:1px solid var(--m-line);background:#fff;border-radius:14px;padding:18px;margin-bottom:18px}
@@ -12,7 +12,7 @@
 .workspace-focus h1{font-size:clamp(22px,2.2vw,30px);font-weight:730;letter-spacing:-.04em;color:var(--m-ink)}
 .workspace-focus p:not(.workspace-kicker),.workspace-units p{font-size:13px;color:var(--m-muted);margin-top:4px}
 .workspace-actions a,.calendar-toolbar a,.approval-overview a{border-color:var(--m-line);text-decoration:none}
-.workspace-actions a span{background:#e8f4ed;color:#07583f;border-radius:20px;padding:2px 7px;margin-left:3px}
+.workspace-actions a span{background:var(--m-soft,#e8f4ed);color:var(--m-green,#07583f);border-radius:20px;padding:2px 7px;margin-left:3px}
 .workspace-units h2{font-size:17px;font-weight:700;color:var(--m-ink)}
 .unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
 .unit-item{display:grid;gap:5px;border:1px solid var(--m-line);border-radius:10px;padding:12px}
@@ -21,19 +21,20 @@
 .calendar-toolbar strong{margin:0 auto;color:var(--m-ink)}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--m-line);border-radius:12px;overflow:hidden;background:#fff}
 .calendar-label,.calendar-day{padding:10px;border-right:1px solid var(--m-line);border-bottom:1px solid var(--m-line);min-width:0}
-.calendar-label{font-size:12px;font-weight:700;color:var(--m-muted);background:#f1f5f2}
+.calendar-label{font-size:12px;font-weight:700;color:var(--m-muted);background:#f4f1e8}
 .calendar-day{min-height:100px;color:var(--m-ink);font-size:13px}
 .calendar-day.outside{opacity:.55}
-.calendar-event{display:block;margin-top:4px;padding:3px 5px;border-radius:5px;font-size:11px;overflow-wrap:anywhere;background:#e8f4ed;color:#07583f}
-.calendar-event.holiday{background:#fff1d8;color:#81520a}
+.calendar-event{display:block;margin-top:4px;padding:3px 5px;border-radius:5px;font-size:11px;overflow-wrap:anywhere;background:var(--m-soft,#e8f4ed);color:var(--m-green,#07583f)}
+.calendar-event.holiday{background:var(--pis-gold-soft,#f7efdd);color:var(--pis-gold-strong,#8a6a2f)}
 .calendar-event.shift{background:#e8f1fb;color:#315e90}
 .approval-overview>div{display:grid;gap:3px;min-width:130px;padding:5px 12px}
 .approval-overview span{font-size:12px;color:var(--m-muted)}
 .approval-overview strong{font-size:24px;color:var(--m-ink)}
-html[data-theme=dark] .ui-modern :is(.profile-tabs,.workspace-focus,.workspace-units,.approval-overview,.calendar-toolbar,.calendar-grid){background:#192720;color:#dcebe1}
+html[data-theme=dark] .ui-modern :is(.profile-tabs,.workspace-focus,.workspace-units,.approval-overview,.calendar-toolbar,.calendar-grid){background:#16241e;color:#dcebe1}
 html[data-theme=dark] .ui-modern :is(.profile-tabs button,.calendar-toolbar a,.workspace-actions a,.approval-overview a){color:#b6c9bd}
-html[data-theme=dark] .ui-modern .profile-tabs button[aria-pressed=true]{background:#263d30;color:#9ae1b9}
-html[data-theme=dark] .calendar-label{background:#203128}
+html[data-theme=dark] .ui-modern .profile-tabs button[aria-pressed=true]{background:#1c3327;color:#9ce6b7}
+html[data-theme=dark] .calendar-label{background:#1b2c23}
+html[data-theme=dark] .calendar-event.holiday{background:#3a2f17;color:#e3c283}
 @media(max-width:700px){
   .calendar-grid{display:block}
   .calendar-label,.calendar-day.outside{display:none}

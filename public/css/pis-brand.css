@@ -1,15 +1,19 @@
 /* Token warna bersama PIS HRIS (dipakai halaman masuk dan ruang kerja modern). */
 :root{
     --pis-green:#07583f;
-    --pis-green-strong:#064b36;
-    --pis-green-accent:#0a7250;
+    --pis-green-strong:#063b2c;
+    --pis-green-accent:#0a6a49;
     --pis-green-soft:#e8f4ed;
-    --pis-ink:#192c25;
-    --pis-muted:#64756b;
-    --pis-line:#dfe7e1;
-    --pis-input-line:#cfdcd2;
+    --pis-gold:#c6a15b;
+    --pis-gold-strong:#8a6a2f;
+    --pis-gold-soft:#f7efdd;
+    --pis-ink:#14231d;
+    --pis-muted:#5f6f65;
+    --pis-line:#e8e4d9;
+    --pis-input-line:#d9d4c7;
     --pis-focus:#16815b;
-    --pis-bg:#f5f7f5;
+    --pis-bg:#f7f6f1;
+    --pis-surface:#faf9f5;
 }
 
 .ui-modern .app-sidebar > .sidebar-brand > .brand-logo-wrap {
@@ -20,7 +24,7 @@
     flex-shrink: 0;
     padding: 2px;
     background: #fff;
-    border: 1px solid var(--pis-line,#dfe7e1);
+    border: 1px solid rgba(255,255,255,.28);
     border-radius: 9px;
     overflow: hidden;
 }
@@ -32,7 +36,7 @@
 }
 .brand-mark {
     background: #fff;
-    border: 1px solid var(--pis-line,#dfe7e1);
+    border: 1px solid var(--pis-line,#e8e4d9);
     padding: 3px;
     overflow: hidden;
 }

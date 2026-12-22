@@ -1,6 +1,6 @@
 
 .ui-reset-link,.workspace-jumps a,.workspace-jumps button,.approval-filter select,.report-context select,.report-context button{
-    border:1px solid var(--m-line,#dfe7e1);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;
+    border:1px solid var(--m-line,#e8e4d9);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;
 }
 .ui-reset-link,.workspace-jumps a{color:var(--m-green,#07583f);text-decoration:none}
 .workspace-jumps,.approval-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
@@ -13,13 +13,13 @@
 .field-error,.required-mark{color:#b42336}
 .field-error{font-size:12px;margin-top:4px}
 [aria-invalid=true]{border-color:#c53e50!important}
-.ui-modern :is(input,select,textarea,button,a):focus-visible{outline:2px solid #16815b;outline-offset:2px}
+.ui-modern :is(input,select,textarea,button,a):focus-visible{outline:2px solid var(--pis-focus,#16815b);outline-offset:2px}
 .profile-personal-grid{display:contents}
 .profile-personal-grid section{margin-top:24px}
 .ui-modern [data-profile-panel][hidden],.ui-modern tr[hidden]{display:none!important}
-html[data-theme=dark] .ui-modern .report-context{background:#192720}
-html[data-theme=dark] .ui-modern :is([class~="bg-amber-50"],[class~="bg-amber-100"]){background-color:#3b3020!important;color:#f3d69c!important}
-html[data-theme=dark] .ui-modern :is([class~="bg-emerald-50"],[class~="bg-emerald-100"]){background-color:#234331!important;color:#a7e5bb!important}
+html[data-theme=dark] .ui-modern .report-context{background:#16241e}
+html[data-theme=dark] .ui-modern :is([class~="bg-amber-50"],[class~="bg-amber-100"]){background-color:#3a2f17!important;color:#e3c283!important}
+html[data-theme=dark] .ui-modern :is([class~="bg-emerald-50"],[class~="bg-emerald-100"]){background-color:#1c3327!important;color:#9ce6b7!important}
 html[data-theme=dark] .ui-modern :is([class~="bg-rose-50"],[class~="bg-rose-100"]){background-color:#42262d!important;color:#ffb7c3!important}
 html[data-theme=dark] .ui-modern :is([class~="text-amber-700"],[class~="text-amber-800"],[class~="text-amber-900"]){color:#f3d69c!important}
 html[data-theme=dark] .ui-modern :is([class~="text-emerald-700"],[class~="text-emerald-800"],[class~="text-emerald-600"]){color:#9ae1b9!important}

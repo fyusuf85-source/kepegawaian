@@ -23,8 +23,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 - Cookie sesi produksi kini wajib HTTPS (`SESSION_SECURE_COOKIE=true`), dan endpoint sinkronisasi mesin presensi memakai token Bearer `ATTENDANCE_DEVICE_TOKEN` yang diisi nilai acak.
 
 ### Diketahui (belum diperbaiki)
-- Perhitungan payroll di basis data produksi lokal masih gagal untuk 6 dari 11 pegawai karena `employee_payroll_profiles.education_id` kosong (pegawai id 6–11), sehingga `PayrollCalculator::baseSalary()` melempar pesan "Pendidikan/gaji pokok terakhir ... belum dikonfigurasi". Seluruh 11 pegawai juga masih berstatus data DEMO.
-- Pertanyaan klarifikasi 🔴 K-01 sampai K-04 dan K-09 mengenai rumus tunjangan kehadiran MSU/SD, hubungan gaji harian dengan basis pendidikan, kenaikan 5%, peningkatan pendidikan 15%, dan metode PPh 21 belum dijawab, sehingga nilai pada `payroll_parameters` dan rumus komponen masih berupa asumsi.
+- Perhitungan payroll berjalan untuk 11 pegawai (diuji 22-12-2026 dalam transaksi yang dibatalkan: 11 baris, 66 detail, 6 komponen, gross Rp1.638.313–Rp1.640.000, net Rp1.594.746–Rp1.596.400). Namun **BPJS Kesehatan dan PPh 21 belum muncul** karena seluruh 11 profil payroll masih `bpjs_health_participates=0` dan `tax_status` kosong.
+- Komponen tunjangan beras, uang snack, dan transport juga belum muncul karena `transport_distance_km` dan `snack_days` masih kosong pada semua profil.
+- Seluruh 11 pegawai masih berstatus data DEMO.
+- Pertanyaan klarifikasi 🔴 K-01 sampai K-04 dan K-09 belum dijawab, sehingga rumus tunjangan kehadiran MSU/SD, hubungan gaji harian dengan basis pendidikan, kenaikan 5%, peningkatan pendidikan 15%, dan metode PPh 21 masih berupa asumsi.
+- Kunci periode belum dapat diuji karena memerlukan persetujuan HRD, Keuangan, dan Pimpinan serta run berstatus `final`.
 
 ### Pengujian
 - 45 tes baru untuk kalkulator lembur, THR, PPh 21 tahunan, ekspor Coretax, cicilan pinjaman, dan API sinkronisasi presensi; total suite 142 tes / 591 assertion.

@@ -5,7 +5,7 @@
 | Versi dokumen | 1.5 |
 | Tanggal | 22-12-2026 |
 | Tahap aktif | Tahap 8 selesai — hardening produksi & go-live |
-| Database | MySQL 8.4.9 — `pis_kepegawaian` (dev), `pis_kepegawaian_test` (uji), port 3307 |
+| Database | MySQL 8.4.9 — `pis_kepegawaian` (dev, port 3308), `pis_kepegawaian_test` (uji, port 3307) |
 | Kode aplikasi | Laravel 13.43.0 + PHP 8.3.36 + Blade/Tailwind 4 |
 
 ---
@@ -28,7 +28,7 @@
 - Domain produksi `https://hris.pis.sch.id`; `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_ENCRYPT=true`, `SESSION_SECURE_COOKIE=true`, `LOG_LEVEL=info`.
 - 2FA TOTP opsional per pengguna (`pragmarx/google2fa-laravel`); rahasia disimpan terenkripsi dan percobaan OTP dibatasi 5/60 detik.
 - Middleware `SecurityHeaders` (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP, HSTS saat HTTPS).
-- Backup basis data harian 02.00 via Scheduler + Windows Task Scheduler `PIS-HRIS-ScheduleRun`.
+- Backup basis data harian 02.00, pengingat kontrak 07.00, dan pengingat ruang HR 07.15 (WIB) via Scheduler. Task Windows `PIS-HRIS-ScheduleRun` **belum terdaftar** di mesin ini, sehingga penjadwalan belum berjalan otomatis.
 - Antrean presensi offline (IndexedDB) dengan sinkronisasi otomatis saat online dan penanganan sesi kedaluwarsa; waktu presensi mengikuti waktu server saat sinkronisasi.
 - Email memakai `MAIL_MAILER=log` sampai kredensial SMTP tersedia.
 - `php artisan storage:link` aktif untuk berkas publik.
@@ -49,7 +49,7 @@
 |---|---|---|
 | PHP | **8.3.36** | `php -v`; ekstensi `openssl`, `pdo_mysql`, `mbstring`, `fileinfo`, `gd`, `intl`, `zip`, `bcmath`, `curl` aktif |
 | Composer | **2.11.2** | Sertifikat CA lokal diset karena Avast Web/Mail Shield (`COMPOSER_CAFILE`) |
-| MySQL | **8.4.9** | Port 3306; dijalankan manual (belum sebagai Windows service); datadir `C:\Users\USER\AppData\Local\mysql-data` |
+| MySQL | **8.4.9** | Port 3308 untuk produksi lokal (datadir `C:\Users\USER\AppData\Local\mysql-data`) dan 3307 untuk pengujian (datadir `C:\Users\USER\Documents\Codex\mysql-data-pis`); keduanya dijalankan manual, bukan Windows service |
 | Node.js | **26.13.0** | Vite 7.3.8 |
 | npm | **11.20.0** | `npm install` & `npm run build` berhasil |
 | Git | **2.56.0** | Repositori lokal belum diinisialisasi |
@@ -186,7 +186,7 @@ Langkah Yayasan belum di-seed karena menunggu K-26.
 ## 7. Cara menjalankan
 
 ```powershell
-# 1. Pastikan MySQL berjalan (port 3307)
+# 1. Pastikan MySQL berjalan (port 3308 untuk aplikasi, 3307 untuk pengujian)
 
 # 2. Siapkan basis data (sekali saja)
 mysql -u root -e "CREATE DATABASE IF NOT EXISTS pis_kepegawaian CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"

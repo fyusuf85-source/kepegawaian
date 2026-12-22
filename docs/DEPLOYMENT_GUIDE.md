@@ -36,7 +36,7 @@ Dokumen ini menjelaskan langkah-langkah instalasi, migrasi, konfigurasi, dan pem
 
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
-   DB_PORT=3306
+   DB_PORT=3308
    DB_DATABASE=pis_kepegawaian_prod
    DB_USERNAME=db_user
    DB_PASSWORD=db_password

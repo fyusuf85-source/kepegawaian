@@ -4,6 +4,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 
 ## [Belum dirilis]
 
+### Operasional
+- Kontrol Tahap 5 (`payroll.stage5_configured`) dinyalakan di basis data produksi lokal melalui halaman Pengaturan, tercatat pada log audit (peristiwa `update`, id 151). Seluruh tarif, rumus, parameter, tarif BPJS, TER PPh 21, dan PTKP 2026 sudah terisi sehingga `PayrollConfigurationService::check()` mengembalikan `ready=true`.
+- Windows Task Scheduler `PIS-HRIS-ScheduleRun` didaftarkan (tiap menit, menjalankan `artisan schedule:run` dari folder aplikasi, log ke `storage/logs/scheduler.log`), sehingga backup harian 02.00 serta pengingat kontrak 07.00 dan ruang HR 07.15 berjalan otomatis.
+- `storage/backups` masuk `.gitignore` agar hasil `backup:db` tidak ikut ter-commit.
+- Dokumentasi port disamakan: aplikasi 3308, pengujian 3307.
+
 ### Diperbaiki
 - Prorata THR memakai pecahan bulan (`diffInMonths()` Carbon 3) sehingga nilainya lebih besar dari ketentuan; kini dihitung per bulan kerja penuh dan dibatasi 12 bulan.
 - Label status Aktif pada tabel Data Pegawai.
@@ -15,6 +21,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan ve
 
 ### Keamanan
 - Cookie sesi produksi kini wajib HTTPS (`SESSION_SECURE_COOKIE=true`), dan endpoint sinkronisasi mesin presensi memakai token Bearer `ATTENDANCE_DEVICE_TOKEN` yang diisi nilai acak.
+
+### Diketahui (belum diperbaiki)
+- Perhitungan payroll di basis data produksi lokal masih gagal untuk 6 dari 11 pegawai karena `employee_payroll_profiles.education_id` kosong (pegawai id 6–11), sehingga `PayrollCalculator::baseSalary()` melempar pesan "Pendidikan/gaji pokok terakhir ... belum dikonfigurasi". Seluruh 11 pegawai juga masih berstatus data DEMO.
+- Pertanyaan klarifikasi 🔴 K-01 sampai K-04 dan K-09 mengenai rumus tunjangan kehadiran MSU/SD, hubungan gaji harian dengan basis pendidikan, kenaikan 5%, peningkatan pendidikan 15%, dan metode PPh 21 belum dijawab, sehingga nilai pada `payroll_parameters` dan rumus komponen masih berupa asumsi.
 
 ### Pengujian
 - 45 tes baru untuk kalkulator lembur, THR, PPh 21 tahunan, ekspor Coretax, cicilan pinjaman, dan API sinkronisasi presensi; total suite 142 tes / 591 assertion.

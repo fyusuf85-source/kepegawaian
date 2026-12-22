@@ -8,7 +8,7 @@
 [data-profile-panel=attendance] th,[data-profile-panel=attendance] td{padding:9px 8px;border-bottom:1px solid var(--m-line)}
 .workspace-focus,.workspace-units,.approval-overview,.calendar-toolbar{border:1px solid var(--m-line);background:#fff;border-radius:14px;padding:18px;margin-bottom:18px}
 .workspace-focus{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.workspace-kicker{color:#087552;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:750}
+.workspace-kicker{color:var(--m-green,#07583f);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:750}
 .workspace-focus h1{font-size:clamp(22px,2.2vw,30px);font-weight:730;letter-spacing:-.04em;color:var(--m-ink)}
 .workspace-focus p:not(.workspace-kicker),.workspace-units p{font-size:13px;color:var(--m-muted);margin-top:4px}
 .workspace-actions a,.calendar-toolbar a,.approval-overview a{border-color:var(--m-line);text-decoration:none}
@@ -17,7 +17,7 @@
 .unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
 .unit-item{display:grid;gap:5px;border:1px solid var(--m-line);border-radius:10px;padding:12px}
 .unit-item span{font-size:12px;color:var(--m-muted)}
-.unit-item progress{width:100%;height:8px;accent-color:#087552}
+.unit-item progress{width:100%;height:8px;accent-color:var(--m-green,#07583f)}
 .calendar-toolbar strong{margin:0 auto;color:var(--m-ink)}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--m-line);border-radius:12px;overflow:hidden;background:#fff}
 .calendar-label,.calendar-day{padding:10px;border-right:1px solid var(--m-line);border-bottom:1px solid var(--m-line);min-width:0}

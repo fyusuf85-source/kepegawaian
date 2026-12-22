@@ -19,17 +19,17 @@ window.toggleSidebar = toggleSidebar;
 window.toggleGroup = toggleGroup;
 
 document.addEventListener('DOMContentLoaded', () => {
-    const gridColor = '#e2e8f0';
-    const tickColor = '#64748b';
+    const gridColor = '#e7eee9';
+    const tickColor = '#64756b';
 
     new Chart(document.getElementById('attendanceChart'), {
         type: 'line',
         data: {
             labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
             datasets: [
-                { label: 'Hadir', data: [118, 120, 115, 122, 119, 45, 30], borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,.08)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#16a34a', borderWidth: 2 },
-                { label: 'Terlambat', data: [6, 4, 8, 5, 7, 2, 1], borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,.06)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#f59e0b', borderWidth: 2 },
-                { label: 'Izin', data: [3, 3, 4, 2, 3, 1, 0], borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,.06)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#0ea5e9', borderWidth: 2 },
+                { label: 'Hadir', data: [118, 120, 115, 122, 119, 45, 30], borderColor: '#07583f', backgroundColor: 'rgba(7,88,63,.10)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#07583f', borderWidth: 2 },
+                { label: 'Terlambat', data: [6, 4, 8, 5, 7, 2, 1], borderColor: '#d39832', backgroundColor: 'rgba(211,152,50,.06)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#d39832', borderWidth: 2 },
+                { label: 'Izin', data: [3, 3, 4, 2, 3, 1, 0], borderColor: '#6796c7', backgroundColor: 'rgba(103,150,199,.06)', fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#6796c7', borderWidth: 2 },
             ],
         },
         options: {
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'doughnut',
         data: {
             labels: ['Pendidik', 'Tenaga Kependidikan', 'Keuangan', 'Administrasi'],
-            datasets: [{ data: [42, 25, 18, 15], backgroundColor: ['#16a34a', '#f59e0b', '#0ea5e9', '#8b5cf6'], borderWidth: 0, hoverOffset: 4 }],
+            datasets: [{ data: [42, 25, 18, 15], backgroundColor: ['#07583f', '#d39832', '#6796c7', '#8674bd'], borderWidth: 0, hoverOffset: 4 }],
         },
         options: {
             responsive: true,

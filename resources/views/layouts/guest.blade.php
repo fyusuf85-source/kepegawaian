@@ -6,9 +6,9 @@
     <title>{{ $title ?? 'Masuk' }} · Aplikasi Kepegawaian PIS</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        :root{--auth-green:#07583f;--auth-dark:#12382c;--auth-muted:#586c61;--auth-line:#d8e3dc}
+        :root{--auth-green:var(--pis-green,#07583f);--auth-dark:var(--pis-ink,#192c25);--auth-muted:var(--pis-muted,#64756b);--auth-line:var(--pis-line,#dfe7e1)}
         *,*::before,*::after{box-sizing:border-box}
-        body{margin:0;background:#fff;color:#1b3025;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+        body{margin:0;background:#fff;color:#192c25;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
         button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
         .auth-shell{display:grid;grid-template-columns:minmax(380px,46%) minmax(0,1fr);min-height:100vh;min-height:100svh}
         .auth-identity{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:38px;padding:clamp(32px,5vw,76px);color:#fff;background:linear-gradient(150deg,#063e30 0%,#07583f 55%,#0a7250 100%)}
@@ -33,9 +33,9 @@
         .auth-form{display:grid;gap:17px}
         .field{display:grid;gap:6px}
         .field label{font-size:13px;font-weight:650;color:#30483b}
-        .field input{width:100%;min-width:0;border:1px solid #cddbd1;border-radius:10px;background:#fff;color:#1b3025;padding:12px 13px;font-size:15px;line-height:1.4}
+        .field input{width:100%;min-width:0;border:1px solid var(--pis-input-line,#cfdcd2);border-radius:10px;background:#fff;color:#192c25;padding:12px 13px;font-size:15px;line-height:1.4}
         .field input::placeholder{color:#77887d}
-        .field input:focus{outline:2px solid #62a882;outline-offset:2px;border-color:var(--auth-green)}
+        .field input:focus{outline:2px solid var(--pis-focus,#16815b);outline-offset:2px;border-color:var(--auth-green)}
         .password-field{position:relative}
         .password-field input{padding-right:48px}
         .password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:#52685a}

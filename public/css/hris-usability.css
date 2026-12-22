@@ -2,7 +2,7 @@
 .ui-reset-link,.workspace-jumps a,.workspace-jumps button,.approval-filter select,.report-context select,.report-context button{
     border:1px solid var(--m-line,#dfe7e1);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;
 }
-.ui-reset-link,.workspace-jumps a{color:var(--m-green,#087552);text-decoration:none}
+.ui-reset-link,.workspace-jumps a{color:var(--m-green,#07583f);text-decoration:none}
 .workspace-jumps,.approval-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 .workspace-jumps a:hover,.ui-reset-link:hover{background:var(--m-soft,#e8f4ed)}
 .approval-filter{margin:8px 0 12px;font-size:13px;color:var(--m-muted)}

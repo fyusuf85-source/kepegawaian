@@ -13,7 +13,7 @@
 .hr-workspace input,.hr-workspace select,.hr-workspace textarea{background:transparent;color:var(--hr-ink);min-width:0}
 .hr-workspace select option{color:#192c25;background:#fff}
 .hr-workspace textarea{min-height:75px}
-.hr-form button,.hr-inline button{background:#087552;color:#fff;font-weight:650;cursor:pointer;justify-self:start}
+.hr-form button,.hr-inline button{background:#07583f;color:#fff;font-weight:650;cursor:pointer;justify-self:start}
 .hr-inline{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
 .hr-inline .secondary{background:transparent;color:var(--hr-ink)}
 .hr-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hr-line)}

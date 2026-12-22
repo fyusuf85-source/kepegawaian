@@ -8,7 +8,7 @@ html[data-theme="dark"]{color-scheme:dark;background:#101a17}
 .theme-toggle .theme-sun,html[data-theme="dark"] .theme-toggle .theme-moon{display:none}
 html[data-theme="dark"] .theme-toggle .theme-sun{display:block}
 .guest-theme-toggle{position:fixed;top:16px;right:16px;z-index:5}
-html[data-theme="dark"] .ui-modern{--m-bg:#101a17;--m-ink:#e3eee7;--m-muted:#a2b5a9;--m-line:#304239;--m-green:#83d8ad;--m-soft:#203c2e;background:var(--m-bg);color:var(--m-ink)}
+html[data-theme="dark"] .ui-modern{--m-bg:#101a17;--m-ink:#e3eee7;--m-muted:#a2b5a9;--m-line:#304239;--m-green:#8cdbad;--m-soft:#203c2e;background:var(--m-bg);color:var(--m-ink)}
 html[data-theme="dark"] .ui-modern :is(.app-sidebar,.app-topbar,.modern-card,.modern-date,.modern-actions a,.modern-search,.modern-search kbd,.sidebar-compact-button,.app-topbar a[href*="profil"]){background:#192720;color:#dcebe1;border-color:#304239}
 html[data-theme="dark"] .ui-modern :is(.app-sidebar nav a,.app-sidebar .nav-section>button,.modern-metric-label,.modern-table th){color:#b6c9bd}
 html[data-theme="dark"] .ui-modern :is(.app-sidebar nav a:hover,.app-sidebar .nav-section>button:hover,.app-sidebar nav a.bg-emerald-50,.sidebar-compact-button:hover){background:#263d30;color:#9ae1b9}
@@ -28,7 +28,7 @@ html[data-theme="dark"] .theme-toggle{background:#203128;border-color:#405449;co
 html[data-theme="dark"] .theme-toggle:hover{background:#2b4134}
 html[data-theme="dark"] body:not(.ui-modern){background:#101a17;color:#e3eee7}
 html[data-theme="dark"] .auth-form-panel{background:#15221b}
-html[data-theme="dark"] .auth-form-wrap{--auth-dark:#e0eee4;--auth-muted:#a9bcb0;--auth-green:#8cdbad;--auth-line:#35493b}
+html[data-theme="dark"] .auth-form-wrap{--auth-dark:#e3eee7;--auth-muted:#a2b5a9;--auth-green:#8cdbad;--auth-line:#304239}
 html[data-theme="dark"] :is(.field label,.remember){color:#c3d6c8}
 html[data-theme="dark"] .field input{background:#1d2d23;color:#e4f0e7;border-color:#405449}
 html[data-theme="dark"] .field input::placeholder{color:#a0b4a6}

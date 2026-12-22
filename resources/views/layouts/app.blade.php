@@ -19,16 +19,16 @@
     </style>
 
         <style>
-.ui-modern{--m-bg:#f5f7f5;--m-ink:#192c25;--m-muted:#64756b;--m-line:#dfe7e1;--m-green:#087552;--m-soft:#e8f4ed;background:var(--m-bg);color:var(--m-ink)}
+.ui-modern{--m-bg:var(--pis-bg,#f5f7f5);--m-ink:var(--pis-ink,#192c25);--m-muted:var(--pis-muted,#64756b);--m-line:var(--pis-line,#dfe7e1);--m-green:var(--pis-green,#07583f);--m-soft:var(--pis-green-soft,#e8f4ed);background:var(--m-bg);color:var(--m-ink)}
 .ui-modern .app-shell{min-height:100vh;align-items:flex-start}
 .ui-modern .app-sidebar{width:254px;background:#fff;border-color:var(--m-line)}
 .ui-modern .app-sidebar>div:first-child{height:74px;padding-left:20px;padding-right:16px;border-color:var(--m-line)}
-.ui-modern .app-sidebar>div:first-child>div:first-child{background:#07583f;border-radius:12px;width:40px;height:40px;box-shadow:none}
+.ui-modern .app-sidebar>div:first-child>div:first-child{background:var(--m-green);border-radius:12px;width:40px;height:40px;box-shadow:none}
 .ui-modern .app-sidebar>nav{padding:18px 12px}
 .ui-modern .app-sidebar .nav-section{border:0;padding:0;margin:3px 0}
 .ui-modern .app-sidebar nav a,.ui-modern .app-sidebar .nav-section>button{min-height:39px;border-radius:9px;gap:10px;color:#42564a}
-.ui-modern .app-sidebar nav a:hover,.ui-modern .app-sidebar .nav-section>button:hover{background:#f1f6f2;color:#07583f}
-.ui-modern .app-sidebar nav a.bg-emerald-50{background:var(--m-soft);color:#07583f;font-weight:700}
+.ui-modern .app-sidebar nav a:hover,.ui-modern .app-sidebar .nav-section>button:hover{background:#f1f6f2;color:var(--m-green)}
+.ui-modern .app-sidebar nav a.bg-emerald-50{background:var(--m-soft);color:var(--m-green);font-weight:700}
 .ui-modern .app-sidebar .nav-section-body{margin-left:9px;padding-left:8px;border-left:1px solid var(--m-line)}
 .ui-modern .app-sidebar>div:last-child{border-color:var(--m-line)}
 .ui-modern .app-workspace{min-width:0;min-height:100vh}
@@ -51,14 +51,14 @@
 .modern-date{display:inline-flex;align-items:center;border:1px solid var(--m-line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--m-muted);font-size:12px;white-space:nowrap}
 .modern-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
 .modern-actions a{border:1px solid var(--m-line);border-radius:9px;padding:8px 13px;background:#fff;color:var(--m-green);font-size:13px;font-weight:650;text-decoration:none}
-.modern-actions a:first-child{background:#07583f;color:#fff;border-color:#07583f}
+.modern-actions a:first-child{background:var(--m-green);color:#fff;border-color:var(--m-green)}
 .modern-actions a:hover{box-shadow:0 2px 6px rgba(8,80,48,.12)}
 .modern-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .modern-card{border:1px solid var(--m-line);border-radius:14px;background:#fff;box-shadow:0 2px 5px rgba(26,48,34,.035);min-width:0}
 .modern-metric{padding:17px 18px}
 .modern-metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
 .modern-metric-label{font-size:13px;font-weight:650;color:#465b4d}
-.modern-metric-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--m-soft);color:#087552}
+.modern-metric-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--m-soft);color:var(--m-green)}
 .modern-metric-icon.amber{background:#fff2d9;color:#98610b}
 .modern-metric-icon.blue{background:#e8f1fb;color:#3568a3}
 .modern-metric-icon.violet{background:#f0edfc;color:#6550a5}
@@ -87,7 +87,7 @@
 .ui-modern .sidebar-brand{gap:9px}
 .ui-modern .sidebar-brand-text{min-width:0;flex:1}
 .sidebar-compact-button{display:none;place-items:center;width:29px;height:29px;flex-shrink:0;border:1px solid var(--m-line);border-radius:8px;background:#fff;color:#52675a;cursor:pointer}
-.sidebar-compact-button:hover{background:#eef5f0;color:#07583f}
+.sidebar-compact-button:hover{background:#eef5f0;color:var(--m-green)}
 .sidebar-compact-button svg{width:17px;height:17px}
 .nav-group-label{padding:0 12px;margin:19px 0 7px;color:#708177;font-size:10px;line-height:1.4;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
 .nav-group-label:first-child{margin-top:0}

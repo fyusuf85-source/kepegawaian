@@ -1,3 +1,17 @@
+/* Token warna bersama PIS HRIS (dipakai halaman masuk dan ruang kerja modern). */
+:root{
+    --pis-green:#07583f;
+    --pis-green-strong:#064b36;
+    --pis-green-accent:#0a7250;
+    --pis-green-soft:#e8f4ed;
+    --pis-ink:#192c25;
+    --pis-muted:#64756b;
+    --pis-line:#dfe7e1;
+    --pis-input-line:#cfdcd2;
+    --pis-focus:#16815b;
+    --pis-bg:#f5f7f5;
+}
+
 .ui-modern .app-sidebar > .sidebar-brand > .brand-logo-wrap {
     display: grid;
     place-items: center;
@@ -6,7 +20,7 @@
     flex-shrink: 0;
     padding: 2px;
     background: #fff;
-    border: 1px solid #d8e3dc;
+    border: 1px solid var(--pis-line,#dfe7e1);
     border-radius: 9px;
     overflow: hidden;
 }
@@ -18,7 +32,7 @@
 }
 .brand-mark {
     background: #fff;
-    border: 1px solid #d8e3dc;
+    border: 1px solid var(--pis-line,#dfe7e1);
     padding: 3px;
     overflow: hidden;
 }
@@ -30,3 +44,20 @@
         gap: 4px;
     }
 }
+
+/* Kelas emerald Tailwind di kerangka (sidebar/topbar/quick-jump) memakai token PIS. */
+.ui-modern .app-sidebar .text-emerald-600,
+.ui-modern .app-sidebar .text-emerald-700,
+.ui-modern .app-topbar .text-emerald-600{color:var(--pis-green,#07583f)}
+.ui-modern .app-sidebar .bg-emerald-100{background-color:var(--pis-green-soft,#e8f4ed)}
+.ui-modern .app-topbar .border-emerald-500{border-color:var(--pis-green,#07583f)}
+#quick-jump-modal .focus\:ring-emerald-500:focus{--tw-ring-color:var(--pis-focus,#16815b)}
+#quick-jump-modal .focus\:border-emerald-500:focus{border-color:var(--pis-green,#07583f)}
+#quick-jump-modal .group:hover .group-hover\:text-emerald-600{color:var(--pis-green,#07583f)}
+
+/* Mode gelap: sejajarkan aksen hijau dengan token terang gelap PIS. */
+html[data-theme="dark"] .ui-modern .app-sidebar .text-emerald-600,
+html[data-theme="dark"] .ui-modern .app-sidebar .text-emerald-700,
+html[data-theme="dark"] .ui-modern .app-topbar .text-emerald-600{color:#8cdbad}
+html[data-theme="dark"] .ui-modern .app-sidebar .bg-emerald-100{background-color:#263d30}
+html[data-theme="dark"] .ui-modern .app-topbar .border-emerald-500{border-color:#8cdbad}

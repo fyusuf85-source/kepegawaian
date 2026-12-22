@@ -46,7 +46,11 @@ Dokumen ini menjelaskan langkah-langkah instalasi, migrasi, konfigurasi, dan pem
    QUEUE_CONNECTION=database
    SESSION_DRIVER=database
    SESSION_LIFETIME=120
+   SESSION_ENCRYPT=true
+   SESSION_SECURE_COOKIE=true
+   ATTENDANCE_DEVICE_TOKEN=ganti-dengan-token-acak-panjang
    ```
+   `SESSION_SECURE_COOKIE=true` mewajibkan seluruh akses memakai HTTPS (domain `https://hris.pis.sch.id` atau di balik reverse proxy TLS). Untuk akses HTTP polos di LAN saat pengujian, set sementara `false`. `ATTENDANCE_DEVICE_TOKEN` adalah token Bearer untuk `POST /api/v1/attendance/sync`; buat nilai acak panjang (mis. `php -r "echo bin2hex(random_bytes(24));"`) dan samakan di perangkat presensi.
 
 ---
 

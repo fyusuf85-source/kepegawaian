@@ -183,6 +183,7 @@ class EmployeeController extends Controller
     public function update(Request $request, Employee $employee): RedirectResponse
     {
         $this->requirePermission($request->user(), 'employee.update');
+        $this->authorizeView($request->user(), $employee);
 
         $data = $this->validated($request, $employee);
 
@@ -204,6 +205,7 @@ class EmployeeController extends Controller
     public function destroy(Request $request, Employee $employee): RedirectResponse
     {
         $this->requirePermission($request->user(), 'employee.delete');
+        $this->authorizeView($request->user(), $employee);
 
         $employee->delete();
 

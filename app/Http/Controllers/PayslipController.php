@@ -25,7 +25,7 @@ class PayslipController extends Controller
     {
         $this->ensurePermission($request, 'payroll.view.self');
         return view('payslips.index', [
-            'payslips' => Payslip::query()->with('period')->where('employee_id', $request->user()->employee_id ?? 0)->latest()->paginate(15),
+            'payslips' => Payslip::query()->with('period')->where('employee_id', $request->user()->employee_id ?? 0)->latest('generated_at')->paginate(15),
         ]);
     }
 

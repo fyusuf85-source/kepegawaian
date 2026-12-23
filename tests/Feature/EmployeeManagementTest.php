@@ -136,7 +136,7 @@ class EmployeeManagementTest extends TestCase
 
         $this->actingAs($hrd)->delete(route('employees.destroy', $employee))->assertForbidden();
 
-        $admin = $this->userWithPermissions(['employee.delete']);
+        $admin = $this->userWithPermissions(['employee.delete', 'employee.view.all']);
 
         $this->actingAs($admin)->delete(route('employees.destroy', $employee))->assertRedirect(route('employees.index'));
 

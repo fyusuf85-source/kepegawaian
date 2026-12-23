@@ -104,6 +104,7 @@ class ExceptionController extends Controller
     public function approve(Request $request, AttendanceException $exception): RedirectResponse
     {
         $this->ensurePermission($request, 'attendance.exception.manage');
+        $this->ensureRecordVisible($request, (int) $exception->employee_id);
         $this->attendance->approveException($exception, $request->user());
 
         return back()->with('success', 'Dispensasi disetujui dan absensi diperbarui.');
@@ -112,6 +113,7 @@ class ExceptionController extends Controller
     public function reject(Request $request, AttendanceException $exception): RedirectResponse
     {
         $this->ensurePermission($request, 'attendance.exception.manage');
+        $this->ensureRecordVisible($request, (int) $exception->employee_id);
         $request->validate(['reason' => ['required', 'string', 'min:5', 'max:1000']]);
 
         $this->attendance->rejectException($exception, $request->user(), $request->input('reason'));

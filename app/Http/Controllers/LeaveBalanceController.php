@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\GuardsHrAccess;
 use App\Models\Employee;
 use App\Models\LeaveBalance;
 use App\Models\LeaveType;
@@ -11,15 +12,19 @@ use Illuminate\View\View;
 
 class LeaveBalanceController extends Controller
 {
+    use GuardsHrAccess;
+
     public function index(Request $request): View
     {
         abort_unless($request->user()->hasPermission('leave.balance.manage'), 403);
 
         $year = (int) $request->input('year', now('Asia/Jakarta')->year);
+        $visibleEmployees = Employee::query()->visibleTo($request->user());
 
         $query = LeaveBalance::query()
             ->with(['employee:id,nip,full_name', 'leaveType:id,code,name'])
-            ->where('year', $year);
+            ->where('year', $year)
+            ->whereIn('employee_id', (clone $visibleEmployees)->select('id'));
 
         if ($request->filled('employee_id')) {
             $query->where('employee_id', (int) $request->input('employee_id'));
@@ -31,7 +36,7 @@ class LeaveBalanceController extends Controller
 
         return view('leave.balances', [
             'balances' => $query->orderBy('employee_id')->paginate(20)->withQueryString(),
-            'employees' => Employee::query()->where('is_active', true)->orderBy('full_name')->pluck('full_name', 'id'),
+            'employees' => $visibleEmployees->where('is_active', true)->orderBy('full_name')->pluck('full_name', 'id'),
             'types' => LeaveType::query()->where('is_active', true)->orderBy('sort_order')->pluck('name', 'id'),
             'year' => $year,
         ]);
@@ -48,6 +53,8 @@ class LeaveBalanceController extends Controller
             'entitlement_days' => ['required', 'numeric', 'min:0', 'max:366'],
             'adjustment_days' => ['nullable', 'numeric', 'between:-366,366'],
         ]);
+
+        $this->ensureRecordVisible($request, (int) $data['employee_id']);
 
         LeaveBalance::updateOrCreate(
             [

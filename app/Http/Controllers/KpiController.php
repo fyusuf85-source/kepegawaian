@@ -320,8 +320,14 @@ class KpiController extends Controller
 
     public function coachingIndex(Request $request): View
     {
-        $query = CoachingRecord::query()->with(['employee:id,full_name,nip', 'coach:id,full_name']);
         $user = $request->user();
+
+        abort_unless(
+            $user->hasAnyPermission(['coaching.view.self', 'coaching.view.unit', 'coaching.view.all']),
+            403
+        );
+
+        $query = CoachingRecord::query()->with(['employee:id,full_name,nip', 'coach:id,full_name']);
 
         if (! $user->hasPermission('coaching.view.all')) {
             if ($user->hasPermission('coaching.view.unit')) {

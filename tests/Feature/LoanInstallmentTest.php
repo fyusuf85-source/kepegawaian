@@ -219,6 +219,7 @@ class LoanInstallmentTest extends TestCase
             'approval_flow_id' => \App\Models\ApprovalFlow::query()->where('code', 'payroll')->value('id'),
             'subject_type' => $period->getMorphClass(),
             'subject_id' => $period->id,
+            'payroll_run_id' => $run->id,
             'status' => 'disetujui',
             'current_step' => 2,
             'requested_by' => $finance->id,

@@ -6,6 +6,7 @@ use App\Contracts\Approvable;
 use App\Models\ApprovalFlow;
 use App\Models\ApprovalFlowStep;
 use App\Models\ApprovalInstance;
+use App\Models\PayrollPeriod;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -58,10 +59,19 @@ class ApprovalService
                 }
             }
 
+            $payrollRunId = null;
+            if ($subject instanceof PayrollPeriod) {
+                $payrollRunId = $subject->runs()
+                    ->where('status', '!=', 'dibatalkan')
+                    ->latest('version')
+                    ->value('id');
+            }
+
             $instance = ApprovalInstance::create([
                 'approval_flow_id' => $flow->id,
                 'subject_type' => $subject->getMorphClass(),
                 'subject_id' => $subject->getKey(),
+                'payroll_run_id' => $payrollRunId,
                 'status' => 'menunggu',
                 'current_step' => $flow->steps->first()->sequence,
                 'requested_by' => $requester->id,

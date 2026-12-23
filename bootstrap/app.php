@@ -30,5 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->withSchedule(function ($schedule): void {
-        $schedule->command('backup:db')->dailyAt('02:00');
+        $schedule->command('backup:db')
+            ->dailyAt('02:00')
+            ->timezone('Asia/Jakarta');
     })->create();

@@ -53,10 +53,38 @@ class PayrollService
         if (! AttendancePeriodSummary::query()->where('payroll_period_id', $period->id)->exists()) throw ValidationException::withMessages(['period' => 'Buat snapshot absensi sebelum menghitung payroll.']);
 
         return DB::transaction(function () use ($period, $user) {
-            PayrollRun::query()
+            $oldRunIds = PayrollRun::query()
                 ->where('payroll_period_id', $period->id)
                 ->whereIn('status', ['draf', 'final'])
+                ->pluck('id');
+
+            PayrollRun::query()
+                ->whereIn('id', $oldRunIds)
                 ->update(['status' => 'dibatalkan']);
+
+            if ($oldRunIds->isNotEmpty()) {
+                \App\Models\ApprovalInstance::query()
+                    ->where('subject_type', $period->getMorphClass())
+                    ->where('subject_id', $period->id)
+                    ->whereIn('payroll_run_id', $oldRunIds)
+                    ->whereIn('status', ['menunggu', 'disetujui'])
+                    ->update(['status' => 'dibatalkan', 'completed_at' => now()]);
+
+                // Penyesuaian yang hanya masuk ke run yang dibatalkan harus
+                // tersedia kembali untuk snapshot run terbaru.
+                PayrollAdjustment::query()
+                    ->whereIn('applied_run_id', $oldRunIds)
+                    ->update(['applied_run_id' => null]);
+                \App\Models\Reimbursement::query()
+                    ->whereIn('applied_payroll_run_id', $oldRunIds)
+                    ->update(['applied_payroll_run_id' => null, 'paid_at' => null]);
+                \App\Models\AttendanceOvertime::query()
+                    ->whereIn('payroll_run_id', $oldRunIds)
+                    ->update(['payroll_run_id' => null]);
+                LoanInstallment::query()
+                    ->whereIn('payroll_run_id', $oldRunIds)
+                    ->update(['payroll_run_id' => null]);
+            }
 
             $version = ((int) PayrollRun::query()->where('payroll_period_id', $period->id)->max('version')) + 1;
             $run = PayrollRun::query()->create(['payroll_period_id' => $period->id, 'version' => $version, 'status' => 'draf', 'calculated_by' => $user->id, 'calculated_at' => now()]);
@@ -139,6 +167,13 @@ class PayrollService
             if (! $approved) throw ValidationException::withMessages(['period' => 'Periode wajib mendapat persetujuan HRD, Keuangan, dan Pimpinan sebelum dikunci.']);
             $run = $period->runs()->where('status', 'final')->latest('version')->first();
             if (! $run) throw ValidationException::withMessages(['period' => 'Periode hanya dapat dikunci setelah payroll disetujui dan run berstatus final.']);
+            $approvedForRun = \App\Models\ApprovalInstance::query()
+                ->where('subject_type', $period->getMorphClass())
+                ->where('subject_id', $period->id)
+                ->where('payroll_run_id', $run->id)
+                ->where('status', 'disetujui')
+                ->exists();
+            if (! $approvedForRun) throw ValidationException::withMessages(['period' => 'Run payroll terbaru belum mendapat persetujuan.']);
             if (! $period->summaries()->exists()) throw ValidationException::withMessages(['period' => 'Snapshot absensi wajib tersedia sebelum periode dikunci.']);
 
             $loanIds = PayrollDetail::query()

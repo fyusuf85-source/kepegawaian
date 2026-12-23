@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class ApprovalInstance extends Model
 {
     protected $fillable = [
-        'approval_flow_id', 'subject_type', 'subject_id', 'status', 'current_step',
+        'approval_flow_id', 'subject_type', 'subject_id', 'payroll_run_id', 'status', 'current_step',
         'requested_by', 'requested_at', 'completed_at',
     ];
 
@@ -36,6 +36,11 @@ class ApprovalInstance extends Model
     public function requester(): BelongsTo
     {
         return $this->belongsTo(User::class, 'requested_by');
+    }
+
+    public function payrollRun(): BelongsTo
+    {
+        return $this->belongsTo(PayrollRun::class, 'payroll_run_id');
     }
 
     public function actions(): HasMany

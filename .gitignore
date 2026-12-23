@@ -29,6 +29,7 @@ Thumbs.db
 /BAHAN/
 
 # Catatan lokal dan halaman bawaan yang tidak digunakan
+/docs/TUGAS_AKTIF.md
 /prompt-di-folder-kepegawaian.json
 /query
 /queryex

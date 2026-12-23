@@ -348,9 +348,9 @@ document.querySelectorAll('.quick-jump-link').forEach(function (el) {
     const desktop = window.matchMedia('(min-width: 768px)');
     if (!nav || !compactButton) return;
     const groups = [
-        ['Ruang kerja', ['Dasbor', 'Inbox']],
+        ['Ruang kerja', ['Dasbor', 'Kalender', 'Ruang HR', 'Inbox']],
         ['Kepegawaian', ['Kepegawaian', 'Rekrutmen', 'Administrasi HRD']],
-        ['Operasional', ['Presensi & Izin', 'Keuangan', 'Kinerja']],
+        ['Operasional', ['Presensi', 'Izin & Cuti', 'Keuangan', 'Kinerja']],
         ['Laporan dan sistem', ['Laporan', 'Data Master', 'Sistem']]
     ];
     const items = Array.from(nav.children).filter(el => el.matches('a, .nav-section'));

@@ -17,8 +17,6 @@
     <span>Kalender</span>
 </a>
 
-<p class="nav-group-label">Menu aplikasi</p>
-
 <a href="{{ route('hr-workspace.index') }}" class="{{ request()->routeIs('hr-workspace.*') ? $active : $link }} mb-2">
     <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/></svg>
     <span>Ruang HR</span>
@@ -66,18 +64,16 @@
     </div>
 @endif
 
-{{-- Presensi & Izin --}}
+{{-- Presensi --}}
 @if($u->hasAnyPermission([
     'attendance.self', 'attendance.view.self', 'attendance.view.unit', 'attendance.view.all',
     'attendance.report', 'attendance.correction.request', 'attendance.correction.approve.supervisor',
     'attendance.correction.approve.hrd', 'attendance.exception.manage',
-    'leave.request', 'leave.view.self', 'leave.view.unit', 'leave.view.all',
-    'leave.approve.supervisor', 'leave.approve.hrd', 'leave.type.manage', 'leave.balance.manage',
 ]))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
         <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
             <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span class="flex-1 text-left">Presensi & Izin</span>
+            <span class="flex-1 text-left">Presensi</span>
             <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div class="nav-section-body hidden space-y-0.5 px-2 pt-1 pb-2">
@@ -111,6 +107,22 @@
                     <span class="flex-1">Dispensasi</span>
                 </a>
             @endif
+        </div>
+    </div>
+@endif
+
+{{-- Izin & Cuti --}}
+@if($u->hasAnyPermission([
+    'leave.request', 'leave.view.self', 'leave.view.unit', 'leave.view.all',
+    'leave.approve.supervisor', 'leave.approve.hrd', 'leave.balance.manage',
+]))
+    <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
+        <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
+            <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="flex-1 text-left">Izin & Cuti</span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="nav-section-body hidden space-y-0.5 px-2 pt-1 pb-2">
             @if($u->hasAnyPermission(['leave.request', 'leave.view.self', 'leave.view.unit', 'leave.view.all', 'leave.approve.supervisor', 'leave.approve.hrd']))
                 <a href="{{ route('leave.index') }}" class="{{ request()->routeIs('leave.index', 'leave.create', 'leave.show') ? $active : $link }}">
                     <svg class="{{ request()->routeIs('leave.index', 'leave.create', 'leave.show') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -169,7 +181,9 @@
 @endif
 
 {{-- Kinerja --}}
-@if($u->hasAnyPermission(['kpi.view.self', 'kpi.assess', 'kpi.verify', 'kpi.approve', 'coaching.view.self', 'coaching.manage']))
+@php($canSeeKpi = $u->hasPermission('kpi.view.self'))
+@php($canSeeCoaching = $u->hasAnyPermission(['coaching.view.self', 'coaching.view.unit', 'coaching.view.all', 'coaching.manage', 'coaching.approve']))
+@if($canSeeKpi || $canSeeCoaching)
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
         <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
             <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -177,14 +191,18 @@
             <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div class="nav-section-body hidden space-y-0.5 px-2 pt-1 pb-2">
-            <a href="{{ route('kpi.index') }}" class="{{ request()->routeIs('kpi.*') ? $active : $link }}">
-                <svg class="{{ request()->routeIs('kpi.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                <span class="flex-1">Penilaian KPI</span>
-            </a>
-            <a href="{{ route('coaching.index') }}" class="{{ request()->routeIs('coaching.*') ? $active : $link }}">
-                <svg class="{{ request()->routeIs('coaching.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                <span class="flex-1">Pembinaan</span>
-            </a>
+            @if($canSeeKpi)
+                <a href="{{ route('kpi.index') }}" class="{{ request()->routeIs('kpi.*') ? $active : $link }}">
+                    <svg class="{{ request()->routeIs('kpi.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span class="flex-1">Penilaian KPI</span>
+                </a>
+            @endif
+            @if($canSeeCoaching)
+                <a href="{{ route('coaching.index') }}" class="{{ request()->routeIs('coaching.*') ? $active : $link }}">
+                    <svg class="{{ request()->routeIs('coaching.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <span class="flex-1">Pembinaan</span>
+                </a>
+            @endif
         </div>
     </div>
 @endif
@@ -270,7 +288,7 @@
 </div>
 
 {{-- Data Master --}}
-@if($u->hasAnyPermission(['org.view', 'org.manage', 'schedule.view', 'schedule.manage']))
+@if($u->hasAnyPermission(['org.view', 'org.manage', 'schedule.view', 'schedule.manage', 'leave.type.manage']))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
         <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
             <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
@@ -309,7 +327,7 @@
 @endif
 
 {{-- Sistem --}}
-@if($u->hasAnyPermission(['user.view', 'role.manage', 'audit.view', 'login_history.view', 'setting.view', 'letter.view']))
+@if($u->hasAnyPermission(['user.view', 'role.manage', 'audit.view', 'login_history.view', 'setting.view']))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
         <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
             <svg class="{{ $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>

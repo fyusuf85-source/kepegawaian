@@ -14,6 +14,8 @@
     --pis-focus:#16815b;
     --pis-bg:#f7f6f1;
     --pis-surface:#faf9f5;
+    --pis-info-soft:#eef5f4;
+    --pis-info-strong:#2d5550;
 }
 
 .ui-modern .app-sidebar > .sidebar-brand > .brand-logo-wrap {

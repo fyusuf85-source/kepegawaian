@@ -25,7 +25,44 @@ html[data-theme="dark"] .ui-modern .modern-metric-icon.blue,html[data-theme="dar
 html[data-theme="dark"] .ui-modern :is([class~="bg-white"],[class~="bg-slate-50"],[class~="bg-slate-100"],[class~="bg-gray-50"],[class~="bg-gray-100"]){background-color:#16241e!important}
 html[data-theme="dark"] .ui-modern :is([class~="text-slate-900"],[class~="text-slate-800"],[class~="text-slate-700"],[class~="text-gray-900"],[class~="text-gray-800"],[class~="text-gray-700"]){color:#e1ece4!important}
 html[data-theme="dark"] .ui-modern :is([class~="text-slate-600"],[class~="text-slate-500"],[class~="text-slate-400"],[class~="text-gray-600"],[class~="text-gray-500"],[class~="text-gray-400"]){color:#a7baae!important}
-html[data-theme="dark"] .ui-modern :is([class~="border-slate-200"],[class~="border-slate-100"],[class~="border-gray-200"],[class~="border-slate-200/80"]){border-color:#2c4035!important}
+html[data-theme="dark"] .ui-modern :is([class~="border-slate-300"],[class~="border-slate-200"],[class~="border-slate-100"],[class~="border-gray-300"],[class~="border-gray-200"],[class~="border-slate-200/80"]){border-color:#2c4035!important}
+html[data-theme="dark"] .ui-modern :is([class~="border-slate-100/50"],[class~="border-gray-100/50"]){border-color:rgba(38,58,49,.5)!important}
+html[data-theme="dark"] .ui-modern [class~="bg-slate-200"]{background-color:#263a31!important}
+html[data-theme="dark"] .ui-modern [class~="bg-slate-50/50"]{background-color:rgba(22,36,30,.5)!important}
+html[data-theme="dark"] .ui-modern :is([class~="divide-slate-100"],[class~="divide-slate-200"]) > :not(:last-child){border-color:#263a31!important}
+html[data-theme="dark"] .ui-modern [class*="hover:bg-slate-"]:hover,html[data-theme="dark"] .ui-modern [class*="hover:bg-gray-"]:hover{background-color:#223a2d!important}
+/* Status warna di konten utama: latar lembut digelapkan, teks/aksen dicerahkan.
+   Tombol solid (bg-emerald-700, bg-indigo-700, bg-amber-600, bg-slate-800) tetap
+   memakai warna terang aslinya agar teks putih tetap terbaca. */
+html[data-theme="dark"] .ui-modern .app-content :is([class~="bg-emerald-50"],[class~="bg-emerald-100"],[class~="bg-emerald-50/50"]){background-color:#14271f!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="text-emerald-600"],[class~="text-emerald-700"]){color:#8cdbad!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="text-emerald-800"],[class~="text-emerald-900"]){color:#a5e8bf!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="border-emerald-50"],[class~="border-emerald-200"],[class~="border-emerald-300"]){border-color:#264a39!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="border-emerald-600"]{border-color:#5fa77f!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="ring-emerald-100"]{--tw-ring-color:#264a39!important}
+html[data-theme="dark"] .ui-modern .app-content .hover\:bg-emerald-50:hover{background-color:#14271f!important}
+html[data-theme="dark"] .ui-modern .app-content :is(.hover\:text-emerald-600:hover,.hover\:text-emerald-700:hover,.hover\:text-emerald-800:hover){color:#8cdbad!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="bg-amber-50"],[class~="bg-amber-100"]){background-color:#2b2315!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="text-amber-600"],[class~="text-amber-700"]){color:#e3c283!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="text-amber-800"],[class~="text-amber-900"]){color:#efd7a6!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="border-amber-200"]{border-color:#4d3e20!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="border-amber-300"]{border-color:#6b552c!important}
+html[data-theme="dark"] .ui-modern .app-content .hover\:bg-amber-50:hover{background-color:#2b2315!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="bg-rose-50"],[class~="bg-rose-100"]){background-color:#2e1c1a!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-rose-600"]{color:#dd8d84!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-rose-700"]{color:#eba69e!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-rose-800"]{color:#f4c2bc!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-rose-900"]{color:#fadbd7!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="border-rose-200"]{border-color:#5a3030!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="border-rose-300"]{border-color:#7d4341!important}
+html[data-theme="dark"] .ui-modern .app-content .hover\:bg-rose-50:hover{background-color:rgba(149,68,58,.18)!important}
+html[data-theme="dark"] .ui-modern .app-content .hover\:text-rose-600:hover{color:#eba69e!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="bg-sky-50"],[class~="bg-sky-100"]){background-color:#142728!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-sky-700"]{color:#a3d4cc!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="text-sky-800"]{color:#bde4de!important}
+html[data-theme="dark"] .ui-modern .app-content [class~="bg-indigo-100"]{background-color:#1b3429!important}
+html[data-theme="dark"] .ui-modern .app-content :is([class~="text-indigo-600"],[class~="text-indigo-700"]){color:#8cdbad!important}
+html[data-theme="dark"] .ui-modern :is([class~="bg-rose-400"],[class~="bg-rose-500"]){background-color:#dd8d84!important}
 html[data-theme="dark"] .theme-toggle{background:#1b2b22;border-color:#2f463b;color:#d9e9de}
 html[data-theme="dark"] .theme-toggle:hover{background:#243a2e}
 html[data-theme="dark"] body:not(.ui-modern){background:#0f1a16;color:#e7f0ea}

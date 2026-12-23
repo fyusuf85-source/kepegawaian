@@ -26,7 +26,7 @@
 .calendar-day.outside{opacity:.55}
 .calendar-event{display:block;margin-top:4px;padding:3px 5px;border-radius:5px;font-size:11px;overflow-wrap:anywhere;background:var(--m-soft,#e8f4ed);color:var(--m-green,#07583f)}
 .calendar-event.holiday{background:var(--pis-gold-soft,#f7efdd);color:var(--pis-gold-strong,#8a6a2f)}
-.calendar-event.shift{background:#e8f1fb;color:#315e90}
+.calendar-event.shift{background:var(--pis-info-soft,#eef5f4);color:var(--pis-info-strong,#2d5550)}
 .approval-overview>div{display:grid;gap:3px;min-width:130px;padding:5px 12px}
 .approval-overview span{font-size:12px;color:var(--m-muted)}
 .approval-overview strong{font-size:24px;color:var(--m-ink)}
@@ -35,6 +35,7 @@ html[data-theme=dark] .ui-modern :is(.profile-tabs button,.calendar-toolbar a,.w
 html[data-theme=dark] .ui-modern .profile-tabs button[aria-pressed=true]{background:#1c3327;color:#9ce6b7}
 html[data-theme=dark] .calendar-label{background:#1b2c23}
 html[data-theme=dark] .calendar-event.holiday{background:#3a2f17;color:#e3c283}
+html[data-theme=dark] .calendar-event.shift{background:#1b3434;color:#a3d4cc}
 @media(max-width:700px){
   .calendar-grid{display:block}
   .calendar-label,.calendar-day.outside{display:none}

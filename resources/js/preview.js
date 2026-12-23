@@ -19,8 +19,8 @@ window.toggleSidebar = toggleSidebar;
 window.toggleGroup = toggleGroup;
 
 document.addEventListener('DOMContentLoaded', () => {
-    const gridColor = '#e7eee9';
-    const tickColor = '#64756b';
+    const gridColor = '#e8e4d9';
+    const tickColor = '#5f6f65';
 
     new Chart(document.getElementById('attendanceChart'), {
         type: 'line',
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, color: '#475569' } } },
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, color: '#42564a' } } },
             scales: {
                 x: { grid: { display: false }, ticks: { color: tickColor } },
                 y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },

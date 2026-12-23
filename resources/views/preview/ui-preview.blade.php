@@ -12,41 +12,41 @@
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
         .sidebar-scroll::-webkit-scrollbar { width: 4px; }
-        .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); border-radius: 4px; }
     </style>
 </head>
-<body class="h-full bg-slate-100 text-slate-700 antialiased">
+<body class="h-full bg-[#f7f6f1] text-slate-700 antialiased">
 <div class="flex min-h-full">
     <!-- Mobile overlay -->
     <div id="overlay" class="fixed inset-0 z-40 hidden bg-slate-900/40 md:hidden" onclick="toggleSidebar()"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 md:static md:translate-x-0">
-        <div class="flex h-16 items-center justify-between border-b border-slate-200 px-4">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-primary-800 text-white transition-transform duration-200 md:static md:translate-x-0" style="background:linear-gradient(180deg,#063b2c 0%,#07583f 55%,#0a6a49 100%)">
+        <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
             <div class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 text-sm font-bold text-white">P</div>
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-primary-700 shadow-[0_1px_0_rgba(255,255,255,.25)]">P</div>
                 <div class="min-w-0">
-                    <p class="truncate text-sm font-semibold text-slate-900">PIS HRIS</p>
-                    <p class="truncate text-[11px] text-slate-500">Pesantren Imam Syafi'i</p>
+                    <p class="truncate text-sm font-semibold text-white">PIS HRIS</p>
+                    <p class="truncate text-[11px] text-white/65">Pesantren Imam Syafi'i</p>
                 </div>
             </div>
-            <button onclick="toggleSidebar()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 md:hidden" aria-label="Tutup">
+            <button onclick="toggleSidebar()" class="rounded-lg p-1.5 text-white/70 hover:bg-white/10 md:hidden" aria-label="Tutup">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
 
         <nav class="sidebar-scroll flex-1 overflow-y-auto px-3 py-4">
-            <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Menu utama</p>
+            <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-white/60">Menu utama</p>
 
-            <a href="#" class="mb-1 flex items-center gap-3 rounded-lg bg-primary-50 px-3 py-2.5 text-sm font-semibold text-primary-700">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-100 text-primary-700">
+            <a href="#" class="mb-1 flex items-center gap-3 rounded-lg bg-white/15 px-3 py-2.5 text-sm font-semibold text-white" style="box-shadow:inset 3px 0 0 #c6a15b">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 </span>
                 <span>Dasbor</span>
             </a>
 
             <div class="mt-3 space-y-1">
-                <p class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul</p>
+                <p class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/60">Modul</p>
 
                 @php
                     $menus = [
@@ -62,16 +62,16 @@
 
                 @foreach($menus as $i => $menu)
                 <div class="nav-group">
-                    <button onclick="toggleGroup(this)" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                    <button onclick="toggleGroup(this)" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white/80">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $menu['icon'] }}"/></svg>
                         </span>
                         <span class="flex-1 text-left">{{ $menu['label'] }}</span>
-                        <svg class="chev h-4 w-4 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        <svg class="chev h-4 w-4 text-white/60 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div class="nav-body hidden pl-11 pr-2 pt-1">
                         @foreach($menu['items'] as $item)
-                        <a href="#" class="block rounded-md px-3 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-primary-700">{{ $item }}</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">{{ $item }}</a>
                         @endforeach
                     </div>
                 </div>
@@ -79,12 +79,12 @@
             </div>
         </nav>
 
-        <div class="border-t border-slate-200 p-4">
-            <div class="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-700 text-sm font-semibold text-white">A</div>
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-semibold text-primary-700">A</div>
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-medium text-slate-800">Admin</p>
-                    <p class="truncate text-xs text-slate-500">Administrator</p>
+                    <p class="truncate text-sm font-medium text-white">Admin</p>
+                    <p class="truncate text-xs text-white/65">Administrator</p>
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
 
     <!-- Main -->
     <div class="flex min-w-0 flex-1 flex-col">
-        <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+        <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-[#faf9f5]/95 px-4 backdrop-blur sm:px-6">
             <button onclick="toggleSidebar()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden" aria-label="Menu">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>

@@ -20,6 +20,121 @@
     --color-primary-700: #07583f;
     --color-primary-800: #063b2c;
     --color-primary-900: #053e2d;
+    --color-primary-950: #032a1e;
+
+    /* Palet Natural Executive: hijau botol PIS, emas champagne, ivory/ink hangat.
+       Semua keluarga warna Tailwind dipetakan agar halaman lama konsisten. */
+
+    /* Emerald = hijau botol PIS (sama dengan primary). */
+    --color-emerald-50: #f0f8f4;
+    --color-emerald-100: #dcefe5;
+    --color-emerald-200: #b9dfc9;
+    --color-emerald-300: #8cc8a9;
+    --color-emerald-400: #59ab84;
+    --color-emerald-500: #2b8b63;
+    --color-emerald-600: #0a6a49;
+    --color-emerald-700: #07583f;
+    --color-emerald-800: #063b2c;
+    --color-emerald-900: #053e2d;
+    --color-emerald-950: #032a1e;
+
+    /* Slate & gray = netral hangat ivory/charcoal hangat. */
+    --color-slate-50: #f7f6f1;
+    --color-slate-100: #f1eee4;
+    --color-slate-200: #e8e4d9;
+    --color-slate-300: #d9d4c7;
+    --color-slate-400: #918d80;
+    --color-slate-500: #6f7a71;
+    --color-slate-600: #55665b;
+    --color-slate-700: #2c4035;
+    --color-slate-800: #203129;
+    --color-slate-900: #14231d;
+    --color-slate-950: #0b1612;
+    --color-gray-50: #f7f6f1;
+    --color-gray-100: #f1eee4;
+    --color-gray-200: #e8e4d9;
+    --color-gray-300: #d9d4c7;
+    --color-gray-400: #918d80;
+    --color-gray-500: #6f7a71;
+    --color-gray-600: #55665b;
+    --color-gray-700: #2c4035;
+    --color-gray-800: #203129;
+    --color-gray-900: #14231d;
+    --color-gray-950: #0b1612;
+
+    /* Amber & violet = emas champagne. */
+    --color-amber-50: #f7efdd;
+    --color-amber-100: #f2e4c5;
+    --color-amber-200: #e7d1a5;
+    --color-amber-300: #d7b87a;
+    --color-amber-400: #cdb06d;
+    --color-amber-500: #c6a15b;
+    --color-amber-600: #b08a45;
+    --color-amber-700: #8a6a2f;
+    --color-amber-800: #6d5325;
+    --color-amber-900: #4f3c1b;
+    --color-amber-950: #2f2310;
+    --color-violet-50: #f7efdd;
+    --color-violet-100: #f2e4c5;
+    --color-violet-200: #e7d1a5;
+    --color-violet-300: #d7b87a;
+    --color-violet-400: #cdb06d;
+    --color-violet-500: #c6a15b;
+    --color-violet-600: #b08a45;
+    --color-violet-700: #8a6a2f;
+    --color-violet-800: #6d5325;
+    --color-violet-900: #4f3c1b;
+    --color-violet-950: #2f2310;
+
+    /* Rose & red = burgundy lembut untuk peringatan/error. */
+    --color-rose-50: #fcf4f2;
+    --color-rose-100: #f7e3df;
+    --color-rose-200: #edc5bd;
+    --color-rose-300: #de9f94;
+    --color-rose-400: #ca7a6e;
+    --color-rose-500: #b05b4f;
+    --color-rose-600: #95443a;
+    --color-rose-700: #7a352d;
+    --color-rose-800: #622b25;
+    --color-rose-900: #4c221e;
+    --color-rose-950: #2d1311;
+    --color-red-50: #fcf4f2;
+    --color-red-100: #f7e3df;
+    --color-red-200: #edc5bd;
+    --color-red-300: #de9f94;
+    --color-red-400: #ca7a6e;
+    --color-red-500: #b05b4f;
+    --color-red-600: #95443a;
+    --color-red-700: #7a352d;
+    --color-red-800: #622b25;
+    --color-red-900: #4c221e;
+    --color-red-950: #2d1311;
+
+    /* Sky = sage-teal lembut untuk informasi. */
+    --color-sky-50: #eef5f4;
+    --color-sky-100: #dcebe8;
+    --color-sky-200: #bdd7d3;
+    --color-sky-300: #94bbb5;
+    --color-sky-400: #669c95;
+    --color-sky-500: #47827b;
+    --color-sky-600: #376a64;
+    --color-sky-700: #2d5550;
+    --color-sky-800: #284743;
+    --color-sky-900: #223b38;
+    --color-sky-950: #11211f;
+
+    /* Indigo = aksi utama (hijau botol PIS, sama dengan emerald). */
+    --color-indigo-50: #f0f8f4;
+    --color-indigo-100: #dcefe5;
+    --color-indigo-200: #b9dfc9;
+    --color-indigo-300: #8cc8a9;
+    --color-indigo-400: #59ab84;
+    --color-indigo-500: #2b8b63;
+    --color-indigo-600: #0a6a49;
+    --color-indigo-700: #07583f;
+    --color-indigo-800: #063b2c;
+    --color-indigo-900: #053e2d;
+    --color-indigo-950: #032a1e;
 }
 
 /* Sticky table header */
@@ -33,4 +148,13 @@
 /* Nav section collapsible */
 .nav-section-body { display: none; }
 .nav-section-body:not(.hidden) { display: block; }
+
+/* Kelas opacity Tailwind yang dikompilasi statis tetap mengikuti token tema. */
+.border-slate-100\/50 { border-color: color-mix(in srgb, var(--color-slate-100) 50%, transparent); }
+.border-slate-200\/80 { border-color: color-mix(in srgb, var(--color-slate-200) 80%, transparent); }
+.bg-slate-50\/50 { background-color: color-mix(in srgb, var(--color-slate-50) 50%, transparent); }
+.bg-emerald-50\/50 { background-color: color-mix(in srgb, var(--color-emerald-50) 50%, transparent); }
+.bg-slate-900\/40 { background-color: rgba(20, 35, 29, .4); }
+.bg-slate-900\/50 { background-color: rgba(20, 35, 29, .5); }
+.bg-slate-900\/60 { background-color: rgba(20, 35, 29, .6); }
 

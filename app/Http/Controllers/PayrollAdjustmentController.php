@@ -21,7 +21,7 @@ class PayrollAdjustmentController extends Controller
         
         $query = PayrollAdjustment::query()
             ->with(['employee:id,nip,full_name', 'period', 'component'])
-            ->latest();
+            ->latest('id');
 
         if ($periodId = $request->input('payroll_period_id')) {
             $query->where('payroll_period_id', $periodId);
@@ -58,6 +58,13 @@ class PayrollAdjustmentController extends Controller
             'reason' => 'required|string|max:500',
         ]);
 
+        $period = PayrollPeriod::findOrFail($data['payroll_period_id']);
+        if ($period->isLocked()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'payroll_period_id' => 'Periode payroll sudah dikunci.',
+            ]);
+        }
+
         PayrollAdjustment::create($data + [
             'status' => 'menunggu',
             'requested_by' => $request->user()->id,
@@ -68,8 +75,21 @@ class PayrollAdjustmentController extends Controller
 
     public function approve(Request $request, PayrollAdjustment $adjustment): RedirectResponse
     {
-        $this->ensurePermission($request, 'payroll.lock'); // Only high level can approve adjustment
-        
+        $this->ensurePermission($request, 'payroll.lock');
+
+        if ($adjustment->status !== 'menunggu') {
+            return back()->withErrors(['adjustment' => 'Hanya penyesuaian berstatus menunggu yang dapat disetujui.']);
+        }
+
+        if ($adjustment->requested_by === $request->user()->id) {
+            return back()->withErrors(['adjustment' => 'Pengaju tidak dapat menyetujui penyesuaiannya sendiri.']);
+        }
+
+        $adjustment->loadMissing('period');
+        if ($adjustment->period?->isLocked()) {
+            return back()->withErrors(['adjustment' => 'Periode payroll sudah dikunci.']);
+        }
+
         $adjustment->update([
             'status' => 'disetujui',
             'approved_by' => $request->user()->id,

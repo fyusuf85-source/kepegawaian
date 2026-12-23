@@ -53,6 +53,12 @@
                                 <button class="text-amber-700 hover:underline">Reset Sandi</button>
                             </form>
                         @endif
+                        @if(auth()->user()->hasPermission('user.reset_password') && $user->id !== auth()->id() && $user->google2fa_enabled)
+                            <form method="POST" action="{{ route('users.reset-2fa', $user) }}" class="ml-3 inline" onsubmit="return confirm('Reset verifikasi dua faktor pengguna ini?')">
+                                @csrf
+                                <button class="text-amber-700 hover:underline">Reset 2FA</button>
+                            </form>
+                        @endif
                         @if(auth()->user()->hasPermission('user.deactivate') && $user->id !== auth()->id())
                             <form method="POST" action="{{ route('users.toggle-active', $user) }}" class="ml-3 inline">
                                 @csrf

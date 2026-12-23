@@ -30,6 +30,7 @@ use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\MutationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OvertimeController;
 use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\PayrollComponentController;
 use App\Http\Controllers\PayslipController;
@@ -37,6 +38,7 @@ use App\Http\Controllers\PayrollAdjustmentController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScheduleAssignmentController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\TwoFactorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VacancyController;
 use App\Http\Controllers\WorkScheduleController;
@@ -76,6 +78,9 @@ Route::middleware(['auth', 'active'])->group(function () {
         });
         Route::get('kalender', \App\Http\Controllers\HrCalendarController::class)->name('calendar.index');
         Route::get('profil', [ProfileController::class, 'show'])->name('profile.show');
+        Route::get('keamanan/dua-faktor', [TwoFactorController::class, 'show'])->name('two-factor.show');
+        Route::post('keamanan/dua-faktor/aktifkan', [TwoFactorController::class, 'confirm'])->name('two-factor.confirm');
+        Route::post('keamanan/dua-faktor/nonaktifkan', [TwoFactorController::class, 'disable'])->name('two-factor.disable');
 
         Route::get('pegawai/impor', [EmployeeController::class, 'importForm'])->name('employees.import.form');
         Route::post('pegawai/impor', [EmployeeController::class, 'import'])->name('employees.import');
@@ -200,6 +205,14 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('koreksi-absensi/{correction}/batal', [CorrectionController::class, 'cancel'])->name('corrections.cancel');
         Route::get('koreksi-absensi/{correction}/bukti', [CorrectionController::class, 'evidence'])->name('corrections.evidence');
 
+        Route::get('lembur', [OvertimeController::class, 'index'])->name('overtime.index');
+        Route::get('lembur/tambah', [OvertimeController::class, 'create'])->name('overtime.create');
+        Route::post('lembur', [OvertimeController::class, 'store'])->name('overtime.store');
+        Route::get('lembur/{overtime}', [OvertimeController::class, 'show'])->name('overtime.show');
+        Route::post('lembur/{overtime}/setujui', [OvertimeController::class, 'approve'])->name('overtime.approve');
+        Route::post('lembur/{overtime}/tolak', [OvertimeController::class, 'reject'])->name('overtime.reject');
+        Route::post('lembur/{overtime}/batal', [OvertimeController::class, 'cancel'])->name('overtime.cancel');
+
         Route::get('dispensasi-absensi', [ExceptionController::class, 'index'])->name('exceptions.index');
         Route::get('dispensasi-absensi/tambah', [ExceptionController::class, 'create'])->name('exceptions.create');
         Route::post('dispensasi-absensi', [ExceptionController::class, 'store'])->name('exceptions.store');
@@ -222,6 +235,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('keuangan-pribadi', [FinanceController::class, 'index'])->name('finance.index');
         Route::post('keuangan-pribadi/reimbursement', [FinanceController::class, 'storeReimbursement'])->name('finance.reimbursement.store');
         Route::post('keuangan-pribadi/reimbursement/{reimbursement}/approve', [FinanceController::class, 'approveReimbursement'])->name('finance.reimbursement.approve');
+        Route::get('keuangan-pribadi/reimbursement/{reimbursement}/lampiran', [FinanceController::class, 'reimbursementAttachment'])->name('finance.reimbursement.attachment');
         Route::post('keuangan-pribadi/loan', [FinanceController::class, 'storeLoan'])->name('finance.loan.store');
         Route::post('keuangan-pribadi/loan/{loan}/approve', [FinanceController::class, 'approveLoan'])->name('finance.loan.approve');
         Route::post('keuangan-pribadi/{type}/{id}/reject', [FinanceController::class, 'reject'])->name('finance.reject');
@@ -274,6 +288,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('pengguna/{user}/ubah', [UserController::class, 'edit'])->name('users.edit');
         Route::put('pengguna/{user}', [UserController::class, 'update'])->name('users.update');
         Route::post('pengguna/{user}/reset-kata-sandi', [UserController::class, 'resetPassword'])->name('users.reset-password');
+        Route::post('pengguna/{user}/reset-2fa', [UserController::class, 'resetTwoFactor'])->name('users.reset-2fa');
         Route::post('pengguna/{user}/status', [UserController::class, 'toggleActive'])->name('users.toggle-active');
 
         Route::get('peran', [RoleController::class, 'index'])->name('roles.index');

@@ -10,7 +10,9 @@ use App\Services\FinanceService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FinanceController extends Controller
 {
@@ -75,6 +77,34 @@ class FinanceController extends Controller
         }
 
         return back()->with('success', 'Pengajuan reimbursement disetujui.');
+    }
+
+    public function reimbursementAttachment(Request $request, Reimbursement $reimbursement): StreamedResponse
+    {
+        $user = $request->user();
+        $employeeId = $user->employee_id;
+
+        $allowed = $employeeId !== null && $employeeId === $reimbursement->employee_id;
+
+        if (! $allowed && ($user->hasPermission('reimbursement.view.all') || $user->hasPermission('reimbursement.approve.hrd'))) {
+            $allowed = true;
+        }
+
+        if (! $allowed && $user->hasPermission('reimbursement.approve.supervisor')) {
+            $unitIds = $user->scopedOrgUnitIds();
+            $allowed = ($employeeId !== null && $employeeId === $reimbursement->supervisor_id)
+                || ($unitIds !== [] && Employee::query()->whereKey($reimbursement->employee_id)->whereIn('org_unit_id', $unitIds)->exists());
+        }
+
+        abort_unless($allowed, 403, 'Anda tidak memiliki akses ke lampiran pengajuan ini.');
+
+        abort_unless(
+            $reimbursement->attachment_path && Storage::disk('local')->exists($reimbursement->attachment_path),
+            404,
+            'Lampiran tidak ditemukan.'
+        );
+
+        return Storage::disk('local')->download($reimbursement->attachment_path);
     }
 
     public function storeLoan(Request $request): RedirectResponse

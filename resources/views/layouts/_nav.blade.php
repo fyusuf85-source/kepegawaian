@@ -69,6 +69,7 @@
     'attendance.self', 'attendance.view.self', 'attendance.view.unit', 'attendance.view.all',
     'attendance.report', 'attendance.correction.request', 'attendance.correction.approve.supervisor',
     'attendance.correction.approve.hrd', 'attendance.exception.manage',
+    'attendance.overtime.request', 'attendance.overtime.approve.supervisor', 'attendance.overtime.approve.hrd',
 ]))
     <div class="nav-section mb-2 border-b border-slate-100/50 pb-1">
         <button onclick="toggleNavSection(this)" class="{{ $sectionToggle }} block w-full">
@@ -99,6 +100,12 @@
                 <a href="{{ route('corrections.index') }}" class="{{ request()->routeIs('corrections.*') ? $active : $link }}">
                     <svg class="{{ request()->routeIs('corrections.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     <span class="flex-1">Koreksi Absensi</span>
+                </a>
+            @endif
+            @if($u->hasAnyPermission(['attendance.overtime.request', 'attendance.overtime.approve.supervisor', 'attendance.overtime.approve.hrd']))
+                <a href="{{ route('overtime.index') }}" class="{{ request()->routeIs('overtime.*') ? $active : $link }}">
+                    <svg class="{{ request()->routeIs('overtime.*') ? $iconActive : $icon }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0zm-3 1V7m-3 2V5m6 4V5"/></svg>
+                    <span class="flex-1">Lembur</span>
                 </a>
             @endif
             @if($u->hasAnyPermission(['attendance.self', 'attendance.exception.manage']))

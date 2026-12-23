@@ -172,6 +172,26 @@ class UserController extends Controller
             ->with('success', "Kata sandi sementara untuk {$user->username}: {$temporary} (tampilkan sekali, minta pengguna segera mengganti).");
     }
 
+    public function resetTwoFactor(Request $request, User $user, AuditLogger $audit): RedirectResponse
+    {
+        $this->ensure($request, 'user.reset_password');
+
+        abort_if($user->id === $request->user()->id, 422, 'Gunakan menu keamanan 2FA untuk akun sendiri.');
+
+        $user->forceFill([
+            'google2fa_secret' => null,
+            'google2fa_enabled' => false,
+        ])->save();
+
+        $audit->recordRaw('update', $user->getMorphClass(), $user->id, null, [
+            'google2fa' => '[direset administrator]',
+        ]);
+
+        return redirect()
+            ->route('users.index')
+            ->with('success', 'Verifikasi dua faktor pengguna direset.');
+    }
+
     public function toggleActive(Request $request, User $user): RedirectResponse
     {
         $this->ensure($request, 'user.deactivate');

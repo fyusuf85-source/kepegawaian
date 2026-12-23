@@ -31,7 +31,17 @@
                 </p>
             </div>
         </div>
-        <a href="{{ route('password.change') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Ubah Kata Sandi</a>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('two-factor.show') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">
+                Keamanan 2FA
+                @if($user->google2fa_enabled)
+                    <span class="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">Aktif</span>
+                @else
+                    <span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">Nonaktif</span>
+                @endif
+            </a>
+            <a href="{{ route('password.change') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Ubah Kata Sandi</a>
+        </div>
     </div>
 
     @unless($employee)

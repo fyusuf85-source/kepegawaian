@@ -141,6 +141,9 @@ Format: `modul.aksi`. Katalog ini adalah **sumber kebenaran**; seeder Tahap 2 wa
 | `attendance.correction.request` | Ajukan koreksi | — | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `attendance.correction.approve.supervisor` | Setujui koreksi (atasan) | — | — | ✓ (U) | — | — | — |
 | `attendance.correction.approve.hrd` | Verifikasi koreksi (HRD) | — | — | — | ✓ | — | — |
+| `attendance.overtime.request` | Ajukan lembur | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `attendance.overtime.approve.supervisor` | Setujui lembur (atasan) | — | — | ✓ (U) | — | — | — |
+| `attendance.overtime.approve.hrd` | Verifikasi lembur (HRD) | — | — | — | ✓ | — | — |
 | `attendance.exception.manage` | Kelola dispensasi | ✓ | — | — | ✓ | — | — |
 
 ### 4.8 Izin dan cuti

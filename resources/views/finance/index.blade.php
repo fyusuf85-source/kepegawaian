@@ -81,7 +81,12 @@
                         @forelse($reimbursements as $item)
                             <tr>
                                 <td class="px-3 py-2">{{ $item->employee?->full_name }}</td>
-                                <td class="px-3 py-2 font-medium">{{ $item->title }}</td>
+                                <td class="px-3 py-2 font-medium">
+                                    {{ $item->title }}
+                                    @if($item->attachment_path)
+                                        <a href="{{ route('finance.reimbursement.attachment', $item) }}" class="ml-1 text-xs font-normal text-emerald-700 hover:underline">Lampiran</a>
+                                    @endif
+                                </td>
                                 <td class="px-3 py-2">Rp {{ number_format($item->amount, 0, ',', '.') }}</td>
                                 <td class="px-3 py-2 text-xs">{{ \App\Support\Format::date($item->expense_date) }}</td>
                                 <td class="px-3 py-2 text-xs"><span class="rounded-full px-2 py-0.5 font-medium {{ $item->status === 'disetujui' ? 'bg-emerald-100 text-emerald-800' : ($item->status === 'ditolak' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800') }}">{{ ucfirst(str_replace('_', ' ', $item->status)) }}</span></td>

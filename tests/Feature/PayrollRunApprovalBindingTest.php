@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\ApprovalInstance;
 use App\Models\ApprovalFlow;
+use App\Models\AttendancePeriodSummary;
+use App\Models\Employee;
 use App\Models\PayrollPeriod;
 use App\Models\PayrollRun;
 use App\Models\User;
@@ -75,7 +77,27 @@ class PayrollRunApprovalBindingTest extends TestCase
             'completed_at' => now(),
         ]);
 
-        $this->assertSame('disetujui', $approval->status);
-        $this->assertSame($run->id, $approval->payroll_run_id);
+        $employee = Employee::query()->where('is_active', true)->firstOrFail();
+        AttendancePeriodSummary::create([
+            'payroll_period_id' => $period->id,
+            'employee_id' => $employee->id,
+            'work_days' => 0,
+            'present_days' => 0,
+            'late_days' => 0,
+            'total_late_minutes' => 0,
+            'early_leave_days' => 0,
+            'total_early_minutes' => 0,
+            'absent_days' => 0,
+            'paid_leave_days' => 0,
+            'unpaid_leave_days' => 0,
+            'holiday_days' => 0,
+            'special_days' => 0,
+            'generated_at' => now(),
+        ]);
+
+        app(\App\Services\PayrollService::class)->calculateSkeleton($period, $this->user('hrd.demo'));
+
+        $this->assertSame('dibatalkan', $approval->fresh()->status);
+        $this->assertNotSame($run->id, $period->runs()->latest('version')->value('id'));
     }
 }

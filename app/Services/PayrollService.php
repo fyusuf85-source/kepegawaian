@@ -10,6 +10,8 @@ use App\Models\PayrollDetail;
 use App\Models\PayrollPeriod;
 use App\Models\PayrollRun;
 use App\Models\PayrollRunEmployee;
+use App\Models\Reimbursement;
+use App\Models\AttendanceOvertime;
 use App\Models\LoanInstallment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -75,10 +77,10 @@ class PayrollService
                 PayrollAdjustment::query()
                     ->whereIn('applied_run_id', $oldRunIds)
                     ->update(['applied_run_id' => null]);
-                \App\Models\Reimbursement::query()
+                Reimbursement::query()
                     ->whereIn('applied_payroll_run_id', $oldRunIds)
                     ->update(['applied_payroll_run_id' => null, 'paid_at' => null]);
-                \App\Models\AttendanceOvertime::query()
+                AttendanceOvertime::query()
                     ->whereIn('payroll_run_id', $oldRunIds)
                     ->update(['payroll_run_id' => null]);
                 LoanInstallment::query()

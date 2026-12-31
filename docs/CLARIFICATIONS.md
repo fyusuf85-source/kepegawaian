@@ -131,3 +131,39 @@ Urutan yang disarankan (paling memblokir lebih dahulu):
 5. Sisanya dapat menyusul sebelum tahap terkait.
 
 Jika jawaban belum tersedia saat tahap terkait dimulai, pekerjaan tetap dapat berjalan memakai konfigurasi kosong/DEMO, tetapi **tidak boleh** dinyatakan siap produksi.
+
+## Jawaban dari Bos Fuad — 31-12-2026
+
+K-01: Rumus tunjangan kehadiran MSU/SD Rp. 270 rb setengah dari Kehadiran Utama 540 rb. abaikan 240 (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-02: Gaji harian Rp51.000 tetap, tidak ada hubungannya dengan basis Pendidikan, tidak ada kenaikan 5% setiap tahunnya (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-03: Dihitung mulai dia masuk kerja dari gaji pokok. Harian/Khidmah tidak berlaku (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-04: Dihitung dari gaji pokok terakhir. Ini hitungan terpisah. Berlaku sejak tanggal disahkan pengajuan/permohonan untuk peningkatan Pendidikan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-05: Tunjangan anak belum ada batas usia, syaratnya belum menikah, yang berkebutuhan khusus belum ada aturan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-06: Tunjangan beras 70.000/perjiwa perbulan. yang diberikan semua anggota keluarga yaitu suami, istri dan anak, selain itu tidak diberikan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-07: Buat pilihan atau apalah untuk diinput atau dipilih bahwa pegawai tersebut suami/istri salah satu bekerja di pesantren, berlaku juga sebaliknya (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-08: Masa percobaan 3 bulan, mulai tanggal masuk. Soal gaji buatkan bisa dipilih akan mendapatkan apa saja karena tidak sama nanti disesuaikan status dan masuk pegawai tetap apa harian apa di msu/sd. Belum ada aturan untuk memperpanjang, kebiasaan naik ke pegawai tetap/harian (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-09: Riset aja bagusnya bagaimana untuk payroll pesantren. Pakai TK/0 dan kasih keterangan siapa dan apa saja yang belum lengkap. NIK sudah tersingkronkan ke NPWP, dibuat juga CRUD (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-10: BPJS Kesehatan hitungannya 4.200.000 untuk pegawai tetap, ini bisa dipilih siapa saja karena tidak semua. BPJS Ketenagakerjaan program JKM, JKK dan JHT hitungannya Gaji Pokok/Harian + Tunjangan Suami/Istri + Tunjangan Anak + Tunjangan Jabatan + Tunjangan Istimewa + Kehadiran Penuh, untuk JKM dan JKK hitungannya Rp. 3.932.552 mengikuti UMK Aceh Besar. Untuk BPJS Kesehatan ada beberapa pegawai yang harus menambah 1% untuk anggota keluarga yang tidak masuk tanggungan BPJS Kesehatan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-11: Uang snack dibayarkan menurut kehadiran sesuai absensi. Driver penugasan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-12: Sesuai kemampuan pesantren, untuk pegawai tetap biasanya diambil dari beberapa komponen gaji, untuk yang lainnya diinput, kalau bisa dibuatkan fleksibel saja, karena tiap tahun berubah kebijakannya. Waktu pembayaran biasanya sebelum idul fitri (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-13: Koordinat: Kantor Utama 5.463207, 95.386349; MSU/SD 5.464107, 95.386320; SMP dan MA 5.463110, 95.386965; Sarpras 5.463238, 95.386549; Asrama 1: 5.463752, 95.386721; Asrama 2: 5.464033, 95.387345; Asrama 3: 5.464294, 95.386447 (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-14: Ambang akurasi GPS 20 M. Bila akurasi rendah: belum diputuskan, coba Zaid jelaskan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-15: Jadwal kerja: Pagi/Siang/Sore per unit, Lalu Lintas seperti dijawab (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-16: Wajib pakai surat dokter jika lebih 3 hari. Izin sakit tidak dikenakan potongan kehadiran. Uang transportasi dan snack harian tidak mendapatkan. Untuk cuti belum ada aturan (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-17: Kalender libur diperbaharui oleh HRD (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-24: Batas waktu pengajuan koreksi absensi 7 hari. Jika atasan sedang cuti, belum ada aturan — jika sudah ada aturan, sarannya buat dokumentasi alur persetujuan bertahap (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-25: Perlu dibuatkan prosedurnya (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-27: Presensi pulang wajib. Jika lupa absen pulang akan dikenakan sanksi. Ada lembur, 5.000/jam + uang snack 5000 + 15000 uang makan jika melewati jam makan. Jam makan 13.00 dan 19.00 (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-28: Toleransi keterlambatan 10 menit. Hitung terlambat dari menit pertama. Kalau pegawai tetap kalau sehari tidak datang hitungannya 18.000/hari. Sehari hitungannya 8 jam. Kalau harian 51.000/hari hitungannya juga 8 jam sehari. Nanti potongannya disesuaikan saja. Untuk sekarang aturannya potongan tidak diperlihatkan di slip gaji, tapi langsung dipotong, yang diperlihatkan cuma jumlah potongannya (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-29: Hitungan pegawai harian hitungannya 30 hari x 51.000. Hari libur dihitung hadir, kecuali hari absen/tanpa keterangan baru dipotong (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-30: Boole (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-31: Ada (struktur organisasi ada, dibuat CRUD) (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-32: Buatkan kategorinya Khidmah saja tidak ada Khidmah khusus, nanti dibuatkan saya bisa pilih Khidmah dapat gaji/tunjangan apa saja, karena setiap Khidmah berbeda2 (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-33: Bagusnya bagaimana ya (dipertanyakan kembali, belum final) (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-34: Reset password tersedia. Untuk WhatsApp juga sudah ada (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-35: Sudah ada (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-36: Zona waktu memakai WIB (pemberi: Bos Fuad, tanggal: 31-12-2026)
+A-02: Presensi terdiri atas masuk dan pulang per shift (3 kali) (pemberi: Bos Fuad, tanggal: 31-12-2026)
+A-03: Payroll dihitung per periode 21 Januari – 20 Februari 2026 (bukan 1–akhir bulan) (pemberi: Bos Fuad, tanggal: 31-12-2026)
+
+(Note: Pertanyaan K-18, K-21, K-22, K-23, K-26, dan K-31 demi kelengkapan telah dijawab oleh Bos Fuad namun some masih dibiarkan sebagai catatan; tetap dicatat sebagai jawaban sesi ini.)

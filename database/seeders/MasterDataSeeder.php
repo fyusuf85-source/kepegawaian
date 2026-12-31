@@ -116,7 +116,7 @@ class MasterDataSeeder extends Seeder
             'latitude' => -7.4478000,
             'longitude' => 112.7183000,
             'radius_m' => 100,
-            'accuracy_threshold_m' => 100,
+            'accuracy_threshold_m' => 20,
             'is_active' => true,
         ]);
 
@@ -158,7 +158,7 @@ class MasterDataSeeder extends Seeder
         $settings = [
             ['app', 'app.name', 'Aplikasi Kepegawaian PIS', 'string', 'Nama aplikasi'],
             ['attendance', 'attendance.default_radius_m', '100', 'integer', 'Radius default lokasi kerja (meter)'],
-            ['attendance', 'attendance.accuracy_threshold_m', '100', 'integer', 'Akurasi GPS maksimum yang diterima (meter)'],
+            ['attendance', 'attendance.accuracy_threshold_m', '20', 'integer', 'Akurasi GPS maksimum yang diterima (meter)'],
             ['attendance', 'attendance.max_photo_kb', '2048', 'integer', 'Ukuran maksimum foto presensi (KB)'],
             ['payroll', 'payroll.rounding_mode', 'round', 'string', 'Mode pembulatan payroll (belum menetapkan tarif)'],
             ['security', 'security.password_min_length', '8', 'integer', 'Panjang minimum kata sandi'],

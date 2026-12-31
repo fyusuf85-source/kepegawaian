@@ -101,7 +101,7 @@ class AttendanceService
         }
 
         $threshold = $location->accuracy_threshold_m
-            ?: (int) Setting::get('attendance.accuracy_threshold_m', 100);
+            ?: (int) Setting::get('attendance.accuracy_threshold_m', 20);
 
         if ($accuracy > $threshold) {
             throw ValidationException::withMessages([
@@ -211,7 +211,7 @@ class AttendanceService
         }
 
         $threshold = $location->accuracy_threshold_m
-            ?: (int) Setting::get('attendance.accuracy_threshold_m', 100);
+            ?: (int) Setting::get('attendance.accuracy_threshold_m', 20);
 
         if ($accuracy > $threshold) {
             throw ValidationException::withMessages([

@@ -466,6 +466,23 @@
                         <input name="override_reason" value="{{ old('override_reason', $profile?->override_reason) }}" class="mt-1 w-full rounded-lg border border-amber-300 px-3 py-2 text-sm">
                     </div>
                 @endif
+
+                @if(auth()->user()->hasPermission('payroll.component.manage'))
+                    <fieldset class="md:col-span-3 mt-2 rounded-lg border border-amber-300 bg-white/60 p-3">
+                        <legend class="text-xs font-semibold text-slate-700">Komponen Penggajian Aktif</legend>
+                        <p class="mb-2 text-xs text-slate-500">Centang komponen yang dihitung untuk pegawai ini. Kosong/tidak dikunci = semua aktif. Nonaktifkan yang tidak berlaku.</p>
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                            @foreach(\App\Models\EmployeePayrollProfile::COMPONENT_CODES as $code => $label)
+                                <label class="flex items-center gap-2 text-sm">
+                                    <input type="hidden" name="component_flags[{{ $code }}]" value="0">
+                                    <input type="checkbox" name="component_flags[{{ $code }}]" value="1" @checked($profile?->componentEnabled($code))>
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </fieldset>
+                @endif
+
                 <div class="flex items-end">
                     <button class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">Simpan Profil Gaji</button>
                 </div>

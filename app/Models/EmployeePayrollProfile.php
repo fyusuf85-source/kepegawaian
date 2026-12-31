@@ -19,6 +19,8 @@ class EmployeePayrollProfile extends Model
         'bpjs_tk_program', 'bpjs_health_participates', 'tax_borne_by_employer',
         'spouse_is_employee', 'special_allowance_amount', 'transport_days', 'snack_days',
         'snack_payment_method', 'annual_increase_enabled', 'education_increase_enabled',
+        'bpjs_health_extra_family_count', 'is_data_verified', 'verification_notes',
+        'component_flags',
     ];
 
     protected function casts(): array
@@ -39,7 +41,10 @@ class EmployeePayrollProfile extends Model
             'snack_days' => 'integer',
             'annual_increase_enabled' => 'boolean',
             'education_increase_enabled' => 'boolean',
+            'bpjs_health_extra_family_count' => 'integer',
+            'is_data_verified' => 'boolean',
             'effective_from' => 'date',
+            'component_flags' => 'array',
             'bpjs_kesehatan_no' => 'encrypted',
             'bpjs_tk_no' => 'encrypted',
             'npwp' => 'encrypted',
@@ -59,5 +64,31 @@ class EmployeePayrollProfile extends Model
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    /** Kode komponen yang dapat dikendalikan per pegawai. */
+    public const COMPONENT_CODES = [
+        'spouse' => 'Tunjangan pasangan',
+        'child' => 'Tunjangan anak',
+        'rice' => 'Tunjangan beras',
+        'attendance' => 'Tunjangan kehadiran',
+        'jabatan' => 'Tunjangan jabatan',
+        'special' => 'Tunjangan istimewa',
+        'transport' => 'Transportasi',
+        'snack' => 'Uang snack',
+    ];
+
+    /**
+     * Komponen aktif untuk pegawai ini. Jika belum dikonfigurasi (NULL
+     * atau kunci tidak ada) semua komponen aktif — kompatibel dengan
+     * perilaku lama, tidak ada regresi pada pegawai lainnya.
+     */
+    public function componentEnabled(string $code): bool
+    {
+        $flags = $this->component_flags;
+        if (! is_array($flags) || $flags === []) {
+            return true; // belum dikonfigurasi → semua aktif
+        }
+        return array_key_exists($code, $flags) ? (bool) $flags[$code] : true;
     }
 }

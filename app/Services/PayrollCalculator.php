@@ -64,19 +64,18 @@ class PayrollCalculator
                 $details->push($this->line($components, 'tunjangan_beras', 'penghasilan', $riceAmount * $members, $members, $riceAmount, 'Beras keluarga pegawai harian.'));
             }
         }
-        if (in_array($status, ['harian', 'tetap', 'percobaan', 'khidmah_khusus'], true)) {
+        if (in_array($status, ['harian', 'tetap', 'percobaan', 'khidmah_khusus', 'khidmah'], true)) {
             $this->transportAllowance($details, $components, $profile, $period);
             $this->snackAllowance($details, $components, $profile, $snackRate);
         }
 
-        if ($status === 'khidmah') {
-            $khidmahRate = $this->parameter($parameters, 'khidmah_honorarium', 700000);
-            $details->push($this->line($components, 'honorarium_khidmah', 'penghasilan', $khidmahRate, 1, $khidmahRate, 'Honorarium khidmah.'));
-        }
+        // Khidmah honorarium (700.000) sudah terbundel di kolom X (Honor_Gabung) Excel — tidak ditambahkan terpisah
+        // agar tidak double-counting. Snack allowance sudah ditambahkan di block di atas.
 
         $baseIncome = (float) collect($details)->filter()->where('type', 'penghasilan')->sum('amount');
-        $fullAttendance = $this->parameter($parameters, 'attendance_full_standard', 540000);
-        $bpjsDetails = $this->bpjsCalculator->calculate($employee, $profile, $period, $parameters, $components, $baseIncome, $fullAttendance);
+        $fullAttendance = $this->fullAttendanceStandard($employee, $parameters);
+        $bpjsBase = $this->bpjsBase($employee, $profile, $status, $baseSalary, $dailyRate, $parameters, $fullAttendance);
+        $bpjsDetails = $this->bpjsCalculator->calculate($employee, $profile, $period, $parameters, $components, $bpjsBase);
         foreach ($bpjsDetails as $detail) {
             $details->push($detail);
         }
@@ -137,37 +136,79 @@ class PayrollCalculator
     private function familyAllowances(Collection $details, Collection $components, object $profile, Collection $parameters): void
     {
         if (! $profile->spouse_status) return;
-        if (! $profile->spouse_is_employee) {
+
+        if ($profile->componentEnabled('spouse') && ! $profile->spouse_is_employee) {
             $spouse = $this->parameter($parameters, 'spouse_allowance', 200000);
             $details->push($this->line($components, 'tunjangan_pasangan', 'penghasilan', $spouse, 1, $spouse, 'Tunjangan pasangan.'));
         }
+
         $childRate = $this->parameter($parameters, 'child_allowance', 100000);
         $children = (int) $profile->child_count;
-        if ($children) $details->push($this->line($components, 'tunjangan_anak', 'penghasilan', $children * $childRate, $children, $childRate, 'Tunjangan anak.'));
-        $riceRate = $this->parameter($parameters, 'rice_allowance_per_member', 70000);
-        $members = 1 + ($profile->spouse_is_employee ? 0 : 1) + $children;
-        $details->push($this->line($components, 'tunjangan_beras', 'penghasilan', $members * $riceRate, $members, $riceRate, 'Beras anggota keluarga.'));
+        if ($profile->componentEnabled('child') && $children) {
+            $details->push($this->line($components, 'tunjangan_anak', 'penghasilan', $children * $childRate, $children, $childRate, 'Tunjangan anak.'));
+        }
+
+        if ($profile->componentEnabled('rice')) {
+            $riceRate = $this->parameter($parameters, 'rice_allowance_per_member', 70000);
+            $members = 1 + ($profile->spouse_is_employee ? 0 : 1) + $children;
+            $details->push($this->line($components, 'tunjangan_beras', 'penghasilan', $members * $riceRate, $members, $riceRate, 'Beras anggota keluarga.'));
+        }
     }
 
     private function attendanceAllowance(Collection $details, Collection $components, Employee $employee, mixed $summary, Collection $parameters): void
     {
-        $unitName = strtolower((string) $employee->orgUnit?->name);
-        $isMsuSd = str_contains($unitName, 'msu') || str_contains($unitName, 'sd');
-        $full = $this->parameter($parameters, $isMsuSd ? 'attendance_full_msu_sd' : 'attendance_full_standard', $isMsuSd ? 270000 : 540000);
+        if (! $employee->payrollProfile || ! $employee->payrollProfile->componentEnabled('attendance')) {
+            return; // tunjangan kehadiran dinonaktifkan
+        }
+        $full = $this->fullAttendanceStandard($employee, $parameters);
         $minutesPerMonth = $this->parameter($parameters, 'minutes_per_month', self::MINUTES_PER_MONTH);
         $minutes = (int) (($summary?->total_late_minutes ?? 0) + ($summary?->total_early_minutes ?? 0));
         $amount = max(0, ceil($full - ($full / $minutesPerMonth * $minutes)));
         $details->push($this->line($components, 'tunjangan_kehadiran', 'penghasilan', $amount, max(0, $minutesPerMonth - $minutes), $full / $minutesPerMonth, 'Kehadiran penuh dikurangi menit terlambat/pulang awal.'));
     }
 
+    private function isMsuSd(Employee $employee): bool
+    {
+        $unitName = strtolower((string) $employee->orgUnit?->name);
+        return str_contains($unitName, 'msu') || str_contains($unitName, 'sd');
+    }
+
+    private function fullAttendanceStandard(Employee $employee, Collection $parameters): float
+    {
+        $isMsuSd = $this->isMsuSd($employee);
+        return $this->parameter($parameters, $isMsuSd ? 'attendance_full_msu_sd' : 'attendance_full_standard', $isMsuSd ? 270000 : 540000);
+    }
+
+    /**
+     * K-10: Dasar BPJS Ketenagakerjaan = Gaji Pokok/Harian + Tunjangan Suami/Istri
+     * + Tunjangan Anak + Tunjangan Jabatan + Tunjangan Istimewa + Kehadiran Penuh.
+     */
+    private function bpjsBase(Employee $employee, object $profile, string $status, float $baseSalary, float $dailyRate, Collection $parameters, float $fullAttendance): float
+    {
+        $salary = $status === 'harian' ? $dailyRate * self::DAYS_PER_MONTH : $baseSalary;
+        $spouse = ($profile->componentEnabled('spouse') && $profile->spouse_status && ! $profile->spouse_is_employee)
+            ? $this->parameter($parameters, 'spouse_allowance', 200000) : 0;
+        $children = ($profile->componentEnabled('child') ? (int) $profile->child_count : 0) * $this->parameter($parameters, 'child_allowance', 100000);
+        $position = (float) ($employee->position?->allowance_amount ?? 0);
+        $special = (float) $profile->special_allowance_amount;
+
+        return $salary + $spouse + $children + $position + $special + $fullAttendance;
+    }
+
     private function positionAndSpecialAllowances(Collection $details, Collection $components, Employee $employee, object $profile): void
     {
         $position = $employee->position;
-        if ($position && (float) ($position->allowance_amount ?? 0) > 0) {
-            $amount = (float) $position->allowance_amount;
-            $details->push($this->line($components, 'tunjangan_jabatan', 'penghasilan', $amount, 1, $amount, 'Tunjangan jabatan '.$position->name.'.'));
+        $tambahan = (float) ($employee->jabatan_tambahan_allowance ?? 0);
+        $jabatanAmount = (float) ($position?->allowance_amount ?? 0) + $tambahan;
+        if ($profile->componentEnabled('jabatan') && $jabatanAmount > 0) {
+            $label = 'Tunjangan jabatan ' . ($position?->name ?? '-');
+            if ($tambahan > 0) {
+                $label .= ' + jabatan tambahan Rp ' . number_format($tambahan, 0, ',', '.');
+            }
+            $label .= '.';
+            $details->push($this->line($components, 'tunjangan_jabatan', 'penghasilan', $jabatanAmount, 1, $jabatanAmount, $label));
         }
-        if ((float) $profile->special_allowance_amount > 0) {
+        if ($profile->componentEnabled('special') && (float) $profile->special_allowance_amount > 0) {
             $amount = (float) $profile->special_allowance_amount;
             $details->push($this->line($components, 'tunjangan_istimewa', 'penghasilan', $amount, 1, $amount, 'Tunjangan istimewa.'));
         }
@@ -175,6 +216,7 @@ class PayrollCalculator
 
     private function transportAllowance(Collection $details, Collection $components, object $profile, PayrollPeriod $period): void
     {
+        if (! $profile->componentEnabled('transport')) return;
         $days = (int) $profile->transport_days;
         if ($days <= 0 || (float) $profile->transport_distance_km <= 1) return;
         $perDay = $this->transportRate((float) $profile->transport_distance_km, $period);
@@ -184,6 +226,7 @@ class PayrollCalculator
 
     private function snackAllowance(Collection $details, Collection $components, object $profile, float $rate): void
     {
+        if (! $profile->componentEnabled('snack')) return;
         $days = (int) $profile->snack_days;
         if ($days <= 0) return;
         $details->push($this->line($components, 'uang_snack', 'penghasilan', $days * $rate, $days, $rate, 'Uang snack '.$days.' hari.'));
@@ -209,6 +252,7 @@ class PayrollCalculator
     private function baseSalary(Employee $employee, object $profile, string $status, PayrollPeriod $period): float
     {
         if ($status === 'khidmah') return 0;
+        if ($status === 'harian') return 0; // harian uses daily wage, no base salary
         if ($profile->last_salary_amount !== null && (float) $profile->last_salary_amount > 0) return (float) $profile->last_salary_amount;
         if ($profile->salary_basis_override !== null && (float) $profile->salary_basis_override > 0) return (float) $profile->salary_basis_override;
         $educationId = $profile->education_id;

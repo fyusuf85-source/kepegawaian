@@ -137,7 +137,11 @@ class PayrollCalculator
     {
         if (! $profile->spouse_status) return;
 
-        if ($profile->componentEnabled('spouse') && ! $profile->spouse_is_employee) {
+        // Pasangan: diberikan bila ada status suami/istri, tanpa syarat status sebagai
+        // pegawai lain (Excel memberi tunjangan pasangan bahkan bila pasangan juga
+        // bekerja). Tangga beras dilarang bila pasangan juga pegawai, untuk
+        // menghindari penggandaan kompensasi keluarga.
+        if ($profile->componentEnabled('spouse')) {
             $spouse = $this->parameter($parameters, 'spouse_allowance', 200000);
             $details->push($this->line($components, 'tunjangan_pasangan', 'penghasilan', $spouse, 1, $spouse, 'Tunjangan pasangan.'));
         }
@@ -148,9 +152,9 @@ class PayrollCalculator
             $details->push($this->line($components, 'tunjangan_anak', 'penghasilan', $children * $childRate, $children, $childRate, 'Tunjangan anak.'));
         }
 
-        if ($profile->componentEnabled('rice')) {
+        if ($profile->componentEnabled('rice') && ! $profile->spouse_is_employee) {
             $riceRate = $this->parameter($parameters, 'rice_allowance_per_member', 70000);
-            $members = 1 + ($profile->spouse_is_employee ? 0 : 1) + $children;
+            $members = 2 + $children;
             $details->push($this->line($components, 'tunjangan_beras', 'penghasilan', $members * $riceRate, $members, $riceRate, 'Beras anggota keluarga.'));
         }
     }

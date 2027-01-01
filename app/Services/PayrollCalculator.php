@@ -86,14 +86,15 @@ class PayrollCalculator
         $this->applyApprovedReimbursements($employee, $details, $period, $components);
         if ($overtime = $this->overtimeCalculator->calculate($employee, $period, $components, $baseSalary)) $details->push($overtime);
 
-        $employerBpjs = collect($bpjsDetails)->filter(fn ($d) => $d['type'] === 'iuran_pemberi')->sum('amount');
+        $employerBpjs = collect($bpjsDetails)->filter(fn ($d) => $d['type'] === 'iuran_pemberi' && !str_contains($d['formula_note'], 'JHT'))->sum('amount');
         $pphGross = $baseIncome + $employerBpjs;
         if ($pph21 = $this->pph21Calculator->calculate($employee, $profile, $pphGross, $components)) {
             $details->push($pph21);
         }
 
         if ($period->end_date->month === 12 || ($employee->termination_date && $employee->termination_date->between($period->start_date, $period->end_date))) {
-            $tax = $this->annualTaxCalculator->calculate($employee, $period->end_date->year, $baseIncome, (float) ($pph21['amount'] ?? 0));
+            $jhtEmployee = (float) collect($details)->filter(fn ($d) => $d['type'] === 'potongan' && str_contains($d['formula_note'], 'JHT'))->sum('amount');
+            $tax = $this->annualTaxCalculator->calculate($employee, $period->end_date->year, $baseIncome + $employerBpjs, (float) ($pph21['amount'] ?? 0), $jhtEmployee);
             $adjustment = (float) $tax->tax_adjustment;
             $component = $components->get('pph21_penyesuaian');
             if ($component && abs($adjustment) >= 1) $details->push(['component_id' => $component->id, 'type' => $adjustment > 0 ? 'potongan' : 'penghasilan', 'quantity' => 1, 'unit_rate' => abs($adjustment), 'basis_amount' => $tax->taxable_income, 'amount' => abs($adjustment), 'formula_note' => 'Penyesuaian PPh 21 tahunan Pasal 17.', 'source_type' => 'annual_tax_calculator', 'source_id' => $tax->id, 'sort_order' => $component->sort_order]);

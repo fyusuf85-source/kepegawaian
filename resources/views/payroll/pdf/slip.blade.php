@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><style>
 @page{margin:28px}body{font-family:DejaVu Sans,sans-serif;color:#1f2937;font-size:11px}.header{border-bottom:2px solid #047857;padding-bottom:10px;margin-bottom:16px}.title{font-size:18px;font-weight:bold;color:#065f46}.muted{color:#6b7280;font-size:10px}.grid{width:100%;margin:12px 0}.grid td{width:50%;vertical-align:top;padding:3px 0}table{width:100%;border-collapse:collapse;margin-top:14px}th{background:#ecfdf5;color:#065f46;text-align:left;font-size:10px;padding:7px;border-bottom:1px solid #a7f3d0}td{padding:7px;border-bottom:1px solid #e5e7eb}.num{text-align:right}.total{font-weight:bold;background:#f0fdf4}.watermark{position:fixed;top:45%;left:18%;font-size:42px;color:#d1d5db;opacity:.3;transform:rotate(-25deg)}
-</style></head><body><div class="watermark">SIMULASI</div>
-<div class="header"><div class="title">PESANTREN IMAM SYAFI'I</div><div>SLIP GAJI</div><div class="muted">Dokumen simulasi — kebijakan payroll belum lengkap</div></div>
+</style></head><body><div class="watermark">RESMI</div>
+<div class="header"><div class="title">PESANTREN IMAM SYAFI'I</div><div>SLIP GAJI</div><div class="muted">Dokumen Resmi Pesantren Imam Syafi'i</div></div>
 <table class="grid"><tr><td><b>Nama</b><br>{{ $row->employee->full_name }}<br><span class="muted">NIP: {{ $row->employee->nip }}</span></td><td><b>Periode</b><br>{{ $period->code }}<br><span class="muted">Status run: {{ $run->status }}</span></td></tr></table>
 <table><thead><tr><th>Komponen</th><th>Jenis</th><th class="num">Jumlah</th></tr></thead><tbody>
 @forelse($row->details as $detail)<tr><td>{{ $detail->component->name ?? 'Komponen' }}</td><td>{{ $detail->type }}</td><td class="num">Rp {{ number_format((float)$detail->amount, 2, ',', '.') }}</td></tr>@empty<tr><td colspan="3" class="muted">Belum ada rincian komponen.</td></tr>@endforelse

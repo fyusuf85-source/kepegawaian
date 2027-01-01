@@ -69,7 +69,7 @@ Keterangan prioritas: 🔴 memblokir produksi · 🟠 memblokir tahap terkait ·
 | K-25 | 🟢 | Prosedur pegawai keluar: cutoff gaji, pengembalian aset, pencabutan akses, dan dokumen yang wajib? | Pemberhentian (SOP disetujui Bos Fuad 01-01-2027; lihat folder SOP-K-25) |
 | K-31 | 🟠 | Struktur organisasi aktual (yayasan, bidang, bagian, seksi, unit pendidikan) beserta nama jabatan? | Master organisasi |
 | K-32 | 🟢 | Kategori "Khidmah khusus" diberikan kepada siapa dan apa bedanya dengan Khidmah biasa dalam hak gaji? | Pembedaan gaji |
-| K-33 | 🟠 | Apakah data pegawai boleh disimpan selamanya atau ada kebijakan retensi? | Privasi & retensi |
+| K-33 | 🟠 | Apakah data pegawai boleh disimpan selamanya atau ada kebijakan retensi? | Privasi & retensi (disimpan selamanya; akun dinonaktifkan; akses dibatasi HRD/admin — diputuskan 01-01-2027) |
 
 ---
 
@@ -159,7 +159,7 @@ K-29: Hitungan pegawai harian hitungannya 30 hari x 51.000. Hari libur dihitung 
 K-30: Boole (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-31: Ada (struktur organisasi ada, dibuat CRUD) (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-32: Buatkan kategorinya Khidmah saja tidak ada Khidmah khusus, nanti dibuatkan saya bisa pilih Khidmah dapat gaji/tunjangan apa saja, karena setiap Khidmah berbeda2 (pemberi: Bos Fuad, tanggal: 31-12-2026)
-K-33: Bagusnya bagaimana ya (dipertanyakan kembali, belum final) (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-33: Data pegawai disimpan selamanya sebagai arsip; akun dinonaktifkan saat keluar; akses data dibatasi HRD/admin (pemberi: Bos Fuad, tanggal: 01-01-2027)
 K-34: Reset password tersedia. Untuk WhatsApp juga sudah ada (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-35: Sudah ada (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-36: Zona waktu memakai WIB (pemberi: Bos Fuad, tanggal: 31-12-2026)

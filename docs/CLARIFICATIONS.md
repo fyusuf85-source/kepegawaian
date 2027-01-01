@@ -66,7 +66,7 @@ Keterangan prioritas: 🔴 memblokir produksi · 🟠 memblokir tahap terkait ·
 | K-21 | 🟠 | Apakah pimpinan dan kepala bagian juga tercatat sebagai pegawai dan melakukan presensi? Bagaimana penanganan peran ganda? | Akun & presensi |
 | K-22 | 🟠 | File Excel data pegawai yang tersedia: berapa baris, kolom apa saja, dan apakah memuat data keluarga/pendidikan/rekening? Mohon disertakan contoh (anonim). | Impor tidak bisa dirancang tanpa struktur nyata |
 | K-26 | 🟠 | SK/keputusan jenis apa yang memerlukan persetujuan Yayasan, dan siapa pejabat yang berwenang? | Alur persetujuan |
-| K-25 | 🟢 | Prosedur pegawai keluar: cutoff gaji, pengembalian aset, pencabutan akses, dan dokumen yang wajib? | Pemberhentian |
+| K-25 | 🟢 | Prosedur pegawai keluar: cutoff gaji, pengembalian aset, pencabutan akses, dan dokumen yang wajib? | Pemberhentian (SOP disetujui Bos Fuad 01-01-2027; lihat folder SOP-K-25) |
 | K-31 | 🟠 | Struktur organisasi aktual (yayasan, bidang, bagian, seksi, unit pendidikan) beserta nama jabatan? | Master organisasi |
 | K-32 | 🟢 | Kategori "Khidmah khusus" diberikan kepada siapa dan apa bedanya dengan Khidmah biasa dalam hak gaji? | Pembedaan gaji |
 | K-33 | 🟠 | Apakah data pegawai boleh disimpan selamanya atau ada kebijakan retensi? | Privasi & retensi |
@@ -152,7 +152,7 @@ K-15: Jadwal kerja: Pagi/Siang/Sore per unit, Lalu Lintas seperti dijawab (pembe
 K-16: Wajib pakai surat dokter jika lebih 3 hari. Izin sakit tidak dikenakan potongan kehadiran. Uang transportasi dan snack harian tidak mendapatkan. Untuk cuti belum ada aturan (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-17: Kalender libur diperbaharui oleh HRD (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-24: Batas waktu pengajuan koreksi absensi 7 hari. Jika atasan sedang cuti, belum ada aturan — jika sudah ada aturan, sarannya buat dokumentasi alur persetujuan bertahap (pemberi: Bos Fuad, tanggal: 31-12-2026)
-K-25: Perlu dibuatkan prosedurnya (pemberi: Bos Fuad, tanggal: 31-12-2026)
+K-25: SOP pegawai keluar disetujui 01-01-2027 (cutoff tanggal berhenti, prorata, formulir serah terima aset, pencabutan akses hari H, paklaring atas permintaan) (pemberi: Bos Fuad, tanggal: 01-01-2027)
 K-27: Presensi pulang wajib. Jika lupa absen pulang akan dikenakan sanksi. Ada lembur, 5.000/jam + uang snack 5000 + 15000 uang makan jika melewati jam makan. Jam makan 13.00 dan 19.00 (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-28: Toleransi keterlambatan 10 menit. Hitung terlambat dari menit pertama. Kalau pegawai tetap kalau sehari tidak datang hitungannya 18.000/hari. Sehari hitungannya 8 jam. Kalau harian 51.000/hari hitungannya juga 8 jam sehari. Nanti potongannya disesuaikan saja. Untuk sekarang aturannya potongan tidak diperlihatkan di slip gaji, tapi langsung dipotong, yang diperlihatkan cuma jumlah potongannya (pemberi: Bos Fuad, tanggal: 31-12-2026)
 K-29: Hitungan pegawai harian hitungannya 30 hari x 51.000. Hari libur dihitung hadir, kecuali hari absen/tanpa keterangan baru dipotong (pemberi: Bos Fuad, tanggal: 31-12-2026)

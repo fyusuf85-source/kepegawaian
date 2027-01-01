@@ -49,7 +49,11 @@
                     </div>
                     <div class="rounded-lg bg-slate-50 p-3">
                         <dt class="text-xs text-slate-500">Presensi masuk</dt>
-                        <dd class="mt-0.5 font-medium">{{ $attendance?->checkInLocal()?->format('H:i') ?? '—' }}</dd>
+                        <dd class="mt-0.5 font-medium">{{ $attendance?->checkInLocal()?->format('H:i') ?? '—' }}
+                            @if($attendance?->check_in_accuracy_warning)
+                                <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] text-amber-800">akurasi rendah</span>
+                            @endif
+                        </dd>
                         <dd class="text-xs text-slate-500">
                             @if($attendance?->check_in_distance_m !== null)
                                 {{ round((float) $attendance->check_in_distance_m) }} m dari lokasi

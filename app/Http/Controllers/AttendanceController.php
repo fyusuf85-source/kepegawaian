@@ -83,10 +83,16 @@ class AttendanceController extends Controller
 
         $attendance = $this->attendance->checkIn($employee, $data, $request->user());
 
-        return redirect()->route('attendance.index')->with(
+        $redirect = redirect()->route('attendance.index')->with(
             'success',
             'Presensi masuk tercatat pukul '.$attendance->checkInLocal()?->format('H:i').'.'
         );
+
+        if ($attendance->check_in_accuracy_warning) {
+            $redirect->with('warning', 'Akurasi GPS rendah ('.round((float) $attendance->check_in_accuracy_m).' m). Presensi tetap tercatat dan diberi tanda peringatan.');
+        }
+
+        return $redirect;
     }
 
     public function checkOut(Request $request): RedirectResponse
@@ -101,10 +107,16 @@ class AttendanceController extends Controller
 
         $attendance = $this->attendance->checkOut($employee, $data, $request->user());
 
-        return redirect()->route('attendance.index')->with(
+        $redirect = redirect()->route('attendance.index')->with(
             'success',
             'Presensi pulang tercatat pukul '.$attendance->checkOutLocal()?->format('H:i').'.'
         );
+
+        if ($attendance->check_out_accuracy_warning) {
+            $redirect->with('warning', 'Akurasi GPS rendah ('.round((float) $attendance->check_out_accuracy_m).' m). Presensi tetap tercatat dan diberi tanda peringatan.');
+        }
+
+        return $redirect;
     }
 
     public function history(Request $request): View

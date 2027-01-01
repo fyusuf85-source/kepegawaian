@@ -84,7 +84,7 @@ class AttendanceTest extends TestCase
         $this->assertDatabaseMissing('attendances', ['employee_id' => $employee->id]);
     }
 
-    public function test_akurasi_gps_di_atas_ambang_ditolak(): void
+    public function test_akurasi_gps_di_atas_ambang_diberi_peringatan(): void
     {
         $user = User::where('username', 'pegawai.demo')->firstOrFail();
         $employee = $user->employee;
@@ -97,9 +97,25 @@ class AttendanceTest extends TestCase
             'lng' => (string) $location->longitude,
             'accuracy_m' => '150',
             'photo' => UploadedFile::fake()->image('selfie.jpg', 640, 480),
-        ])->assertSessionHasErrors('attendance');
+        ])->assertRedirect()->assertSessionHasNoErrors()->assertSessionHas('warning');
 
-        $this->assertDatabaseMissing('attendances', ['employee_id' => $employee->id]);
+        $attendance = Attendance::query()->where('employee_id', $employee->id)->firstOrFail();
+        $this->assertTrue((bool) $attendance->check_in_accuracy_warning);
+        $this->assertStringContainsString('GPS akurasi 150 m', (string) $attendance->notes);
+
+        // Presensi pulang dengan akurasi rendah juga tercatat dengan tanda.
+        Carbon::setTestNow(Carbon::parse('2026-03-02 14:10:00', 'Asia/Jakarta'));
+
+        $this->actingAs($user)->post(route('attendance.check-out'), [
+            'lat' => (string) $location->latitude,
+            'lng' => (string) $location->longitude,
+            'accuracy_m' => '120',
+            'photo' => UploadedFile::fake()->image('pulang.jpg', 640, 480),
+        ])->assertRedirect()->assertSessionHasNoErrors()->assertSessionHas('warning');
+
+        $attendance->refresh();
+        $this->assertNotNull($attendance->check_out_at);
+        $this->assertTrue((bool) $attendance->check_out_accuracy_warning);
     }
 
     public function test_foto_selfie_wajib_ada_saat_presensi(): void

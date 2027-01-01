@@ -103,11 +103,7 @@ class AttendanceService
         $threshold = $location->accuracy_threshold_m
             ?: (int) Setting::get('attendance.accuracy_threshold_m', 20);
 
-        if ($accuracy > $threshold) {
-            throw ValidationException::withMessages([
-                'attendance' => 'Akurasi GPS '.round($accuracy).' m melebihi batas '.$threshold.' m. Ulangi di tempat terbuka atau ajukan dispensasi.',
-            ]);
-        }
+        $accuracyWarning = $accuracy > $threshold;
 
         $distance = $this->haversine(
             (float) $data['lat'],
@@ -125,7 +121,7 @@ class AttendanceService
 
         $key = $this->idempotencyKey($data['idempotency_key'] ?? null);
 
-        return DB::transaction(function () use ($employee, $date, $shift, $resolved, $data, $distance, $key): Attendance {
+        return DB::transaction(function () use ($employee, $date, $shift, $resolved, $data, $distance, $key, $accuracyWarning, $accuracy, $threshold): Attendance {
             $attendance = Attendance::query()
                 ->where('employee_id', $employee->id)
                 ->whereDate('work_date', $date)
@@ -168,6 +164,7 @@ class AttendanceService
                 'check_in_lat' => $data['lat'],
                 'check_in_lng' => $data['lng'],
                 'check_in_accuracy_m' => $data['accuracy_m'],
+                'check_in_accuracy_warning' => $accuracyWarning,
                 'check_in_distance_m' => round($distance, 2),
                 'check_in_photo_path' => $data['photo_path'],
                 'check_in_ip' => $data['ip'] ?? null,
@@ -179,6 +176,10 @@ class AttendanceService
 
             $attendance->late_minutes = $this->lateMinutes($attendance, $shift);
             $attendance->status = $attendance->late_minutes > 0 ? 'terlambat' : 'hadir';
+            if ($accuracyWarning) {
+                $note = 'GPS akurasi '.round($accuracy).' m > '.$threshold.' m (peringatan)';
+                $attendance->notes = $attendance->notes ? $attendance->notes.'; '.$note : $note;
+            }
             $attendance->save();
 
             return $attendance;
@@ -213,11 +214,7 @@ class AttendanceService
         $threshold = $location->accuracy_threshold_m
             ?: (int) Setting::get('attendance.accuracy_threshold_m', 20);
 
-        if ($accuracy > $threshold) {
-            throw ValidationException::withMessages([
-                'attendance' => 'Akurasi GPS '.round($accuracy).' m melebihi batas '.$threshold.' m.',
-            ]);
-        }
+        $accuracyWarning = $accuracy > $threshold;
 
         $distance = $this->haversine(
             (float) $data['lat'],
@@ -235,7 +232,7 @@ class AttendanceService
 
         $key = $this->idempotencyKey($data['idempotency_key'] ?? null);
 
-        return DB::transaction(function () use ($attendance, $shift, $data, $distance, $key): Attendance {
+        return DB::transaction(function () use ($attendance, $shift, $data, $distance, $key, $accuracyWarning, $accuracy, $threshold): Attendance {
             $attendance = Attendance::query()
                 ->lockForUpdate()
                 ->findOrFail($attendance->id);
@@ -268,6 +265,7 @@ class AttendanceService
                 'check_out_lat' => $data['lat'],
                 'check_out_lng' => $data['lng'],
                 'check_out_accuracy_m' => $data['accuracy_m'],
+                'check_out_accuracy_warning' => $accuracyWarning,
                 'check_out_distance_m' => round($distance, 2),
                 'check_out_photo_path' => $data['photo_path'],
                 'check_out_ip' => $data['ip'] ?? null,
@@ -276,6 +274,10 @@ class AttendanceService
             ]);
 
             $this->recalculate($attendance, $shift);
+            if ($accuracyWarning) {
+                $note = 'GPS akurasi '.round($accuracy).' m > '.$threshold.' m (peringatan)';
+                $attendance->notes = $attendance->notes ? $attendance->notes.'; '.$note : $note;
+            }
             $attendance->save();
 
             return $attendance;
